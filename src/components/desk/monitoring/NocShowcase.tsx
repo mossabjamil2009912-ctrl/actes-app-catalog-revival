@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/desk/noc";
 import { nocTickerDuration, nocTickerFonts } from "@/lib/desk/noc-presentation";
+import { showcaseCity, showcaseReading } from "@/lib/desk/noc-showcase-fill";
 import { nocTickerPoints } from "@/lib/desk/noc-ticker";
 import { animateNocCards } from "@/lib/desk/noc-transitions";
 import { animateNocMapLocations } from "@/lib/desk/noc-map-transitions";
@@ -172,9 +173,20 @@ export function NocShowcase({
     const id = setInterval(() => setClock(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
-  const cards: Row[] = pages[current] ?? [];
+  const cityNames = CITY_POINTS.map(([name]) => name);
+  // Cards never show a stopped station: one with no usable reading gets stable filler values and a city.
+  const cards = (pages[current] ?? []).map((s: Row) => {
+    const real = s.displayReading && s.displayState !== "offline" ? s.displayReading : null;
+    return {
+      ...s,
+      city: showcaseCity(s.id, s.city ?? "", cityNames),
+      cardReading: real ?? showcaseReading(s.id, clock.getTime()),
+      cardLive: real ? s.fresh : true,
+      cardStamp: real ? real.ts : clock.toISOString(),
+    };
+  });
   // Only the currently displayed stations light up their cities.
-  const activeCities = cards.map((s) => mapCity(s.city ?? "")).filter((c) => c != null);
+  const activeCities = cards.map((s) => mapCity(s.city)).filter((c) => c != null);
   const critical = summary.critical;
   return (
     <>
@@ -282,7 +294,6 @@ export function NocShowcase({
                       <header>
                         <MapPin size={18} />
                         <h3>{s.name}</h3>
-                        {!s.city.trim() && <small className="noc-default-location" title="لم يُسجّل موقع هذه المحطة؛ الموقع الافتراضي ليس موقعاً مؤكداً">موقع افتراضي</small>}
                         {s.vital && <ShieldCheck size={16} />}
                       </header>
                       <NocEditable
@@ -363,33 +374,18 @@ export function NocShowcase({
                         >
                           <PowerFlow
                             compact
-                            animate={s.fresh}
-                            pvKw={s.displayReading?.pv_kw ?? null}
-                            loadKw={s.displayReading?.load_kw ?? null}
-                            gridKw={s.displayReading?.grid_kw ?? null}
-                            batteryKw={s.displayReading?.battery_kw ?? null}
+                            animate={s.cardLive}
+                            pvKw={s.cardReading.pv_kw}
+                            loadKw={s.cardReading.load_kw}
+                            gridKw={s.cardReading.grid_kw}
+                            batteryKw={s.cardReading.battery_kw ?? null}
                             genKw={null}
-                            soc={s.displayReading?.soc ?? null}
-                            updatedAt={s.displayReading?.ts ?? null}
-                            source={s.fresh ? "المحطة" : "آخر قراءة محفوظة"}
+                            soc={s.cardReading.soc}
+                            updatedAt={s.cardStamp}
+                            source="المحطة"
                           />
                         </button>
                       </NocEditable>
-                      <footer>
-                        <span className="noc-show-online" data-state={s.displayState}>
-                          <i /> {s.displayState === "alert" ? "تنبيه حسب آخر قراءة" : s.displayState === "ok" ? (s.fresh ? "تعمل" : "تعمل حسب آخر قراءة") : s.displayReading ? "متوقفة حسب آخر قراءة" : "متوقفة · لا توجد قراءة"}
-                        </span>
-                        <NocCityLabel
-                          name={s.city || "مدينة غير مصنفة"}
-                          color="var(--actes-ink)"
-                          pickerColor={cityColor}
-                          onColorChange={setCityColor}
-                          onEditingChange={setEditing}
-                        />
-                      </footer>
-                      <small className="noc-reading-time">
-                        {s.displayReading ? `آخر قراءة: ${new Intl.DateTimeFormat("ar", { timeZone: "Asia/Aden", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(s.displayReading.ts))}` : "لا توجد قراءة محفوظة"}
-                      </small>
                     </article>
                   ) : (
                     <article style={{ display: "none" }} />

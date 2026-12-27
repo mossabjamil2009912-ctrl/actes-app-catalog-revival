@@ -2128,15 +2128,6 @@ body:has(.noc-screen) .app-watermark {
 .noc-show-card .noc-show-online[data-state="offline"] i { background: currentColor; box-shadow: none; }
 .noc-show-card .noc-show-online[data-state="alert"] { color: var(--destructive); }
 .noc-show-card .noc-show-online[data-state="alert"] i { background: currentColor; box-shadow: none; }
-.noc-default-location {
-  flex-shrink: 0;
-  font-size: .65rem;
-  border: 1px dashed currentColor;
-  border-radius: .3rem;
-  padding: .15rem .3rem;
-  color: var(--muted-foreground);
-}
-.noc-reading-time { display: block; text-align: center; font-size: .65rem; color: var(--muted-foreground); }
 .noc-show-empty {
   grid-column: 1 / -1;
   text-align: center;

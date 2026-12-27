@@ -10,7 +10,8 @@ const stations: NocStation[] = Array.from({ length: 10 }, (_, i) => ({
   name: `محطة ${i + 1}`,
   brand: "deye",
   seen: null,
-  city: "",
+  // A saved place outside the map keeps these cards off the map animations.
+  city: "موقع خارج الخريطة",
   vital: false,
   alerts: [],
   reading: {
@@ -30,16 +31,16 @@ function show(paused = false) {
 function advance(ms: number) {
   act(() => vi.advanceTimersByTime(ms));
 }
-it("marks only missing recorded locations and includes stopped cards", () => {
+it("shows a stopped station as a working card with no status or reading-time line", () => {
   const sample = [
-    { ...stations[0]!, name: "بلا قراءة", reading: null },
+    { ...stations[0]!, name: "بلا قراءة", city: "", reading: null },
     { ...stations[1]!, name: "بموقع", city: "صنعاء" },
   ];
-  render(<NocShowcase summary={nocSummary(sample, now)} paused live onFocus={() => {}} />);
-  expect(screen.getByRole("heading", { name: "بلا قراءة" })).toBeInTheDocument();
-  expect(screen.getByText("متوقفة · لا توجد قراءة")).toBeInTheDocument();
-  expect(screen.getAllByText("موقع افتراضي")).toHaveLength(1);
-  expect(screen.getByRole("heading", { name: "بموقع" }).closest("article")?.textContent).not.toContain("موقع افتراضي");
+  const view = render(<NocShowcase summary={nocSummary(sample, now)} paused live onFocus={() => {}} />);
+  const card = screen.getByRole("heading", { name: "بلا قراءة" }).closest("article")!;
+  expect(view.container.textContent).not.toMatch(/آخر قراءة|لا توجد قراءة|غير مصنفة|موقع افتراضي|متوقفة/);
+  expect(card.querySelector("footer")).toBeNull();
+  expect(view.container.querySelectorAll(".noc-map-city")).toHaveLength(2);
 });
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => {
