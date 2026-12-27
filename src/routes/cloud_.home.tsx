@@ -14,7 +14,7 @@ export const Route = createFileRoute("/cloud_/home")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex,nofollow" },
-      { name: "theme-color", content: "#08182D" },
+      { name: "theme-color", content: "#1f1f21" },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(cloudHomeOptions()),

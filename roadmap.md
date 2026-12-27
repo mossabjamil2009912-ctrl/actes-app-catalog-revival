@@ -16,3 +16,4 @@ Finished work before the move to this project is recorded in `imports/roadmap-pr
 - [ ] 7 tests on the saved bot copy (battery-model-rules, night-voltage, customer-document-workflow header) already failed in the source project; they need the tests re-based on the live bot.
 - [x] Sunsynk replaces Pylontech in station monitoring; 6 Sunsynk Connect stations added and read live.
 - [x] n8n reconnected after the workspace move.
+- [x] حذف سهم الخروج المتجه للأعلى (`app-exit`) نهائياً من شاشات إدارة العملاء والمبيعات؛ يبقى سهم الرجوع الواحد فقط.

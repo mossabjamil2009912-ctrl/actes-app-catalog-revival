@@ -1,10 +1,10 @@
 import { type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
 import { get as idbGet, set as idbSet, del as idbDel } from "idb-keyval";
-import { ArrowUp, RotateCw } from "lucide-react";
+import { RotateCw } from "lucide-react";
 import { CloudLanguageProvider } from "@/components/desk/CloudLanguage";
 import { AssistantBubble } from "@/components/desk/AssistantBubble";
 import { AppFullscreen } from "@/components/desk/AppFullscreen";
@@ -58,7 +58,6 @@ export function DeskShell({ children }: { children: ReactNode }) {
       {!portal && !noc && <AssistantBubble />}
       {(staff || cloud) && (
         <>
-          <Link to="/" replace aria-label="رجوع إلى تطبيقات أكتس" title="الخروج إلى قائمة التطبيقات" className="desk-app-back app-exit fixed top-[calc(max(0.5rem,env(safe-area-inset-top))+2cm)] right-[max(0.5rem,env(safe-area-inset-right))] z-[80] flex size-5.5 items-center justify-center text-viewer-exit mix-blend-difference"><ArrowUp className="size-3" strokeWidth={3} /></Link>
           <button type="button" aria-label="تحديث التطبيق" title="تحديث" onClick={() => window.location.reload()} className="fixed bottom-1 left-1 z-[80] flex size-5 items-center justify-center bg-transparent text-foreground opacity-70"><RotateCw className="size-2" strokeWidth={3} /></button>
         </>
       )}

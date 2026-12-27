@@ -1,4 +1,5 @@
-import { useCloudLanguage, CloudLanguageSwitch } from "@/components/desk/CloudLanguage";
+import { useCloudLanguage, CloudLanguageChoice } from "@/components/desk/CloudLanguage";
+import { CLOUD_NAV, cloudNavActive, cloudNeedsStation, cloudPart } from "@/lib/desk/cloud-nav";
 import { useState } from "react";
 import { ClientOnly, getRouteApi, Link } from "@tanstack/react-router";
 import {
@@ -57,26 +58,8 @@ export function ActesCloudDashboard() {
   const navigate = route.useNavigate();
   const qc = useQueryClient();
   const current = data.systems.find((s) => s.id === station) ?? data.systems[0];
-  const part =
-    section === "stations" || (!station && !section)
-      ? "stations"
-      : section === "add"
-        ? "add"
-        : section === "share"
-          ? "share"
-          : section === "settings"
-        ? "settings"
-        : section === "support"
-          ? "support"
-          : section === "account"
-            ? "account"
-            : section === "reports"
-              ? "reports"
-              : section === "devices"
-                ? "devices"
-                : section === "alarms"
-                  ? "alarms"
-                  : "station";
+  const part = cloudPart(section, station);
+  const active = cloudNavActive(part);
   const logout = useServerFn(cloudLogout);
   const end = useMutation({
     mutationFn: () => logout(),
@@ -90,7 +73,6 @@ export function ActesCloudDashboard() {
     <main dir={direction} className="cloud-dashboard min-h-dvh bg-background text-foreground">
       <header className="cloud-dashboard-header">
         <img src={icon.url} alt="ACTES Cloud" width={78} height={23} fetchPriority="high" />
-        <CloudLanguageSwitch />
       </header>
       {part !== "stations" && (
         <div className="cloud-context-actions">
@@ -157,8 +139,32 @@ export function ActesCloudDashboard() {
             </p>
           </div>
         )}
-        {part === "stations" || part === "add" ? null : !current ? (
+        {part === "settings" && (
+          <section className="cloud-settings-top grid gap-4 rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-base font-bold">{tr("الإعدادات")}</h2>
+            <CloudLanguageChoice />
+            <Link className="cloud-account-link" to="/cloud/home" search={{ station, section: "account" }}>
+              <UserRound className="size-5" /> {tr("حسابي")}
+            </Link>
+          </section>
+        )}
+        {!cloudNeedsStation(part) && !(part === "settings" && current) ? null : !current ? (
           <section className="rounded-2xl border border-border bg-card p-6">
+            <p className="mb-2 text-xs font-bold text-primary">
+              {tr(
+                part === "devices"
+                  ? "الأجهزة"
+                  : part === "alarms"
+                    ? "التنبيهات"
+                    : part === "support"
+                      ? "الدعم الفني"
+                      : part === "reports"
+                        ? "تقارير محطتك"
+                        : part === "share"
+                          ? "مشاركة المحطة"
+                          : "نظرة عامة",
+              )}
+            </p>
             <h2 className="text-xl font-bold">{tr("لا توجد محطات في حسابك بعد")}</h2>
             <p className="mt-3 text-sm text-muted-foreground">
               {tr("أضف محطتك، أو اطلب من مالكها مشاركتها مع بريد حسابك، أو من فريق أكتس ربطها بحسابك. لن نعرض بيانات أي محطة أخرى.")}
@@ -278,7 +284,6 @@ export function ActesCloudDashboard() {
         )}
         {part === "account" && (
           <section className="cloud-account grid gap-4 rounded-2xl border border-border bg-card p-6">
-            <CloudLanguageSwitch />
             <div className="cloud-account-avatar">
               <UserRound className="size-8" />
             </div>
@@ -362,43 +367,26 @@ export function ActesCloudDashboard() {
         )}
       </div>
       <nav className="cloud-bottom-nav" aria-label={tr("تنقل ACTES Cloud")}>
-        {(part === "stations" || (!station && (part === "account" || part === "add"))
-          ? [
-              { id: "stations", label: tr("المحطات"), icon: PanelsTopLeft },
-              { id: "alarms", label: tr("الأحداث"), icon: Bell },
-              { id: "station", label: tr("نظرة عامة"), icon: LayoutGrid },
-              { id: "support", label: tr("الخدمات"), icon: Headphones },
-              { id: "account", label: tr("حسابي"), icon: UserRound },
-            ]
-          : [
-              { id: "station", label: tr("نظرة عامة"), icon: PanelsTopLeft },
-              { id: "devices", label: tr("الأجهزة"), icon: Cpu },
-              { id: "alarms", label: tr("التنبيهات"), icon: Bell },
-              { id: "settings", label: tr("الإعدادات"), icon: Settings },
-            ]
-        ).map((item) => (
-          <Link
-            key={item.id}
-            to="/cloud/home"
-            search={{
-              station:
-                item.id === "stations" || (item.id === "account" && part === "stations")
-                  ? undefined
-                  : current?.id,
-              section: item.id,
-            }}
-            aria-current={
-              part === item.id ||
-              (item.id === "station" &&
-                (part === "reports" || part === "support" || part === "share"))
-                ? "page"
-                : undefined
-            }
-          >
-            <item.icon className="size-5" />
-            <span>{item.label}</span>
-          </Link>
-        ))}
+        {CLOUD_NAV.map((id) => {
+          const item = {
+            stations: { label: tr("المحطات"), icon: PanelsTopLeft },
+            station: { label: tr("نظرة عامة"), icon: LayoutGrid },
+            devices: { label: tr("الأجهزة"), icon: Cpu },
+            alarms: { label: tr("التنبيهات"), icon: Bell },
+            settings: { label: tr("الإعدادات"), icon: Settings },
+          }[id];
+          return (
+            <Link
+              key={id}
+              to="/cloud/home"
+              search={{ station: id === "stations" ? undefined : current?.id, section: id }}
+              aria-current={active === id ? "page" : undefined}
+            >
+              <item.icon className="size-5" />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
       </nav>
       <AssistantBubble cloud />
     </main>

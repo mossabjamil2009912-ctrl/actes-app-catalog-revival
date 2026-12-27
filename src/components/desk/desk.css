@@ -3053,9 +3053,7 @@ html.desk-theme { --cloud-navy: #0b254b; }
 .cloud-dashboard { --cloud-wash:oklch(.972 .013 255); --background:oklch(.985 .003 255); }
 .cloud-dashboard .cloud-dashboard-header img { width:66px;height:66px; }
 .cloud-dashboard .cloud-dashboard-header h1 { font-size:14px; }
-.cloud-dashboard .cloud-bottom-nav a>svg { display:none; }
-.cloud-dashboard:has(.cloud-plant-list) .cloud-bottom-nav a>svg { display:block; }
-@media(max-width:767px) { body:has(.cloud-auth) button[aria-label="ملء شاشة التطبيق"] { display:none; }.cloud-dashboard .cloud-bottom-nav a { padding:16px 4px;font-size:13px; }.cloud-dashboard:has(.cloud-plant-list) .cloud-bottom-nav a { padding:10px 3px;font-size:11px; }.cloud-dashboard .cloud-dashboard-header img { width:54px;height:54px; } }
+@media(max-width:767px) { body:has(.cloud-auth) button[aria-label="ملء شاشة التطبيق"] { display:none; }.cloud-dashboard .cloud-dashboard-header img { width:54px;height:54px; } }
 
 /* Original ACTES colors with a transparent black Cloud wordmark. */
 .cloud-auth,
@@ -3217,5 +3215,33 @@ html.desk-theme { --cloud-navy: #0b254b; }
 /* Dock in the navigation gutter, not over the battery percentage or readings. */
 .cloud-dashboard button[aria-label="المساعد الذكي"] { bottom:calc(66px + env(safe-area-inset-bottom));right:8px;width:32px;height:32px; }
 @media(min-width:768px) { .cloud-dashboard button[aria-label="المساعد الذكي"] { right:24px; } }
+
+/* ACTES brand palette (red on charcoal) for the signed-in Cloud screens; the sign-in screen keeps its own. */
+.cloud-dashboard {
+  --cloud-navy: oklch(0.22 0.02 260);
+  --foreground: oklch(0.22 0.02 260);
+  --primary: oklch(0.57 0.23 25);
+  --background: oklch(0.985 0 0);
+  --cloud-wash: oklch(0.962 0.014 25);
+  --secondary: oklch(0.955 0.012 25);
+  --muted: oklch(0.96 0.003 260);
+  --muted-foreground: oklch(0.5 0.01 260);
+  --border: oklch(0.91 0.004 260);
+  --cloud-brand-surface: oklch(0.985 0 0);
+  --cloud-shadow: 0 8px 28px oklch(0.22 0.02 260 / 0.07);
+}
+/* One fixed five-tab bar: same size and icons on every screen, so the marker never jumps. */
+.cloud-dashboard .cloud-bottom-nav { gap:2px; direction:inherit; }
+.cloud-dashboard .cloud-bottom-nav a>span { direction:inherit; }
+.cloud-dashboard .cloud-bottom-nav a { flex:1 1 0; min-width:0; padding:7px 2px; gap:3px; font-size:10.5px; line-height:1.2; text-align:center; }
+.cloud-dashboard .cloud-bottom-nav a>svg { display:block; width:18px; height:18px; }
+.cloud-dashboard .cloud-bottom-nav a>span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cloud-dashboard .cloud-bottom-nav a[aria-current=page] { background:var(--primary); color:var(--primary-foreground); box-shadow:none; }
+.cloud-settings-top { border:0; box-shadow:var(--cloud-shadow); }
+.cloud-language-choice { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; font-size:14px; }
+.cloud-language-choice>span { display:flex; align-items:center; gap:10px; }
+.cloud-language-choice>div { display:flex; gap:4px; padding:4px; border-radius:30px; background:var(--muted); }
+.cloud-language-choice button { min-height:36px; padding:6px 16px; border-radius:30px; font-size:13px; color:var(--muted-foreground); cursor:pointer; }
+.cloud-language-choice button[aria-pressed=true] { background:var(--cloud-navy); color:var(--primary-foreground); }
 
 html.desk-theme, html.desk-theme body { background-color: #1f1f21; }
