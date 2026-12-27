@@ -106,15 +106,12 @@ const logoClean = logoCleanAsset.url;
 import logoWhiteAsset from "@/assets/desk/actes-logo-white.png.local.json";
 const logoWhite = logoWhiteAsset.url;
 import { AccessLogin } from "@/components/desk/AccessLogin";
-import { getAccess, logoutAccess } from "@/lib/desk/quote-access.functions";
+import { logoutAccess } from "@/lib/desk/quote-access.functions";
 import { Button } from "@/components/desk/ui/button";
 import { LogOut } from "lucide-react";
-import { rememberedAdmin, rememberAccess } from "@/lib/desk/remembered-admin";
-import { takePathsHubRequest } from "@/lib/desk/customer-path";
+import { rememberAccess } from "@/lib/desk/remembered-admin";
 import { forgetUser } from "@/lib/desk/remembered-user";
 import { AppGate } from "@/components/AppGate";
-import { GATE_PW } from "@/lib/app-gate";
-import { getAppGate } from "@/lib/app-gate.functions";
 
 export const Route = createFileRoute("/desk")({
   head: () => ({
@@ -252,31 +249,8 @@ function Index() {
   });
   useBackLayer(area !== null, () => setArea(null));
   useBackLayer(salesArea !== null, () => setSalesArea(null));
-  const get = useServerFn(getAccess),
-    gate = useServerFn(getAppGate),
-    logout = useServerFn(logoutAccess);
+  const logout = useServerFn(logoutAccess);
   const qc = useQueryClient();
-  useEffect(() => {
-    let active = true;
-    void Promise.all([get(), gate().catch(() => ({ unlocked: false }))])
-      .then(([r, entry]) => {
-        if (!active) return;
-        const openHub = takePathsHubRequest();
-        // Opening the app always starts on the first screen; only a return from the customer path reopens the hub.
-        if ((r.mode === "admin" || entry.unlocked) && openHub) {
-          const saved = rememberedAdmin() ?? (entry.unlocked ? GATE_PW : null);
-          if (saved) {
-            setPw(saved);
-            setMode("admin");
-            setSection(openHub ? "user" : null);
-          }
-        }
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, [get, gate]);
   const onLogout = () => {
     void logout().then(() => {
       if (mode === "user") forgetUser();

@@ -1,8 +1,8 @@
 // Navigation helpers for «مسار العملاء».
 // The customer path is a full page (/customer), so the app remembers that it was
 // opened from inside «إدارة المسارات»; only then does the page offer a Back button,
-// and pressing it with no open layer returns to the paths hub instead of the
-// section-choice screen. Public customer entry (SMS link, installed app) never
+// and pressing it with no open layer returns to the paths list («إدارة المسارات»)
+// it was opened from, never straight into an archive. Public customer entry (SMS link, installed app) never
 // sets these keys, so that entry keeps no Back button and cannot leave the app.
 
 const ENTRY_KEY = "actes_customer_entry";
@@ -26,7 +26,7 @@ export function customerPathFromApp(): boolean {
   }
 }
 
-/** Ask the app to reopen «إدارة المسارات» the next time the root screen mounts. */
+/** Ask the app to show the «إدارة المسارات» list the next time the root screen mounts. */
 export function requestPathsHub(): void {
   try {
     sessionStorage.setItem(HUB_KEY, "1");

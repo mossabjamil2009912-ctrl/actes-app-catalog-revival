@@ -21,7 +21,7 @@ import { linkTeamPhone, loginAccess, resumeTeamAccess } from "@/lib/desk/quote-a
 import logoAsset from "@/assets/desk/actes-logo.png.local.json";
 const logo = logoAsset.url;
 import { enterRememberedAdmin, rememberedAdmin } from "@/lib/desk/remembered-admin";
-import { markCustomerPathFromApp } from "@/lib/desk/customer-path";
+import { markCustomerPathFromApp, takePathsHubRequest } from "@/lib/desk/customer-path";
 import { useBackLayer } from "@/lib/desk/use-back-layer";
 import { MonitoringAdmin } from "@/components/desk/monitoring/MonitoringAdmin";
 
@@ -109,6 +109,12 @@ export function AccessLogin({
     setHubView(null);
     setError("");
   };
+  // Back from the customer path lands on the paths list it was opened from, never inside an archive.
+  useEffect(() => {
+    if (directTitle || !takePathsHubRequest()) return;
+    sessionStorage.removeItem("actes_hub_view");
+    setSection("user");
+  }, [directTitle]);
   useBackLayer(monitoring, () => setMonitoring(false));
   useBackLayer(section === "user", backToSections);
   useBackLayer(section === "user" && (userPath !== null || hubView !== null), backToPaths);
