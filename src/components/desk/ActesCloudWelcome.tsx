@@ -1,14 +1,13 @@
-import { useCloudLanguage, CloudLanguageSwitch } from "@/components/desk/CloudLanguage";
+import { useCloudLanguage } from "@/components/desk/CloudLanguage";
 import { useEffect, useRef, useState } from "react";
-import { Headphones, ChevronRight, ShieldCheck } from "lucide-react";
-import { SignInButton, SignUpButton } from "@lovable.dev/lovable-auth-js";
+import { ArrowRight, Headphones, ChevronRight, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/desk/ui/button";
 import { Input } from "@/components/desk/ui/input";
 import cloudIcon from "@/assets/desk/actes-cloud-black-wordmark.png.asset.json";
 import solarHome from "@/assets/desk/actes-cloud-pearl.webp.asset.json";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ClientOnly, useNavigate, useRouter } from "@tanstack/react-router";
+import { ClientOnly, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { SupportChat } from "@/components/desk/CustomerSupportChat";
 import { enterCustomer } from "@/lib/desk/customer-link.functions";
 import { cloudState, cloudVerify, cloudRequestVerification } from "@/lib/desk/actes-cloud.functions";
@@ -25,6 +24,8 @@ export function ActesCloudWelcome() {
   const [method, setMethod] = useState<"email" | "code">("email");
   const [step, setStep] = useState<"entry" | "code">("entry");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [opening, setOpening] = useState(false);
   const [code, setCode] = useState("");
   const [message, setMessage] = useState("");
   const [help, setHelp] = useState(false);
@@ -103,10 +104,18 @@ export function ActesCloudWelcome() {
   const busy = request.isPending || verify.isPending || enterAccount.isPending;
   const byCode = method === "code";
   const locale = [language, "en"];
-  const refresh = () => {
-    void router.invalidate();
+  // The app collects the email or the Google choice; the password or emailed code is entered on the secure sign-in page.
+  const signIn = (choice: { loginMethod: "google" } | { loginMethod: "email"; loginHint: string }) => {
+    setMessage("");
+    setOpening(true);
+    void lovable.auth
+      .signIn({ callbackURL: "/cloud", errorCallbackURL: "/cloud", locale, ...choice })
+      .then(({ error: failure }) => {
+        setOpening(false);
+        if (!failure) void router.invalidate();
+        else if (failure.name !== "AbortError") setMessage(failure.message);
+      });
   };
-  const failed = (e: { message: string }) => setMessage(e.message);
   return (
     <main
       dir={direction}
@@ -117,7 +126,11 @@ export function ActesCloudWelcome() {
       <img src={solarHome.url} alt="" aria-hidden="true" width={1792} height={1008} fetchPriority="high" className="cloud-auth-home-background" />
       <header className="cloud-auth-top">
         <img src={cloudIcon.url} alt="ACTES Cloud" width={120} height={49} fetchPriority="high" />
-        <CloudLanguageSwitch />
+        <Button asChild variant="ghost" size="icon" className="desk-app-back cloud-auth-back">
+          <Link to="/" replace aria-label={tr("الرجوع إلى تطبيقات أكتس")}>
+            <ArrowRight />
+          </Link>
+        </Button>
       </header>
       <div className="cloud-auth-layout">
         <section className="cloud-auth-intro" aria-label="ACTES Cloud">
@@ -169,19 +182,43 @@ export function ActesCloudWelcome() {
             </div>
           )}
           {!byCode && step === "entry" ? (
-            <div className="grid gap-4">
-              <SignInButton
-                client={lovable.auth}
-                callbackURL="/cloud"
-                errorCallbackURL="/cloud"
-                locale={locale}
-                onSignedIn={refresh}
-                onError={failed}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                signIn({ loginMethod: "email", loginHint: email.trim() });
+              }}
+            >
+              <label htmlFor="cloud-email">{tr("البريد الإلكتروني")}</label>
+              <Input
+                id="cloud-email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                dir="ltr"
+                placeholder="name@example.com"
+                maxLength={254}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+              <Button type="submit" className="cloud-auth-submit" disabled={enterAccount.isPending}>
+                {opening || enterAccount.isPending ? tr("جارٍ المتابعة…") : tr("متابعة بالبريد الإلكتروني")}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="cloud-auth-google"
+                disabled={enterAccount.isPending}
+                onClick={() => signIn({ loginMethod: "google" })}
               >
-                <Button type="button" className="cloud-auth-submit" disabled={enterAccount.isPending}>
-                  {enterAccount.isPending ? tr("جارٍ المتابعة…") : tr("تسجيل الدخول")}
-                </Button>
-              </SignInButton>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={18} height={18}>
+                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
+                  <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
+                </svg>
+                {tr("المتابعة باستخدام Google")}
+              </Button>
               {message && (
                 <p className="cloud-form-message" role="alert">
                   {tr(message)}
@@ -189,22 +226,9 @@ export function ActesCloudWelcome() {
               )}
               <p className="cloud-auth-note">
                 <ShieldCheck className="size-4" />{" "}
-                {tr("ادخل ببريدك وكلمة المرور، أو برمز يصل إلى بريدك، أو بحساب Google. استعادة كلمة المرور من صفحة الدخول نفسها.")}
+                {tr("اكتب بريدك ثم تابع: إن كان لك حساب تُدخل كلمة المرور في الخطوة التالية، وإن لم يكن يُنشأ حسابك الجديد بالبريد نفسه.")}
               </p>
-              <p className="cloud-auth-signup">
-                {tr("ليس لديك حساب؟")}{" "}
-                <SignUpButton
-                  client={lovable.auth}
-                  callbackURL="/cloud"
-                  errorCallbackURL="/cloud"
-                  locale={locale}
-                  onSignedIn={refresh}
-                  onError={failed}
-                >
-                  <button type="button">{tr("إنشاء حساب جديد")}</button>
-                </SignUpButton>
-              </p>
-            </div>
+            </form>
           ) : (
             <form
               onSubmit={(e) => {

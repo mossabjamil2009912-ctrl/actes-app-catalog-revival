@@ -296,6 +296,11 @@ Object.assign(cloudEnglish, {
   "ادخل ببريدك وكلمة المرور، أو برمز يصل إلى بريدك، أو بحساب Google. استعادة كلمة المرور من صفحة الدخول نفسها.":
     "Log in with your email and password, a code sent to your email, or Google. Reset your password from the login page itself.",
   "هذا الحساب غير مسموح له بالدخول": "This account is not allowed to log in",
+  "متابعة بالبريد الإلكتروني": "Continue with email",
+  "المتابعة باستخدام Google": "Continue with Google",
+  "الرجوع إلى تطبيقات أكتس": "Back to ACTES apps",
+  "اكتب بريدك ثم تابع: إن كان لك حساب تُدخل كلمة المرور في الخطوة التالية، وإن لم يكن يُنشأ حسابك الجديد بالبريد نفسه.":
+    "Enter your email and continue: with an account you type your password in the next step, and without one your new account is created with the same email.",
   "لم يكتمل تسجيل الدخول؛ حاول مجدداً": "Login did not complete. Try again",
   "هذا الحساب بلا بريد إلكتروني؛ سجّل الدخول ببريدك": "This account has no email. Log in with your email",
   "تعذر حفظ كلمة المرور؛ اطلب رابطاً جديداً": "Unable to save the password. Request a new link",
