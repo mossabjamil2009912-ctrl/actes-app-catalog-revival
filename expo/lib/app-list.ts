@@ -1,6 +1,7 @@
 // The phone's copy of the ACTES app list. Keep ids, names, order and destinations equal to
 // src/lib/launcher-apps.ts; src/test/phone-app-list.test.ts fails when they drift.
-export const SITE_ORIGIN = "https://actes.app";
+// Temporary: the actes.app domain still serves the earlier project; set this back to https://actes.app once the domain is connected here.
+export const SITE_ORIGIN = "https://actes-app-catalog-revival.lovable.app";
 
 /** Posted by the site's /gate page once the entry code is accepted; equal to GATE_OPEN_MESSAGE in src/lib/app-gate.ts. */
 export const GATE_OPEN_MESSAGE = "actes-gate:open";

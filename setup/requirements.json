@@ -1,6 +1,7 @@
 {
   "note": "Names only. Values are never stored in the code; they live in the project's secret settings.",
   "published_app_url": "https://actes.app",
+  "phone_app_site_url": "https://actes-app-catalog-revival.lovable.app",
   "secrets": {
     "entered_by_owner": {
       "DESK_TEAM_PASSWORD": "كلمة موحدة للفريق من 12 حرفًا على الأقل، مختلفة عن كلمة المسؤول؛ العروض مشتركة",

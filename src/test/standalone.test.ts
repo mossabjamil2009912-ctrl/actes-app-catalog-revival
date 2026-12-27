@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 type Requirements = {
   published_app_url: string;
+  phone_app_site_url: string;
   secrets: {
     entered_by_owner: Record<string, string>;
     generated_once: Record<string, string>;
@@ -50,7 +51,11 @@ describe("Standalone project", () => {
   });
 
   it("names no other project's address in the app code", () => {
-    const allowed = new Set([new URL(requirements.published_app_url).hostname, ...requirements.external_apps_still_linked]);
+    const allowed = new Set([
+      new URL(requirements.published_app_url).hostname,
+      new URL(requirements.phone_app_site_url).hostname,
+      ...requirements.external_apps_still_linked,
+    ]);
     const found = files.flatMap(({ path, text }) =>
       [...text.matchAll(/[a-z0-9][a-z0-9-]*\.(?:lovable\.app|lovableproject\.com|vercel\.app)|actes\.tech/g)]
         .map((match) => match[0])
@@ -58,6 +63,11 @@ describe("Standalone project", () => {
         .map((host) => `${path}: ${host}`),
     );
     expect(found).toEqual([]);
+  });
+
+  it("opens the phone app on the site address the requirements name", () => {
+    const phone = readFileSync(join("expo", "lib", "app-list.ts"), "utf8");
+    expect(phone).toContain(`export const SITE_ORIGIN = "${requirements.phone_app_site_url}";`);
   });
 
   it("lists every secret the code reads in the setup requirements", () => {
