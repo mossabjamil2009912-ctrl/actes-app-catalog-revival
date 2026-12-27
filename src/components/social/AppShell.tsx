@@ -108,7 +108,7 @@ export function AppShell({ children, active = "/social" }: { children: ReactNode
       }} onSignedIn={async () => {
         if (loginDestination) await router.navigate({ to: loginDestination });
       }} />
-      <Link to="/" replace aria-label="رجوع إلى تطبيقات أكتس" title="الخروج إلى قائمة التطبيقات" className="desk-app-back fixed top-[calc(max(0.5rem,env(safe-area-inset-top))+2cm)] right-[max(0.5rem,env(safe-area-inset-right))] z-[80] flex size-5.5 items-center justify-center text-viewer-exit mix-blend-difference"><ArrowUp className="size-3" strokeWidth={3} /></Link>
+      <Link to="/" replace aria-label="رجوع إلى تطبيقات أكتس" title="الخروج إلى قائمة التطبيقات" className="desk-app-back app-exit fixed top-[calc(max(0.5rem,env(safe-area-inset-top))+2cm)] right-[max(0.5rem,env(safe-area-inset-right))] z-[80] flex size-5.5 items-center justify-center text-viewer-exit mix-blend-difference"><ArrowUp className="size-3" strokeWidth={3} /></Link>
       <div className="app-body">
         <header className="topbar" data-testid="app-header" data-ready={hydrated}>
           <div className="topbar-title">

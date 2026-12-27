@@ -225,3 +225,5 @@
 
 /* Inside the ACTES phone app one fixed arrow steps back, so every page arrow (exit and header back) hides and keeps its space. */
 html[data-actes-phone] .desk-app-back { visibility: hidden; pointer-events: none; }
+/* One arrow per screen: the exit arrow shows only where the screen has no back arrow of its own. */
+html:has(.desk-app-back:not(.app-exit)) .app-exit { display: none; }

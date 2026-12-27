@@ -19,7 +19,8 @@ export function AppFrame({ url, reloadKey, onMessage }: AppFrameProps) {
     <View className="flex-1 bg-background">
       {createElement("iframe", {
         key: reloadKey,
-        src: url,
+        // The browser cannot name itself as the phone app, so the address tells the page to hide its own arrows.
+        src: `${url}${url.includes("?") ? "&" : "?"}actesPhone=1`,
         title: "ACTES",
         allow: "microphone; camera; clipboard-write; fullscreen",
         style: { flex: 1, width: "100%", height: "100%", border: 0 },
