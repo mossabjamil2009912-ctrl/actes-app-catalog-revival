@@ -9,6 +9,8 @@ Finished work before the move to this project is recorded in `imports/roadmap-pr
 - [ ] Private files are not moved yet: 2 catalogs point at private PDF files and customer documents/attachments live in the old project's storage (waits on the owner sending the files).
 - [ ] ACTES Cloud accounts: the export had no accounts, so customers register again (first visit confirms email).
 - [ ] Check each outside service (SMS, Google, Solis, Deye, Huawei, LiPower) with a live call.
-- [ ] Cutover: domain actes.app, n8n bot addresses, station polling schedule. Do not start polling here while the old project still polls.
+- [x] Published; station polling runs every minute here (`desk-telemetry-poll`); the live bot's 32 file links now open from this project's published address.
+- [ ] Domain actes.app is still connected to the old project in another workspace; the bot's `actes.app/api/public/bot-*` calls reach this project only after the owner moves it.
+- [ ] `BOT_INGEST_SECRET` saved here differs from the value the live bot sends (`x-bot-secret`); the owner must re-enter it, then publish again, or every bot call is refused after the domain moves.
 - [ ] Phone app opens actes.app, so it shows the old site until the domain moves.
 - [ ] 7 tests on the saved bot copy (battery-model-rules, night-voltage, customer-document-workflow header) already failed in the source project; they need the tests re-based on the live bot.
