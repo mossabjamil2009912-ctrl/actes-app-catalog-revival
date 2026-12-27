@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { Box, Network, ChevronRight } from "lucide-react";
 import { Button } from "@/components/desk/ui/button";
 import { CloudCircularFlow } from "@/components/desk/monitoring/station/CloudCircularFlow";
-import { CloudHouseFlow } from "@/components/desk/monitoring/station/CloudHouseFlow";
+import { CloudStationFlow } from "@/components/desk/monitoring/station/CloudStationFlow";
 import { stationText } from "@/components/desk/monitoring/station/station-units";
 import type { StationOverview } from "@/lib/desk/telemetry/solis.server";
 export function CloudEnergyFlow({ o }: { o: StationOverview }) {
@@ -20,14 +20,14 @@ export function CloudEnergyFlow({ o }: { o: StationOverview }) {
         <Button
           variant="ghost"
           size="icon"
-          aria-label={threeD ? tr("عرض ثنائي الأبعاد") : tr("عرض ثلاثي الأبعاد")}
+          aria-label={threeD ? tr("العرض المختصر") : tr("عرض مخطط التدفق")}
           onClick={() => setThreeD(!threeD)}
         >
           {threeD ? <Network className="size-5" /> : <Box className="size-5" />}
         </Button>
       </div>
       {threeD ? (
-        <CloudHouseFlow o={o} paused={paused} />
+        <CloudStationFlow o={o} paused={paused} />
       ) : (
         <CloudCircularFlow o={o} paused={paused} />
       )}

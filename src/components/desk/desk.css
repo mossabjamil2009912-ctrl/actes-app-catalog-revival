@@ -3195,16 +3195,6 @@ html.desk-theme { --cloud-navy: #0b254b; }
   .cloud-dashboard .cloud-dashboard-header .cloud-language-switch { width: 26px; height: 26px; min-width: 26px; }
 }
 
-/* Solis-style villa scene: labels anchored to devices, independent of language direction. */
-.cloud-house-scene { display:block;width:100%;max-width:640px;margin:auto;overflow:visible; }
-.cloud-house-leaders path { fill:none;stroke:var(--muted-foreground);stroke-width:1;stroke-dasharray:2 3;opacity:.65; }
-.cloud-house-cable { fill:none;stroke:var(--muted-foreground);stroke-width:2;opacity:.55; }
-.cloud-house-current { fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 17;filter:drop-shadow(0 0 3px currentColor); }
-.cloud-house-reading { border-inline-start:1px solid var(--muted-foreground);padding-inline-start:10px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-family:Arial,sans-serif; }
-.cloud-house-reading>span { font-size:17px;color:var(--muted-foreground);white-space:nowrap; }
-.cloud-house-reading b { font-size:28px;font-weight:600;line-height:1.1;color:var(--foreground); }
-.cloud-house-reading small { font-size:14px;color:var(--muted-foreground); }
-.cloud-house-battery-state { color:var(--flow-battery);border:1px solid currentColor;border-radius:4px;font-size:14px;font-style:normal;padding:3px 7px;margin-top:3px;white-space:nowrap; }
 .cloud-dashboard .cloud-battery-strip { grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:18px 20px;min-width:0; }
 .cloud-dashboard .cloud-battery-strip>strong { grid-column:1;grid-row:1; }
 .cloud-dashboard .cloud-battery-strip>.cloud-battery-chevron { display:block;grid-column:2;grid-row:1;color:var(--muted-foreground); }
@@ -3245,3 +3235,24 @@ html.desk-theme { --cloud-navy: #0b254b; }
 .cloud-language-choice button[aria-pressed=true] { background:var(--cloud-navy); color:var(--primary-foreground); }
 
 html.desk-theme, html.desk-theme body { background-color: #1f1f21; }
+.cloud-station-flow { max-width:560px; }
+.cloud-station-cable { fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;opacity:.28; }
+.cloud-station-current { fill:none;stroke:currentColor;stroke-width:8;stroke-linecap:round;stroke-dasharray:1 22;filter:drop-shadow(0 0 4px currentColor); }
+.cloud-station-disc { fill:color-mix(in oklab,currentColor 9%,var(--card));stroke:currentColor;stroke-width:3; }
+.cloud-station-node:not(.is-active) .cloud-station-disc { fill:var(--card);stroke-width:2;opacity:.75; }
+.cloud-station-halo { fill:none;stroke:currentColor;stroke-width:6;opacity:.16;transform-box:fill-box;transform-origin:center;animation:cloud-station-pulse 2.4s ease-in-out infinite; }
+@keyframes cloud-station-pulse { 50% { opacity:.04;transform:scale(1.05); } }
+.cloud-circular-scene.is-paused .cloud-station-halo { animation-play-state:paused; }
+.cloud-station-soc { fill:none;stroke:var(--flow-battery);stroke-width:7;stroke-linecap:round; }
+.cloud-station-inverter { fill:var(--card);stroke:var(--primary);stroke-width:3;filter:drop-shadow(0 6px 14px color-mix(in oklab,var(--primary) 22%,transparent)); }
+.cloud-station-reading { height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;line-height:1.15; }
+.cloud-station-reading>svg { width:30px;height:30px;flex-shrink:0; }
+.cloud-station-reading>span { font-size:15px;font-weight:600;color:var(--foreground);white-space:nowrap; }
+.cloud-station-reading>p { margin:0;display:flex;align-items:baseline;gap:4px;font-family:Arial,sans-serif;white-space:nowrap; }
+.cloud-station-reading b { font-size:29px;font-weight:700;color:var(--foreground); }
+.cloud-station-reading small { font-size:14px;color:var(--muted-foreground); }
+.cloud-station-reading em { font-size:13px;font-style:normal;font-weight:600;white-space:nowrap; }
+.cloud-station-reading.is-small>svg { width:24px;height:24px; }
+.cloud-station-reading.is-small b { font-size:23px; }
+.cloud-station-reading.is-small>span { font-size:13px; }
+@media(prefers-reduced-motion:reduce) { .cloud-station-halo { animation:none; } }
