@@ -50,3 +50,15 @@ it("rejects incomplete repeated station pages rather than returning a partial im
  vi.spyOn(client as unknown as { json: ()=>Promise<Record<string,unknown>> },"json").mockResolvedValue({data:{list:[{dn:"plant-1"}],total:2}});
  await expect(client.stations()).rejects.toThrow("لم تكتمل");
 });
+it("dates a connected station with the read minute and never reads a disconnected one", async () => {
+ const {huaweiStationFromRow,huaweiStationReading}=await import("@/lib/desk/telemetry/huawei-data");
+ const on=huaweiStationFromRow({dn:"NE=1",name:"محطة",plantStatus:"connected",currentPower:"12.5",dailyEnergy:"1314.62"});
+ const off=huaweiStationFromRow({dn:"NE=2",plantStatus:"disconnected",currentPower:"0.0",dailyEnergy:"0.0"});
+ if(!on||!off)throw new Error("station rows expected");
+ const flow=huaweiReadingFromFlow({data:{flow:{nodes:[{name:"neteco.pvms.KPI.kpiView.electricalLoad",description:{value:"233.200 kW"}}]}}},undefined);
+ const reading=huaweiStationReading(on,flow,"2026-12-27T18:46:31.500Z");
+ expect(reading).toMatchObject({ts:"2026-12-27T18:46:00.000Z",pvKw:12.5,loadKw:233.2,dayPvKwh:1314.62,gridKw:null,soc:null});
+ expect(huaweiStationReading(on,null,"2026-12-27T18:46:31.500Z").pvKw).toBe(12.5);
+ expect(()=>huaweiStationReading(off,flow,"2026-12-27T18:46:31.500Z")).toThrow("غير متصلة");
+ expect(huaweiStationFromRow({name:"بلا معرف"})).toBeNull();
+});

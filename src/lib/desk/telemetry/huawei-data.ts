@@ -32,3 +32,46 @@ export function huaweiReadingFromFlow(payload: unknown, collectedAt: unknown): R
     soc: huaweiNumber(tips["SOC"], "%"), batteryV: null, dayPvKwh: null, faults: [],
   };
 }
+
+export type HuaweiStation = {
+  id: string;
+  name: string;
+  capacityKwp: number | null;
+  collectedAt: unknown;
+  /** Only the portal's own "connected" status counts; anything else stays unread. */
+  connected: boolean;
+  powerKw: number | null;
+  dayKwh: number | null;
+};
+export function huaweiStationFromRow(row: HuaweiRow): HuaweiStation | null {
+  const id = row["dn"];
+  if (typeof id !== "string" || !id) return null;
+  return {
+    id,
+    name: String(row["name"] ?? id),
+    capacityKwp: huaweiNumber(row["installedCapacity"], "kWp"),
+    collectedAt: row["collectTime"],
+    connected: row["plantStatus"] === "connected",
+    powerKw: huaweiNumber(row["currentPower"], "kW"),
+    dayKwh: huaweiNumber(row["dailyEnergy"], "kWh"),
+  };
+}
+/**
+ * The portal shows live values without a measurement time, so a station it reports as connected is
+ * dated with the minute it was read; a disconnected station never gets a reading.
+ */
+export function huaweiStationReading(station: HuaweiStation, flow: Reading | null, readAt: string): Reading {
+  if (!station.connected) throw new Error("المحطة غير متصلة بمنصة هواوي");
+  const minute = new Date(Math.floor(Date.parse(readAt) / 60_000) * 60_000).toISOString();
+  return {
+    ts: flow?.ts || huaweiTimestamp(station.collectedAt) || minute,
+    pvKw: flow?.pvKw ?? station.powerKw,
+    loadKw: flow?.loadKw ?? null,
+    gridKw: null,
+    batteryKw: null,
+    soc: flow?.soc ?? null,
+    batteryV: null,
+    dayPvKwh: station.dayKwh,
+    faults: [],
+  };
+}

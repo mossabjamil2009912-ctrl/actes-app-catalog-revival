@@ -13,12 +13,8 @@ export async function readSystem(
   stationId: string,
   serial: string,
 ): Promise<Reading> {
-  if (brand === "huawei") {
-    const { HuaweiClient } = await import("@/lib/desk/telemetry/huawei.server");
-    const client = new HuaweiClient();
-    await client.login();
-    return client.reading(stationId);
-  }
+  if (brand === "huawei")
+    return (await import("@/lib/desk/telemetry/huawei.server")).huaweiReading(stationId);
   if (brand === "solis") {
     const m = await import("@/lib/desk/telemetry/solis.server");
     return serial ? m.solisReading(serial) : m.solisStationReading(stationId);
@@ -34,6 +30,10 @@ const yemenDay = (iso: string) => new Date(Date.parse(iso) + 3 * 3.6e6).toISOStr
 
 const SYNC_BRANDS = ["solis", "deye", "lipower", "sunsynk"] as const;
 const SYNC_EVERY_MS = 30 * 60_000;
+/** Huawei is an ordinary portal account: one sign-in serves every station, at most this often. */
+const HUAWEI_EVERY_MS = 5 * 60_000;
+/** After Huawei asks for a verification code nothing signs in again for this long. */
+const HUAWEI_CHALLENGE_WAIT_MS = 6 * 3_600_000;
 
 /**
  * Poll the least recently polled stations, store readings + daily summary, then open/resolve alerts.
@@ -81,16 +81,81 @@ async function syncOneBrand(deadline: number) {
   await before(syncAccountStations(brand), deadline);
 }
 
+/** Reads every Huawei station from one sign-in, when its turn has come; returns how many were read. */
+async function pollHuawei(deadline: number): Promise<{ ok: number; failed: number }> {
+  const { supabaseAdmin: db } = await import("@/lib/desk/db.server");
+  const key = "poll:huawei";
+  const { data: gate } = await db
+    .from("telemetry_request_state")
+    .select("next_allowed_at")
+    .eq("key", key)
+    .maybeSingle();
+  if (gate && Date.parse(gate.next_allowed_at) > Date.now()) return { ok: 0, failed: 0 };
+  const { data: systems } = await db
+    .from("monitored_systems")
+    .select("*")
+    .eq("active", true)
+    .eq("brand", "huawei")
+    .order("polled_at", { ascending: true, nullsFirst: true })
+    .order("id");
+  const rows = systems ?? [];
+  if (!rows.length) return { ok: 0, failed: 0 };
+  const wait = (ms: number) =>
+    db
+      .from("telemetry_request_state")
+      .upsert({ key, next_allowed_at: new Date(Date.now() + ms).toISOString() });
+  // Reserved before signing in, so a failed attempt is never repeated on the next minute.
+  await wait(HUAWEI_EVERY_MS);
+  const { HuaweiClient, HuaweiChallengeError } = await import("@/lib/desk/telemetry/huawei.server");
+  const client = new HuaweiClient();
+  let down: string | null = null;
+  let stations = new Map<string, Awaited<ReturnType<typeof client.stations>>[number]>();
+  try {
+    await before(client.login(), deadline + 600);
+    stations = new Map((await before(client.stations(), deadline + 600)).map((s) => [s.id, s]));
+  } catch (e) {
+    if (e instanceof HuaweiChallengeError) await wait(HUAWEI_CHALLENGE_WAIT_MS);
+    down = e instanceof Error ? e.message : "تعذر اتصال هواوي";
+    console.error("huawei account", down);
+  }
+  let ok = 0,
+    failed = 0;
+  const readAt = new Date().toISOString();
+  await runUntil(
+    rows,
+    async (s) => {
+      try {
+        const read = () => {
+          const station = stations.get(s.station_id);
+          if (!station) throw new Error("المحطة غير موجودة في حساب هواوي");
+          return client.stationReading(station, readAt);
+        };
+        if (await pollOne(s, deadline + 600, down, read)) ok++;
+        else failed++;
+      } catch (e) {
+        failed++;
+        console.error("telemetry", s.id, e instanceof Error ? e.message : e);
+      }
+    },
+    deadline,
+  );
+  return { ok, failed };
+}
+
 async function pollReserved(deadline: number, limit: number) {
   const { supabaseAdmin: db } = await import("@/lib/desk/db.server");
   await syncOneBrand(deadline).catch((e) =>
     console.error("station sync", e instanceof Error ? e.message : e),
   );
+  const huawei = await pollHuawei(deadline).catch((e) => {
+    console.error("huawei poll", e instanceof Error ? e.message : e);
+    return { ok: 0, failed: 0 };
+  });
   const { data: systems } = await db
     .from("monitored_systems")
     .select("*")
     .eq("active", true)
-    .neq("brand", "huawei") // Ordinary-account trial runs manually, never via unattended login.
+    .neq("brand", "huawei") // Read together from one sign-in by pollHuawei, never once per station.
     .order("polled_at", { ascending: true, nullsFirst: true })
     .order("id")
     .limit(limit);
@@ -114,8 +179,8 @@ async function pollReserved(deadline: number, limit: number) {
       down.set("sunsynk", e instanceof Error ? e.message : "تعذر اتصال Sunsynk Connect");
       console.error("sunsynk inverters", down.get("sunsynk"));
     }
-  let ok = 0,
-    failed = 0;
+  let ok = huawei.ok,
+    failed = huawei.failed;
   const reached = await runUntil(
     rows,
     async (s) => {
@@ -148,7 +213,12 @@ type SystemRow = Sys & {
 };
 
 /** Reads one station and stores the result; true when a dated reading arrived. */
-async function pollOne(s: SystemRow, readBy: number, accountDown: string | null): Promise<boolean> {
+async function pollOne(
+  s: SystemRow,
+  readBy: number,
+  accountDown: string | null,
+  read_?: () => Promise<Reading>,
+): Promise<boolean> {
   const { supabaseAdmin: db } = await import("@/lib/desk/db.server");
   const now = new Date().toISOString();
   // Marked before reading, so a station that stalls a run still gives the others their turn.
@@ -159,7 +229,10 @@ async function pollOne(s: SystemRow, readBy: number, accountDown: string | null)
   let read = false;
   try {
     if (accountDown) throw new Error(accountDown);
-    const r = await before(readSystem(s.brand as Brand, s.station_id, s.serial), readBy);
+    const r = await before(
+      read_ ? Promise.resolve().then(read_) : readSystem(s.brand as Brand, s.station_id, s.serial),
+      readBy,
+    );
     if (
       !hasTelemetryMeasurement(r.pvKw, r.loadKw, r.gridKw, r.soc, r.batteryV, r.dayPvKwh) ||
       !Number.isFinite(Date.parse(r.ts))

@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { huaweiObject, huaweiNumber, huaweiReadingFromFlow, type HuaweiRow } from "@/lib/desk/telemetry/huawei-data";
+import { huaweiObject, huaweiReadingFromFlow, huaweiStationFromRow, huaweiStationReading, type HuaweiRow, type HuaweiStation } from "@/lib/desk/telemetry/huawei-data";
 import type { Reading } from "@/lib/desk/telemetry/types";
 const HOST = "https://eu5.fusionsolar.huawei.com";
 const SERVICE = "/unisess/v1/auth?service=%2Fnetecowebext%2Fhome%2Findex.html";
@@ -10,6 +10,8 @@ export function huaweiSafeUrl(value: string, base = HOST): URL {
     throw new Error("رفض تحويل الدخول خارج خادم هواوي المحدد");
   return url;
 }
+/** Huawei asked for a verification code: the caller must wait a long time, never retry or bypass it. */
+export class HuaweiChallengeError extends Error {}
 /** Request-scoped session only. Never expose cookies, tokens, credentials or provider bodies. */
 export class HuaweiClient {
   private cookies = new Map<string, Map<string, string>>();
@@ -54,7 +56,7 @@ export class HuaweiClient {
       body: JSON.stringify({ organizationName: "", username: encodeURIComponent(user), password: encrypted, multiRegionName: "", verifycode: "" }),
     });
     if (String(result["errorCode"]) === "411" || result["verifyCodeCreate"])
-      throw new Error("هواوي تطلب رمز تحقق؛ توقفت التجربة دون تجاوز الحماية. استخدم حساب الربط الرسمي للاستمرار");
+      throw new HuaweiChallengeError("هواوي تطلب رمز تحقق؛ توقفت التجربة دون تجاوز الحماية. استخدم حساب الربط الرسمي للاستمرار");
     const multi = result["respMultiRegionName"];
     const target = Array.isArray(multi) ? multi[1] : result["redirectURL"];
     if (typeof target !== "string" || !target) throw new Error("رفضت هواوي الدخول؛ تحقق من تفعيل المستخدم وبياناته وصلاحياته");
@@ -67,8 +69,8 @@ export class HuaweiClient {
     if (typeof keep["payload"] !== "string" || !keep["payload"]) throw new Error("لم تكتمل جلسة هواوي");
     this.csrf = keep["payload"];
   }
-  async stations(): Promise<{ id: string; name: string; capacityKwp: number | null; collectedAt: unknown }[]> {
-    const out = new Map<string, { id: string; name: string; capacityKwp: number | null; collectedAt: unknown }>();
+  async stations(): Promise<HuaweiStation[]> {
+    const out = new Map<string, HuaweiStation>();
     for (let page=1; page<=50; page++) {
       const result = await this.json("/rest/pvms/web/station/v1/station/station-list", {
         method:"POST", headers:{ "Content-Type":"application/json", Roarand:this.csrf },
@@ -79,8 +81,8 @@ export class HuaweiClient {
       const rows = data["list"].map(huaweiObject);
       const before = out.size;
       for (const row of rows) {
-        if (typeof row["dn"] !== "string" || !row["dn"]) continue;
-        out.set(row["dn"], {id:row["dn"],name:String(row["name"] ?? row["dn"]),capacityKwp:huaweiNumber(row["installedCapacity"],"kWp"),collectedAt:row["collectTime"]});
+        const station = huaweiStationFromRow(row);
+        if (station) out.set(station.id, station);
       }
       if (rows.length === 0 || (Number(data["total"]) > 0 && out.size >= Number(data["total"]))) return [...out.values()];
       if (before === out.size || page === 50) throw new Error("لم تكتمل قائمة محطات هواوي؛ لم يتم حفظ قائمة جزئية");
@@ -92,6 +94,20 @@ export class HuaweiClient {
     if (data["success"] === false) throw new Error("تعذر جلب قراءات هواوي");
     return huaweiReadingFromFlow(data, collectedAt);
   }
+  /** A connected station's live values; a station without a flow page keeps the account list figures. */
+  async stationReading(station: HuaweiStation, readAt = new Date().toISOString()): Promise<Reading> {
+    if (!station.connected) return huaweiStationReading(station, null, readAt);
+    const flow = await this.reading(station.id, station.collectedAt).catch(() => null);
+    return huaweiStationReading(station, flow, readAt);
+  }
+}
+/** One sign-in for a single station, for the staff connection test. */
+export async function huaweiReading(stationId: string): Promise<Reading> {
+  const client = new HuaweiClient();
+  await client.login();
+  const station = (await client.stations()).find((s) => s.id === stationId);
+  if (!station) throw new Error("المحطة غير موجودة في حساب هواوي");
+  return client.stationReading(station);
 }
 export async function huaweiSync() {
   const client = new HuaweiClient();
@@ -112,9 +128,9 @@ export async function huaweiSync() {
     }
     if (!id) { missing++; continue; }
     try {
-      const reading = await client.reading(station.id,station.collectedAt);
-      if (!reading.ts || [reading.pvKw,reading.loadKw,reading.soc].every(v=>v == null)) {missing++;continue;}
-      const saved = await db.from("system_readings").upsert({system_id:id,ts:reading.ts,pv_kw:reading.pvKw,load_kw:reading.loadKw,grid_kw:reading.gridKw,soc:reading.soc,battery_v:null,day_pv_kwh:null,fault_codes:[]},{onConflict:"system_id,ts"});
+      const reading = await client.stationReading(station);
+      if (!reading.ts || [reading.pvKw,reading.loadKw,reading.soc,reading.dayPvKwh].every(v=>v == null)) {missing++;continue;}
+      const saved = await db.from("system_readings").upsert({system_id:id,ts:reading.ts,pv_kw:reading.pvKw,load_kw:reading.loadKw,grid_kw:reading.gridKw,soc:reading.soc,battery_v:null,day_pv_kwh:reading.dayPvKwh,fault_codes:[]},{onConflict:"system_id,ts"});
       if (saved.error) throw new Error("تعذر حفظ القراءة");
       const updated = await db.from("monitored_systems").update({last_seen_at:reading.ts}).eq("id",id);
       if (updated.error) throw new Error("تعذر تحديث وقت القراءة");
