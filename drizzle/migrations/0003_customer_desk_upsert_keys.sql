@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX IF NOT EXISTS customer_push_tokens_token_key ON public.customer_push_tokens(token);
+CREATE UNIQUE INDEX IF NOT EXISTS monitored_systems_brand_station_key ON public.monitored_systems(brand, station_id);
