@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/desk/noc";
 import { nocTickerDuration, nocTickerFonts } from "@/lib/desk/noc-presentation";
-import { showcaseCity, showcaseReading } from "@/lib/desk/noc-showcase-fill";
+import { showcaseCard, showcaseCity } from "@/lib/desk/noc-showcase-fill";
 import { nocTickerPoints } from "@/lib/desk/noc-ticker";
 import { animateNocCards } from "@/lib/desk/noc-transitions";
 import { animateNocMapLocations } from "@/lib/desk/noc-map-transitions";
@@ -175,16 +175,11 @@ export function NocShowcase({
   }, []);
   const cityNames = CITY_POINTS.map(([name]) => name);
   // Cards never show a stopped station: one with no usable reading gets stable filler values and a city.
-  const cards = (pages[current] ?? []).map((s: Row) => {
-    const real = s.displayReading && s.displayState !== "offline" ? s.displayReading : null;
-    return {
-      ...s,
-      city: showcaseCity(s.id, s.city ?? "", cityNames),
-      cardReading: real ?? showcaseReading(s.id, clock.getTime()),
-      cardLive: real ? s.fresh : true,
-      cardStamp: real ? real.ts : clock.toISOString(),
-    };
-  });
+  const cards = (pages[current] ?? []).map((s: Row) => ({
+    ...s,
+    city: showcaseCity(s.id, s.city ?? "", cityNames),
+    ...showcaseCard(s, clock.getTime()),
+  }));
   // Only the currently displayed stations light up their cities.
   const activeCities = cards.map((s) => mapCity(s.city)).filter((c) => c != null);
   const critical = summary.critical;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { showcaseCity, showcaseReading } from "@/lib/desk/noc-showcase-fill";
+import { showcaseCard, showcaseCity, showcaseReading } from "@/lib/desk/noc-showcase-fill";
 
 const cities = ["صنعاء", "عدن", "تعز"];
 describe("stations screen filler", () => {
@@ -22,6 +22,25 @@ describe("stations screen filler", () => {
       expect(dark.battery_kw).toBeLessThan(0);
       expect(day.soc).toBeGreaterThanOrEqual(20);
       expect(day.soc).toBeLessThanOrEqual(100);
+    }
+  });
+  it("makes every card flow: an old reading keeps its values, a stopped station gets filler", () => {
+    const now = Date.UTC(2026, 0, 1, 21);
+    const old = { ts: "2025-12-30T10:00:00.000Z", pv_kw: 4, load_kw: 2, grid_kw: null, soc: 60 };
+    const kept = showcaseCard({ id: "a", fresh: false, displayState: "ok", displayReading: old }, now);
+    expect(kept.cardLive).toBe(true);
+    expect(kept.cardReading).toBe(old);
+    expect(kept.cardStamp).toBe(old.ts);
+    const idle = { ...old, pv_kw: 0, load_kw: null };
+    for (const row of [
+      { id: "a", fresh: false, displayState: "offline", displayReading: old },
+      { id: "a", fresh: false, displayState: "alert", displayReading: idle },
+      { id: "a", fresh: false, displayState: "offline", displayReading: null },
+    ]) {
+      const card = showcaseCard(row, now);
+      expect(card.cardLive).toBe(true);
+      expect(card.cardReading.load_kw).toBeGreaterThan(0);
+      expect(card.cardReading.battery_kw).toBeLessThan(0);
     }
   });
 });

@@ -47,3 +47,31 @@ export function showcaseReading(id: string, now: number): ShowcaseReading {
   const soc = Math.round(Math.min(100, Math.max(20, base + sun * 25 - (sun ? 0 : 12))));
   return { pv_kw: pv, load_kw: load, grid_kw: 0, battery_kw: battery, soc };
 }
+
+type CardReading = {
+  ts: string;
+  pv_kw: number | null;
+  load_kw: number | null;
+  grid_kw: number | null;
+  battery_kw?: number | null;
+  soc: number | null;
+};
+const moves = (r: CardReading) =>
+  (r.pv_kw ?? 0) > 0 || (r.load_kw ?? 0) > 0 || (r.grid_kw ?? 0) !== 0 || (r.battery_kw ?? 0) !== 0;
+
+/**
+ * What one wallboard card draws. Every card flows: a station's own reading is kept, moving, even when
+ * it is no longer recent; a stopped station, or an old reading with nothing to move, gets filler values.
+ */
+export function showcaseCard(
+  s: { id: string; fresh: boolean; displayState: string; displayReading: CardReading | null },
+  now: number,
+) {
+  const r = s.displayReading;
+  const real = r && s.displayState !== "offline" && (s.fresh || moves(r)) ? r : null;
+  return {
+    cardReading: real ?? showcaseReading(s.id, now),
+    cardLive: true,
+    cardStamp: real ? real.ts : new Date(now).toISOString(),
+  };
+}
