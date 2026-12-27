@@ -1,0 +1,114 @@
+[
+ {
+  "capability": "application code (launcher, desk, engineers, catalogs, office, cloud, social, customer, noc, station)",
+  "source": "src/",
+  "outcome": "migrate",
+  "status": "migrated",
+  "next_action": "Public pages checked in a browser; data-backed flows wait on Lovable Cloud"
+ },
+ {
+  "capability": "database schema (9 ordered files, 61 tables)",
+  "source": "drizzle/migrations",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "Enable Lovable Cloud, then apply in order"
+ },
+ {
+  "capability": "catalog records",
+  "source": "imports/catalog/database (CSV)",
+  "outcome": "migrate",
+  "status": "partial",
+  "next_action": "66 catalogs readable from a bundled list; import all tables after the schema exists"
+ },
+ {
+  "capability": "customer desk, station and social records",
+  "source": "not in archive (Database.zip kept outside the code)",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "Ask the owner for CSV or JSON table exports"
+ },
+ {
+  "capability": "auth identities (ACTES Cloud email and phone accounts)",
+  "source": "cloud_accounts, cloud_users, Lovable Cloud sign-in",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "Ask for user export; first-login email verification and new password"
+ },
+ {
+  "capability": "authorization (entry code, admin password, catalog admin, publisher, NOC)",
+  "source": "src/lib/app-gate.server.ts and server handlers",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "Owner enters secrets through the secure form"
+ },
+ {
+  "capability": "static files (icons, catalogs, PDFs, fonts, audio)",
+  "source": "*.asset.json and *.local.json pointers",
+  "outcome": "migrate",
+  "status": "migrated",
+  "next_action": "740 of 781 copied; 32 unavailable files are named only by an old saved bot workflow and 9 were unused artwork"
+ },
+ {
+  "capability": "private uploaded files (5 private buckets)",
+  "source": "catalogs, crm-attachments, customer-documents, study-files, actes-media",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "Create private buckets after Cloud; owner supplies files"
+ },
+ {
+  "capability": "external providers (QuickConnect SMS, Google, Solis, Deye, Huawei, LiPower)",
+  "source": "src/lib/desk",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "Owner enters secrets; verify each"
+ },
+ {
+  "capability": "connections (n8n, GitHub, Telegram, Firebase Messaging)",
+  "source": "connector gateway",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "Link connections"
+ },
+ {
+  "capability": "public endpoints, bot callbacks and webhooks",
+  "source": "src/routes/api/public",
+  "outcome": "preserve",
+  "status": "code_migrated",
+  "next_action": "Paths kept, unauthenticated calls refused; verify with secrets"
+ },
+ {
+  "capability": "schedule desk-telemetry-poll, every minute",
+  "source": "setup/requirements.json",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "Create only at cutover so two projects do not poll at once"
+ },
+ {
+  "capability": "phone app",
+  "source": "expo/",
+  "outcome": "migrate",
+  "status": "code_migrated",
+  "next_action": "Opens actes.app until the domain moves; store identity unchanged, confirm before a store build"
+ },
+ {
+  "capability": "Windows wrapper",
+  "source": "electron/",
+  "outcome": "preserve",
+  "status": "migrated",
+  "next_action": "None"
+ },
+ {
+  "capability": "cutover (actes.app domain, n8n bot URLs)",
+  "source": "SETUP.md",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "Owner decides after verification"
+ },
+ {
+  "capability": "verification",
+  "source": "tests and browser",
+  "outcome": "migrate",
+  "status": "partial",
+  "next_action": "1858 source tests pass, 7 failed in the source project too; verify data flows after Cloud"
+ }
+]

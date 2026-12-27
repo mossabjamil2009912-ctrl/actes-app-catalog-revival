@@ -1,3 +1,4 @@
+import { apps } from "@/lib/launcher-apps";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -9,9 +10,20 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { CatalogShell } from "@/components/catalog/CatalogShell";
+import { DeskShell } from "@/components/desk/DeskShell";
+import { DatabaseNotice } from "@/components/DatabaseNotice";
+import { withoutDatabase } from "@/lib/preview-mode";
+import { isDeskPath } from "@/lib/desk/paths";
+import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
+import appIcon192 from "../assets/actes-app-icon-192.png.asset.json";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { registerAppServiceWorker } from "../lib/pwa";
+import { markPhoneApp } from "../lib/phone-app";
+import { cloudEmailLinkPath } from "@/lib/desk/actes-cloud";
 
 function NotFoundComponent() {
   return (
@@ -81,11 +93,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { name: "theme-color", content: "#ffffff" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "تطبيقات أكتس" },
+      { title: "تطبيقات أكتس | ACTES Apps" },
+      { name: "description", content: "بوابة واحدة لجميع تطبيقات أكتس" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "تطبيقات أكتس | ACTES Apps" },
+      { property: "og:description", content: "بوابة واحدة لجميع تطبيقات أكتس" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -95,7 +111,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: appIcon192.url },
+      // Warm up connections to every launcher app so opening one starts faster.
+      ...apps.filter((app) => !app.url.startsWith("/")).map((app) => ({ rel: "preconnect", href: new URL(app.url).origin })),
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -105,8 +126,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Customer Desk tokens hang off <html> so dialogs rendered outside the page keep its theme.
+  const desk = useRouterState({ select: (state) => isDeskPath(state.location.pathname) });
+  // Social media styles are scoped to this class so they never restyle the other apps.
+  const social = useRouterState({ select: (state) => state.location.pathname === "/social" || state.location.pathname.startsWith("/social/") });
   return (
-    <html lang="en">
+    <html lang="en" className={desk ? "desk-theme" : social ? "social-theme" : undefined}>
       <head>
         <HeadContent />
       </head>
@@ -120,11 +145,23 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const catalogPage = pathname === "/catalogs" || pathname.startsWith("/catalog/") || pathname === "/catalog-admin" || pathname === "/catalog-assistant";
+
+  useEffect(() => {
+    // Single registrar; refuses to run in dev, in iframes and on preview hosts.
+    void registerAppServiceWorker();
+    markPhoneApp();
+    const cloudLink = cloudEmailLinkPath(window.location.pathname, window.location.hash);
+    if (cloudLink) window.location.replace(`${cloudLink}${window.location.hash}`);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      {withoutDatabase() && !pathname.startsWith("/app/") && <DatabaseNotice />}
+      {isDeskPath(pathname) ? <DeskShell><Outlet /></DeskShell> : catalogPage ? <CatalogShell assistant={pathname !== "/catalog-assistant" && pathname !== "/catalog-admin"}><Outlet /></CatalogShell> : <Outlet />}
+      <Toaster position="top-center" />
     </QueryClientProvider>
   );
 }

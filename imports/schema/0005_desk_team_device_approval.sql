@@ -1,0 +1,12 @@
+CREATE TABLE public.desk_team_devices (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), team_id uuid NOT NULL REFERENCES public.user_team(id) ON DELETE CASCADE, token_hash text NOT NULL UNIQUE, label text NOT NULL, match_code text NOT NULL, status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected','revoked')), created_at timestamptz NOT NULL DEFAULT now(), expires_at timestamptz NOT NULL DEFAULT now() + interval '180 days', decided_at timestamptz);
+CREATE INDEX desk_team_devices_team_id_created_at ON public.desk_team_devices(team_id, created_at DESC);
+ALTER TABLE public.desk_team_devices ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.desk_team_devices FROM anon, authenticated;
+GRANT ALL ON public.desk_team_devices TO service_role;
+CREATE TABLE public.desk_device_login_limits (key text PRIMARY KEY, attempts integer NOT NULL, window_start timestamptz NOT NULL DEFAULT now());
+ALTER TABLE public.desk_device_login_limits ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.desk_device_login_limits FROM anon, authenticated;
+GRANT ALL ON public.desk_device_login_limits TO service_role;
+CREATE FUNCTION public.take_desk_device_attempt(_key text) RETURNS boolean LANGUAGE sql SET search_path = '' AS $$ INSERT INTO public.desk_device_login_limits AS a(key, attempts) VALUES (_key,1) ON CONFLICT(key) DO UPDATE SET attempts = CASE WHEN a.window_start < now() - interval '15 minutes' THEN 1 ELSE a.attempts+1 END, window_start = CASE WHEN a.window_start < now() - interval '15 minutes' THEN now() ELSE a.window_start END RETURNING a.attempts <= 30; $$;
+REVOKE EXECUTE ON FUNCTION public.take_desk_device_attempt(text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.take_desk_device_attempt(text) TO service_role;

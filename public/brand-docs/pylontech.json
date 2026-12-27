@@ -1,0 +1,663 @@
+[
+  {
+    "id": "pylontech-0",
+    "doc_type": "datasheet",
+    "product": "Fidus Plus",
+    "title": "Fidus Plus FB-L-16 / FB-L-16-Pro — Datasheet EU 2026-10",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2026/11/20/EN-SD-261026-FidusEUPlus-ResidentialSpec-Pylontech_1795159172778.pdf",
+    "asset_url": "/__l5e/assets-v1/396081ab-a102-44b9-9845-5f46eff14f8b/pylontech-0.pdf",
+    "cover": "/__l5e/assets-v1/d7e9f7ef-3ff0-4dfe-95a8-27138fb7097e/pylontech-0.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "FB-L-16",
+      "FB-L-16-Pro"
+    ],
+    "catalog_id": "4c03ccf8-8362-438f-9960-7acad6a786fe"
+  },
+  {
+    "id": "pylontech-2",
+    "doc_type": "manual",
+    "product": "LV-Hub",
+    "title": "1_5PMPA08-20027_LV-HUB-V2_User_Manual_V1.1_20250620(1)",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2026/10/19/1_5PMPA08-20027_LV-HUB-V2_User_Manual_V1.1_20250620(1)_1792378451437.pdf",
+    "asset_url": "/__l5e/assets-v1/d3dd7e11-56f1-46d6-842b-2c622d80a78d/pylontech-2.pdf",
+    "cover": "/brand-docs/thumbs/pylontech-2.webp",
+    "supported_models": [
+      "UF5000",
+      "FB-L-5.12"
+    ]
+  },
+  {
+    "id": "pylontech-7",
+    "doc_type": "datasheet",
+    "product": "ReefMagic",
+    "title": "ReefMagic — Datasheet 2026-03",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2026/07/23/EN-SD-260316-ReefMagic-Spec-Pylontech_1784791687430.pdf",
+    "asset_url": "/__l5e/assets-v1/a76e0c35-9a1b-4b62-a918-bb6b44a0be7b/pylontech-7.pdf",
+    "cover": "/__l5e/assets-v1/8f50297e-ccfc-4098-b3e3-6d1f58354c0b/pylontech-7.webp",
+    "page_count": 4,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "ReefMagic"
+    ],
+    "catalog_id": "10821c6b-885a-4a0b-afa2-3c7716611490"
+  },
+  {
+    "id": "pylontech-10",
+    "doc_type": "datasheet",
+    "product": "Fidus",
+    "title": "Fidus FB-L-5.12 — Datasheet 2026-06",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2026/06/23/EN-SD-250424-Fidus-Residential%20Spec-Pylontech_1782186321819.pdf",
+    "asset_url": "/__l5e/assets-v1/ea390364-39a9-48b3-9a65-dfb5f607fa21/pylontech-10.pdf",
+    "cover": "/__l5e/assets-v1/a7e36613-69cf-4a1b-be80-8e7594874651/pylontech-10.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "FB-L-5.12"
+    ],
+    "catalog_id": "62e07397-1ccf-4326-8177-a94653339cff"
+  },
+  {
+    "id": "pylontech-13",
+    "doc_type": "datasheet",
+    "product": "Fidus Pro",
+    "title": "EN-SD-260121-Fidus Pro-Residential Spec-Pylontech",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2026/04/10/EN-SD-260121-Fidus%20Pro-Residential%20Spec-Pylontech_1775817128940.pdf",
+    "asset_url": "/__l5e/assets-v1/b16a1fdd-cb61-4e57-a0e8-c4033752649b/pylontech-13.pdf",
+    "cover": "/brand-docs/thumbs/pylontech-13.webp",
+    "supported_models": [
+      "FB-L-5.12"
+    ]
+  },
+  {
+    "id": "pylontech-14",
+    "doc_type": "datasheet",
+    "product": "Fidus",
+    "title": "Fidus FB-L-5.12-PK — Datasheet IP20 2026-04",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2026/04/10/IP20%20Version%20-Fidus-Residential%20Spec-Pylontech_1769599494740_1775816264762.pdf",
+    "asset_url": "/__l5e/assets-v1/6873f7bc-5c62-43d4-98da-a19d50ea1924/pylontech-14.pdf",
+    "cover": "/__l5e/assets-v1/0e4e0606-e60a-44fc-b95f-be0a87a226d4/pylontech-14.webp",
+    "page_count": 1,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-16",
+    "doc_type": "compatibility",
+    "product": "General",
+    "title": "Compatibility List of Pylontech Low Voltage ESS and Inverters Ver.2.46",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2026/07/17/Compatibility%20List%20of%20Pylontech%20Low%20Voltage%20ESS%20and%20Inverters%20Ver.2.46_1784254097873.pdf",
+    "asset_url": "/__l5e/assets-v1/441a2cc4-aeb2-4f6b-8e14-7aa934351a6f/pylontech-16.pdf",
+    "cover": "/__l5e/assets-v1/bb636906-cf81-436b-9711-aaa0ab270d78/pylontech-16.webp",
+    "page_count": 5,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "UF5000",
+      "FB-L-5.12",
+      "FB-L-16"
+    ]
+  },
+  {
+    "id": "pylontech-17",
+    "doc_type": "compatibility",
+    "product": "General",
+    "title": "Compatibility List of Pylontech High Voltage ESS and Inverters Ver.2.46",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2026/11/26/Compatibility%20List%20of%20Pylontech%20High%20Voltage%20ESS%20and%20Inverters%20Ver.2.46(1)_1795658818586.pdf",
+    "asset_url": "/__l5e/assets-v1/53490b7f-1c29-4e5b-bcd0-863f53bb7859/pylontech-17.pdf",
+    "cover": "/__l5e/assets-v1/ef0be2a1-cf01-4817-b69f-de67b9a826b4/pylontech-17.webp",
+    "page_count": 6,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "PowerCube-M1C",
+      "PowerCube-M5A-64",
+      "PowerCube-M5A-180"
+    ]
+  },
+  {
+    "id": "pylontech-18",
+    "doc_type": "datasheet",
+    "product": "Fidus Plus",
+    "title": "Fidus Plus FB-L-16-PK — Datasheet IP20 2026-01",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2026/01/28/IP20%20Version%20Fidus%20Plus-Residential%20Spec-Pylontech1_1769599481892.pdf",
+    "asset_url": "/__l5e/assets-v1/5dbab544-b23d-4a5c-95e9-19eada405356/pylontech-18.pdf",
+    "cover": "/__l5e/assets-v1/2f9aec8e-b2f2-4273-b0b0-43986975f7e0/pylontech-18.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-19",
+    "doc_type": "datasheet",
+    "product": "Fidus",
+    "title": "Fidus FB-L-5.12-PK — Datasheet IP20 2026-01",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2026/01/28/IP20%20Version%20-Fidus-Residential%20Spec-Pylontech_1769599494740.pdf",
+    "asset_url": "/__l5e/assets-v1/3a5cb1ae-b6f9-4e2e-b5d5-cf592affb8d1/pylontech-19.pdf",
+    "cover": "/__l5e/assets-v1/a8eb6917-c2c7-4680-a6f5-023308211a5c/pylontech-19.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-20",
+    "doc_type": "datasheet",
+    "product": "Fidus",
+    "title": "Fidus FB-L-5.12-P — Datasheet PK 2026-01",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2026/01/28/EN-PK-250424-Fidus-Residential%20Spec-Pylontech_1769598047211.pdf",
+    "asset_url": "/__l5e/assets-v1/50d29a3e-c63c-4747-866a-c99adff96b48/pylontech-20.pdf",
+    "cover": "/__l5e/assets-v1/2f31591b-8d19-4c71-b7b2-0aaba778f2f5/pylontech-20.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-23",
+    "doc_type": "datasheet",
+    "product": "Fidus",
+    "title": "Fidus — Datasheet EU 2025-08",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2025/08/20/EN-SD-250506-Fidus-Residential%20Spec-Pylontech%282%29_20250820144510A019.pdf",
+    "asset_url": "/__l5e/assets-v1/ed371561-bc3c-4c16-a91b-ab6e115c4395/pylontech-23.pdf",
+    "cover": "/__l5e/assets-v1/02b7835f-7a0c-495a-8c90-ba48655623ff/pylontech-23.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-76",
+    "doc_type": "certificate",
+    "product": "UF5000",
+    "title": "UF5000-IEC 62619_Cert R 50598314 0001_extsigned",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/UF5000-IEC%2062619_Cert%20R%2050598314%200001_extsigned_20240926114132A204.pdf",
+    "asset_url": "/__l5e/assets-v1/f704c776-2dd6-4655-9e92-44daebf73f88/pylontech-76.pdf",
+    "cover": "/__l5e/assets-v1/33d364f6-4f66-4da9-b1a5-702518b6198e/pylontech-76.webp",
+    "page_count": 3,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-77",
+    "doc_type": "certificate",
+    "product": "UF5000",
+    "title": "UF5000 CE EMC201430EU_Cert_AE 50599484_extsigned",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/UF5000%20CE%20EMC201430EU_Cert_AE%2050599484_extsigned_20240926114122A203.pdf",
+    "asset_url": "/__l5e/assets-v1/8d5e87d4-9d7a-4b35-902d-f93c546c3eec/pylontech-77.pdf",
+    "cover": "/__l5e/assets-v1/597255b6-3f41-4452-8c5e-db23d0f8bad3/pylontech-77.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-110",
+    "doc_type": "certificate",
+    "product": "PowerCube M5",
+    "title": "M5A-180 / M5A-64 — VDE2510-R 50597940 0001_081423_extsigned",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M5-VDE2510-R%2050597940%200001_081423_extsigned_20240926113037A167.pdf",
+    "asset_url": "/__l5e/assets-v1/e45e9d4c-bd1f-4df0-95d4-ddb64703d9a4/pylontech-110.pdf",
+    "cover": "/__l5e/assets-v1/1f7ddc91-4b91-4d0a-9529-9964cdd1c319/pylontech-110.webp",
+    "page_count": 3,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "PowerCube-M5A-180",
+      "PowerCube-M5A-64"
+    ]
+  },
+  {
+    "id": "pylontech-111",
+    "doc_type": "certificate",
+    "product": "PowerCube M5",
+    "title": "M5A-180 / M5A-64 — UL1973-CU 72302029_0001-0002_081623_extsigned",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M5-UL1973-CU%2072302029_0001-0002_081623_extsigned_20240926113024A166.pdf",
+    "asset_url": "/__l5e/assets-v1/ab51e79c-a7a6-4c8b-91ed-4a50b0165b43/pylontech-111.pdf",
+    "cover": "/__l5e/assets-v1/d6f16b6d-cb15-4908-a0d1-6f0af5a44178/pylontech-111.webp",
+    "page_count": 3,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "PowerCube-M5A-180",
+      "PowerCube-M5A-64"
+    ]
+  },
+  {
+    "id": "pylontech-112",
+    "doc_type": "certificate",
+    "product": "PowerCube M5",
+    "title": "M5A-180 / M5A-64 — UKCA-AQ 50598305 0001_extsigned",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M5-UKCA-AQ%2050598305%200001_extsigned_20240926113010A165.pdf",
+    "asset_url": "/__l5e/assets-v1/48b0ca1d-84b6-47ef-9f98-873cc7e66602/pylontech-112.pdf",
+    "cover": "/__l5e/assets-v1/73f96bc6-8efb-4b81-9b16-fcf51c2443dc/pylontech-112.webp",
+    "page_count": 1,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "PowerCube-M5A-180",
+      "PowerCube-M5A-64"
+    ]
+  },
+  {
+    "id": "pylontech-113",
+    "doc_type": "certificate",
+    "product": "PowerCube M5",
+    "title": "M5A-180 / M5A-64 — UKCA_ CN235JE1 001_extsigned",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M5-UKCA_%C2%A0CN235JE1%C2%A0001_extsigned_20240926112957A164.pdf",
+    "asset_url": "/__l5e/assets-v1/a191a91c-d18d-4d62-a252-bf0e3d60a467/pylontech-113.pdf",
+    "cover": "/__l5e/assets-v1/0f858632-cd50-46f8-8d49-1999debada11/pylontech-113.webp",
+    "page_count": 1,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "PowerCube-M5A-180",
+      "PowerCube-M5A-64"
+    ]
+  },
+  {
+    "id": "pylontech-114",
+    "doc_type": "certificate",
+    "product": "PowerCube M5",
+    "title": "M5A-180 / M5A-64 — IEC62619-R 50597891 0001_081123_extsigned",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M5-IEC62619-R%2050597891%200001_081123_extsigned_20240926112944A163.pdf",
+    "asset_url": "/__l5e/assets-v1/7a72ef65-1163-45b2-b70b-adb9247dc71f/pylontech-114.pdf",
+    "cover": "/__l5e/assets-v1/963c1edb-be57-4895-bc8d-5b4ce2acc747/pylontech-114.webp",
+    "page_count": 3,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "PowerCube-M5A-180",
+      "PowerCube-M5A-64"
+    ]
+  },
+  {
+    "id": "pylontech-115",
+    "doc_type": "certificate",
+    "product": "PowerCube M5",
+    "title": "M5A-180 / M5A-64 — IEC62040-1-AK 50598310 0001_extsigned",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M5-IEC62040-1-AK%2050598310%200001_extsigned_20240926112924A162.pdf",
+    "asset_url": "/__l5e/assets-v1/8d468de6-b9c5-4718-853d-370ff423a7ad/pylontech-115.pdf",
+    "cover": "/__l5e/assets-v1/c3ce05e8-ed6c-4f84-8b8e-cd6f2379e1ba/pylontech-115.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "PowerCube-M5A-180",
+      "PowerCube-M5A-64"
+    ]
+  },
+  {
+    "id": "pylontech-116",
+    "doc_type": "certificate",
+    "product": "PowerCube M5",
+    "title": "M5A-180 / M5A-64 — CE LVD-AN 50596515 0001_extsigned",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M5-CE%20LVD-AN%C2%A050596515%C2%A00001_extsigned_20240926112902A161.pdf",
+    "asset_url": "/__l5e/assets-v1/3a6195d8-d1a5-47e7-a78c-03ea60708bd1/pylontech-116.pdf",
+    "cover": "/__l5e/assets-v1/ca5bb77b-30c0-42ef-8a31-83cdd3a97d36/pylontech-116.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "PowerCube-M5A-180",
+      "PowerCube-M5A-64"
+    ]
+  },
+  {
+    "id": "pylontech-117",
+    "doc_type": "certificate",
+    "product": "PowerCube M5",
+    "title": "M5A-180 / M5A-64 — CE EMC-CN235JE1 001_extsigned",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M5-CE%20EMC-CN235JE1%C2%A0001_extsigned_20240926112848A160.pdf",
+    "asset_url": "/__l5e/assets-v1/2ac0506c-f2f1-4333-bba0-4af949d07f7f/pylontech-117.pdf",
+    "cover": "/__l5e/assets-v1/1fb16de6-8575-410f-bfbc-b9c48c5ebe88/pylontech-117.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "PowerCube-M5A-180",
+      "PowerCube-M5A-64"
+    ]
+  },
+  {
+    "id": "pylontech-138",
+    "doc_type": "certificate",
+    "product": "PowerCube M1C",
+    "title": "PowerCube-M1C-VDE2510-R50529560 0001~0003",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M1C-VDE2510-R50529560%200001~0003_20240926112325A134.pdf",
+    "asset_url": "/__l5e/assets-v1/90d81ef6-2125-4262-aebf-03fdd0d9549c/pylontech-138.pdf",
+    "cover": "/__l5e/assets-v1/7018c21d-0313-468f-b993-36f287bb2829/pylontech-138.webp",
+    "page_count": 4,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-139",
+    "doc_type": "certificate",
+    "product": "PowerCube M1C",
+    "title": "PowerCube-M1C-UKCA- CN21AS4D 002",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M1C-UKCA-%20CN21AS4D%20002_20240926112315A133.pdf",
+    "asset_url": "/__l5e/assets-v1/a94a84cb-d4a6-48db-906c-452c0417f759/pylontech-139.pdf",
+    "cover": "/__l5e/assets-v1/932abf46-3955-44a0-a808-fcfd2e8e4be1/pylontech-139.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-140",
+    "doc_type": "certificate",
+    "product": "PowerCube M1C",
+    "title": "PowerCube-M1C-IEC62040-1-AK50526020 0001",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M1C-IEC62040-1-AK50526020%200001_20240926112306A132.pdf",
+    "asset_url": "/__l5e/assets-v1/af999c98-bc4d-4fac-b36b-4d657de377f5/pylontech-140.pdf",
+    "cover": "/__l5e/assets-v1/e26f3edb-d952-41e9-a1b5-a26afcb42721/pylontech-140.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-141",
+    "doc_type": "certificate",
+    "product": "PowerCube M1C",
+    "title": "PowerCube-M1C-EMC-AV 50520725 0001",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M1C-EMC-AV%2050520725%200001_20240926112256A131.pdf",
+    "asset_url": "/__l5e/assets-v1/4f7f3966-500d-46a3-aaed-93dcbfad8f0a/pylontech-141.pdf",
+    "cover": "/__l5e/assets-v1/71ac4b45-11d6-418c-9f04-61045354b6ee/pylontech-141.webp",
+    "page_count": 1,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-142",
+    "doc_type": "certificate",
+    "product": "PowerCube M1C",
+    "title": "PowerCube-M1C-CE LVD-AN50523777 0001",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/26/PowerCube-M1C-CE%20LVD-AN50523777%200001_20240926112248A130.pdf",
+    "asset_url": "/__l5e/assets-v1/3832376c-5aeb-4832-acb0-56622df91c07/pylontech-142.pdf",
+    "cover": "/__l5e/assets-v1/5b4f3a8a-68e2-4b74-a65a-a77c813c23d7/pylontech-142.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-234",
+    "doc_type": "datasheet",
+    "product": "A300-HY",
+    "title": "A300-HY — Product Portfolio 2025-08",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2025/08/12/A300-HY%20Portfolio_20250812120410A710.pdf",
+    "asset_url": "/__l5e/assets-v1/b0f740e4-cd54-4ace-b712-b57b2da3a6b4/pylontech-234.pdf",
+    "cover": "/__l5e/assets-v1/f75ecffa-ecf3-4587-a4eb-164ab6511684/pylontech-234.webp",
+    "page_count": 2,
+    "source_page": "https://en.pylontech.com.cn/service/downloads",
+    "supported_models": [
+      "A300-HY"
+    ],
+    "catalog_id": "bab31501-4a68-4e39-8b35-cfbf9d5a8fb0"
+  },
+  {
+    "id": "pylontech-254",
+    "doc_type": "manual",
+    "product": "UF5000",
+    "title": "UF5000 — Operation Manual V1.1",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/25/5PMPA08-00204-UF5000%20Installation%20manual-V1.1_20240925123054A047.pdf",
+    "asset_url": "/__l5e/assets-v1/d1c220f0-ce5d-44c0-9d46-b28e8779e243/pylontech-254.pdf",
+    "cover": "/__l5e/assets-v1/7c834e3b-c6e6-4786-abb4-d8926f4c2c85/pylontech-254.webp",
+    "verified_full_manual": true,
+    "supported_models": [
+      "UF5000"
+    ],
+    "page_count": 36,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-255",
+    "doc_type": "manual",
+    "product": "RV/RT12100",
+    "title": "RV12100 Operation Manual (V1.0)-20RVSV0801 Version-0914",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/25/RV12100%20Operation%20Manual%20%28V1.0%29-20RVSV0801%20Version-0914_20240925123028A046.pdf",
+    "asset_url": "/__l5e/assets-v1/47328b52-46c4-4f4c-b203-9a8d77a4f5dd/pylontech-255.pdf",
+    "cover": "/brand-docs/thumbs/pylontech-255.webp",
+    "supported_models": [
+      "RV12100CH"
+    ]
+  },
+  {
+    "id": "pylontech-279",
+    "doc_type": "manual",
+    "product": "M5A-180",
+    "title": "M5A-180 / M5A-64 — Operation Manual V1.0",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/25/C%26I%20ESS-Operation%C2%A0Manual%C2%A0-M5%C2%A05PMPA08-00181_V1.0_20240925114702A020.pdf",
+    "asset_url": "/__l5e/assets-v1/96e378fd-adc5-4d07-8070-ff1d7835b76f/pylontech-279.pdf",
+    "cover": "/__l5e/assets-v1/a3c82d3f-75f1-4132-b857-8374c4a8f486/pylontech-279.webp",
+    "verified_full_manual": true,
+    "supported_models": [
+      "PowerCube-M5A-180",
+      "PowerCube-M5A-64"
+    ],
+    "page_count": 76,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-285",
+    "doc_type": "manual",
+    "product": "PowerCube M1C",
+    "title": "M1C — Operation Manual",
+    "language": "en",
+    "url": "https://global-site.oss-eu-central-1.aliyuncs.com/upload/2024/09/25/C%26I%20ESS-Installation%20Manual--PowerCube-M1C%205PMPA08-00015-AS0MPCM1C312%20EU%20UL_V1.0_20240925114253A014.pdf",
+    "asset_url": "/__l5e/assets-v1/4acda286-f61c-402b-962d-f834496c6189/pylontech-285.pdf",
+    "cover": "/__l5e/assets-v1/9944b77a-a987-4529-8a0f-2aa5fc35fd8f/pylontech-285.webp",
+    "verified_full_manual": true,
+    "supported_models": [
+      "PowerCube-M1-C"
+    ],
+    "page_count": 68,
+    "source_page": "https://en.pylontech.com.cn/service/downloads"
+  },
+  {
+    "id": "pylontech-manual-a300-hy",
+    "doc_type": "manual",
+    "product": "A300-HY",
+    "title": "A300-HY — User Manual",
+    "language": "en",
+    "url": "https://www.ledandsolar.co.uk/cdn/shop/files/A300_CE_SOLIS_UserManual_V1.1_20251212_red.pdf?v=15677509383628490851",
+    "asset_url": "/__l5e/assets-v1/a662d63a-df5b-4986-9fa3-beb74805607d/pylontech-manual-a300-hy.pdf",
+    "cover": "/__l5e/assets-v1/66eba0aa-c98c-44eb-aaa9-a8af872ec6e8/pylontech-manual-a300-hy.webp",
+    "verified_full_manual": true,
+    "supported_models": [
+      "A300-HY"
+    ],
+    "page_count": 142,
+    "source_page": "https://www.ledandsolar.co.uk/"
+  },
+  {
+    "id": "pylontech-manual-fidus",
+    "doc_type": "manual",
+    "product": "Fidus",
+    "title": "Fidus FB-L-5.12 — Operation Manual V1.6",
+    "language": "en",
+    "url": "https://www.pylontech.au/profile/upload_au/2026/08/11/Installation manual - 5PMPA08-20057_FB-L-5.12_User_Manual_V1.6_20260403_1786413247948.pdf",
+    "asset_url": "/__l5e/assets-v1/55529c7a-b1b7-4ff9-8b02-42036c048c8c/pylontech-manual-fidus.pdf",
+    "cover": "/__l5e/assets-v1/1e165b06-14ab-4ca1-9254-57b79b4f0155/pylontech-manual-fidus.webp",
+    "verified_full_manual": true,
+    "supported_models": [
+      "FB-L-5.12",
+      "FB-L-5.12-B"
+    ],
+    "page_count": 44,
+    "source_page": "https://www.pylontech.au/service/downloads"
+  },
+  {
+    "id": "pylontech-manual-fidus-plus",
+    "doc_type": "manual",
+    "product": "Fidus Plus",
+    "title": "Fidus Plus FB-L-16 — Operation Manual V1.0",
+    "language": "en",
+    "url": "https://www.ledandsolar.co.uk/cdn/shop/files/FB-L-16_User_Manual_EU_V1.0.pdf?v=12065315974393678174",
+    "asset_url": "/__l5e/assets-v1/e45b840e-6df1-42dd-8a15-608521a50075/pylontech-manual-fidus-plus.pdf",
+    "cover": "/__l5e/assets-v1/31694055-d981-4a83-9ed2-b7962c5ebf15/pylontech-manual-fidus-plus.webp",
+    "verified_full_manual": true,
+    "supported_models": [
+      "FB-L-16",
+      "FB-L-16-Pro"
+    ],
+    "page_count": 52,
+    "source_page": "https://www.ledandsolar.co.uk/"
+  },
+  {
+    "id": "pylontech-manual-reefmagic",
+    "doc_type": "manual",
+    "product": "ReefMagic",
+    "title": "ReefMagic — User Manual AU V1.0",
+    "language": "en",
+    "url": "https://www.pylontech.au/profile/upload_au/2026/07/28/Installation manual_Reefmagic_User Manual_AU_V1.0_20260702_1785223247031.pdf",
+    "asset_url": "/__l5e/assets-v1/5d5b8e7f-ffd4-474a-9dde-831851342264/pylontech-manual-reefmagic.pdf",
+    "cover": "/__l5e/assets-v1/3f650a01-fc91-47b5-aedc-7fc44b810ffc/pylontech-manual-reefmagic.webp",
+    "verified_full_manual": true,
+    "supported_models": [
+      "ReefMagic"
+    ],
+    "page_count": 64,
+    "source_page": "https://www.pylontech.au/service/downloads"
+  },
+  {
+    "id": "pylontech-m1d-instructions",
+    "doc_type": "guide",
+    "product": "M1D",
+    "title": "M1D-200 — Product Instruction V1.0",
+    "language": "en",
+    "url": "/catalogs/923edad1-c2ff-40f9-b6d6-eab7eca9aa79.pdf",
+    "supported_models": [
+      "PowerCube-M1D-200"
+    ],
+    "page_count": 19,
+    "catalog_id": "923edad1-c2ff-40f9-b6d6-eab7eca9aa79",
+    "asset_url": "/__l5e/assets-v1/dc015c4a-1bdb-4b71-a2c7-3aa258d6414c/pylontech-m1d-instructions.pdf",
+    "cover": "/__l5e/assets-v1/a1bca029-ec0b-4e5e-b462-670e4b8c63e8/pylontech-m1d-instructions.webp"
+  },
+  {
+    "id": "pylontech-uf5000-datasheet",
+    "doc_type": "datasheet",
+    "product": "UF5000",
+    "title": "UF5000 — Datasheet",
+    "language": "en",
+    "url": "/catalogs/4f3dfa42-d0ee-47c5-b0d7-6f7880133ee9.pdf",
+    "supported_models": [
+      "UF5000"
+    ],
+    "page_count": 1,
+    "catalog_id": "4f3dfa42-d0ee-47c5-b0d7-6f7880133ee9",
+    "asset_url": "/__l5e/assets-v1/6f3159ff-406b-47f8-b0e0-d0f3617f95d3/pylontech-uf5000-datasheet.pdf",
+    "cover": "/__l5e/assets-v1/e5a1bd91-06ad-4664-a329-803c93bcfe44/pylontech-uf5000-datasheet.webp"
+  },
+  {
+    "id": "pylontech-rv12100ch-datasheet",
+    "catalog_id": "b413c219-e0af-4de1-aa8d-6c29bccb17c4",
+    "doc_type": "datasheet",
+    "title": "RV12100CH — Datasheet",
+    "product": "RV12100CH",
+    "language": "en",
+    "url": "/catalogs/b413c219-e0af-4de1-aa8d-6c29bccb17c4.pdf",
+    "page_count": 2,
+    "supported_models": [
+      "RV12100CH"
+    ],
+    "asset_url": "/__l5e/assets-v1/fc274eda-127f-48c4-9e75-9e3a86950f59/pylontech-rv12100ch-datasheet.pdf",
+    "cover": "/__l5e/assets-v1/85247430-df69-48a5-a715-27912a0681c9/pylontech-rv12100ch-datasheet.webp"
+  },
+  {
+    "id": "pylontech-rv12200-datasheet",
+    "catalog_id": "adf98cf5-f4e2-4647-922a-f1c1b0d3770a",
+    "doc_type": "datasheet",
+    "title": "RV12200 — Datasheet",
+    "product": "RV12200",
+    "language": "en",
+    "url": "/catalogs/adf98cf5-f4e2-4647-922a-f1c1b0d3770a.pdf",
+    "page_count": 2,
+    "supported_models": [
+      "RV12200"
+    ],
+    "asset_url": "/__l5e/assets-v1/408e11ef-6608-42f3-b2e1-354325277837/pylontech-rv12200-datasheet.pdf",
+    "cover": "/__l5e/assets-v1/e794aa32-f5e7-468a-92c1-f8c6de84d359/pylontech-rv12200-datasheet.webp"
+  },
+  {
+    "id": "pylontech-rv12314-datasheet",
+    "catalog_id": "c13431e2-5e75-4cb3-9d9b-79ccd818f12c",
+    "doc_type": "datasheet",
+    "title": "RV12314 — Datasheet",
+    "product": "RV12314",
+    "language": "en",
+    "url": "/catalogs/c13431e2-5e75-4cb3-9d9b-79ccd818f12c.pdf",
+    "page_count": 2,
+    "supported_models": [
+      "RV12314"
+    ],
+    "asset_url": "/__l5e/assets-v1/fe5f6f89-c6dd-42fa-97ad-b16c17eba9f3/pylontech-rv12314-datasheet.pdf",
+    "cover": "/__l5e/assets-v1/7e59e01f-5156-42e0-88b0-578505bcd07c/pylontech-rv12314-datasheet.webp"
+  },
+  {
+    "id": "pylontech-m1c-datasheet",
+    "catalog_id": "800f1395-d21e-43f8-a703-50fd625aa2a9",
+    "doc_type": "datasheet",
+    "title": "M1C — Datasheet",
+    "product": "M1C",
+    "language": "en",
+    "url": "/catalogs/800f1395-d21e-43f8-a703-50fd625aa2a9.pdf",
+    "page_count": 2,
+    "supported_models": [
+      "M1C"
+    ],
+    "asset_url": "/__l5e/assets-v1/075ac482-25c0-49aa-b23e-606bcf2214c3/pylontech-m1c-datasheet.pdf",
+    "cover": "/__l5e/assets-v1/7634a2f9-a961-4218-b0f7-7f78bbca2378/pylontech-m1c-datasheet.webp"
+  },
+  {
+    "id": "pylontech-m1d-datasheet",
+    "catalog_id": "53232252-1f3a-40dc-bd54-ee6dcb5f6ee9",
+    "doc_type": "datasheet",
+    "title": "M1D — Datasheet",
+    "product": "M1D",
+    "language": "en",
+    "url": "/catalogs/53232252-1f3a-40dc-bd54-ee6dcb5f6ee9.pdf",
+    "page_count": 2,
+    "supported_models": [
+      "M1D"
+    ],
+    "asset_url": "/__l5e/assets-v1/ff5ccd6a-38a7-402a-8208-73785a4238a7/pylontech-m1d-datasheet.pdf",
+    "cover": "/__l5e/assets-v1/60cc8b6a-a425-4a3b-a59a-f04b0257d998/pylontech-m1d-datasheet.webp"
+  },
+  {
+    "id": "pylontech-m5a64-datasheet",
+    "catalog_id": "da2625b3-e1bb-46de-8f5f-38a65245793f",
+    "doc_type": "datasheet",
+    "title": "M5A-64 — Datasheet",
+    "product": "M5A-64",
+    "language": "en",
+    "url": "/catalogs/da2625b3-e1bb-46de-8f5f-38a65245793f.pdf",
+    "page_count": 7,
+    "supported_models": [
+      "M5A-64"
+    ],
+    "asset_url": "/__l5e/assets-v1/e8bb01f3-daca-4308-82d7-69bdeb2bb5b1/pylontech-m5a64-datasheet.pdf",
+    "cover": "/__l5e/assets-v1/aba481fa-3adb-4220-b31d-fcedb68d5c22/pylontech-m5a64-datasheet.webp"
+  },
+  {
+    "id": "pylontech-l260hy-datasheet",
+    "catalog_id": "697b991a-4f4b-4473-8dd7-25ff476ba366",
+    "doc_type": "datasheet",
+    "title": "L260-HY — Datasheet",
+    "product": "L260-HY",
+    "language": "en",
+    "url": "/catalogs/697b991a-4f4b-4473-8dd7-25ff476ba366.pdf",
+    "page_count": 2,
+    "supported_models": [
+      "L260-HY"
+    ],
+    "asset_url": "/__l5e/assets-v1/ae803b32-8415-4263-a28d-0fd4c1c147cf/pylontech-l260hy-datasheet.pdf",
+    "cover": "/__l5e/assets-v1/1792a379-1256-4dda-bbbb-18b3427952c3/pylontech-l260hy-datasheet.webp"
+  }
+]

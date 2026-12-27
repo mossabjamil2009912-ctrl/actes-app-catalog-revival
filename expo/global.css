@@ -2,41 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
-/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. iOS system colors, with the
-   accents from Apple's increased-contrast set and a darker light muted text so every pairing clears 4.5:1. */
+/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. ACTES: the logo's red on a neutral
+   ground, graphite ink from its lettering; the dark appearance is the graphite of the app icon. */
 @layer base {
   :root {
-    --background: 242 242 247;
-    --foreground: 0 0 0;
+    --background: 250 250 250;
+    --foreground: 43 43 46;
     --card: 255 255 255;
-    --card-foreground: 0 0 0;
-    --primary: 0 64 221;
+    --card-foreground: 43 43 46;
+    --primary: 222 0 0;
     --primary-foreground: 255 255 255;
-    --secondary: 229 229 234;
-    --secondary-foreground: 0 0 0;
-    --muted: 229 229 234;
-    --muted-foreground: 92 92 97;
-    --destructive: 215 0 21;
+    --secondary: 236 236 238;
+    --secondary-foreground: 43 43 46;
+    --muted: 236 236 238;
+    --muted-foreground: 96 96 100;
+    --destructive: 176 0 24;
     --destructive-foreground: 255 255 255;
-    --border: 231 231 232;
-    --input: 229 229 234;
+    --border: 228 228 230;
+    --input: 236 236 238;
   }
 
   .dark:root {
-    --background: 0 0 0;
-    --foreground: 255 255 255;
-    --card: 28 28 30;
-    --card-foreground: 255 255 255;
-    --primary: 64 156 255;
-    --primary-foreground: 0 0 0;
-    --secondary: 44 44 46;
-    --secondary-foreground: 255 255 255;
-    --muted: 44 44 46;
-    --muted-foreground: 152 152 157;
-    --destructive: 255 69 58;
+    --background: 18 19 22;
+    --foreground: 245 245 246;
+    --card: 30 31 35;
+    --card-foreground: 245 245 246;
+    --primary: 232 24 24;
+    --primary-foreground: 255 255 255;
+    --secondary: 42 43 48;
+    --secondary-foreground: 245 245 246;
+    --muted: 42 43 48;
+    --muted-foreground: 162 162 168;
+    --destructive: 255 99 88;
     --destructive-foreground: 0 0 0;
-    --border: 56 56 58;
-    --input: 44 44 46;
+    --border: 52 53 58;
+    --input: 42 43 48;
   }
 }
 

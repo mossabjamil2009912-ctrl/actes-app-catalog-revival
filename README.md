@@ -1,29 +1,25 @@
-# Welcome to your Lovable project
+# تطبيقات أكتس — ACTES Apps
 
-This project was built with [Lovable](https://lovable.dev).
+مشروع واحد يضم تطبيقات أكتس كلها: قائمة التطبيقات، إدارة العملاء والمبيعات، بوابة المهندسين، الكتالوجات ودليل المنتجات، أدوات مكتب أكتس، ACTES Cloud، مواقع التواصل الاجتماعي ومسار العملاء.
 
-## Build with Lovable
+- العنوان المعتمد حاليًا: https://actes.app — يمكن تغييره لاحقًا.
+- كل الروابط تتبع النطاق المفتوح حاليًا؛ لا عنوان ثابت لأي مشروع آخر في الكود.
+- **نقل المشروع أو استيراده:** اقرأ [`SETUP.md`](SETUP.md)؛ قائمة المفاتيح والخزائن والجدولة في `setup/requirements.json`.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## أين يقع كل تطبيق
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+| التطبيق | الصفحات | الكود |
+| --- | --- | --- |
+| قائمة التطبيقات | `/` | `src/routes/index.tsx`، `src/lib/launcher-apps.ts` |
+| إدارة العملاء والمبيعات، بوابة المهندسين، ACTES Cloud، مسار العملاء | `/desk`، `/engineers`، `/cloud`، `/customer` | `src/lib/desk`، `src/components/desk` |
+| الكتالوجات | `/catalogs` | `src/lib/catalog`، `src/components/catalog` |
+| أدوات المكتب | `/office` | `src/lib/office`، `src/components/office` |
+| مواقع التواصل | `/social` | `src/lib/social`، `src/components/social` |
 
-## Development
+## التشغيل والفحص
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```text
+bun install
+bun run dev
+bun run test
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS

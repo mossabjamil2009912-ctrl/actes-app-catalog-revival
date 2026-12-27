@@ -1,0 +1,21 @@
+import { describe, expect, it } from "vitest";
+import { suntechModels } from "@/lib/catalog/suntech-families";
+
+describe("suntech capacity matching", () => {
+  it("maps datasheets to their exact power range", () => {
+    expect(suntechModels({ title: "Suntech 580-600W", keywords: "STP600S-C72/Nsh+" })).toEqual(["580-600W"]);
+    expect(suntechModels({ title: "سنتك 700-720W", keywords: "STPXXXS-D66-Nsh+" })).toEqual(["700-745W"]);
+    expect(suntechModels({ title: "Suntech 715-745W", keywords: "STP745S-D66-Nsh+" })).toEqual(["700-745W"]);
+  });
+  it("shares the global installation manual with both ranges", () => {
+    expect(suntechModels({ title: "Suntech Module Manual", keywords: "installation manual, C72/Nsh+, D66-Nsh+" })).toEqual(["580-600W", "700-745W"]);
+  });
+});
+
+describe("suntech warranty", () => {
+  it("attaches the 2026 global warranty to both power ranges", async () => {
+    const { allSuntechDocuments } = await import("@/lib/catalog/suntech-families");
+    for (const m of ["580-600W", "700-745W"] as const)
+      expect(allSuntechDocuments([], m).filter((d) => d.doc_type === "warranty")).toHaveLength(1);
+  });
+});

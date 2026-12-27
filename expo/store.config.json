@@ -1,0 +1,33 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "ACTES: App Launcher",
+        "subtitle": "Your apps in one tidy list",
+        "description": "ACTES gives you a clean, simple place to browse your apps and open any of them with a tap.\n\nA single list shows everything available, and each entry opens on its own detail screen so you can focus on one thing at a time. If you land somewhere that does not exist, a clear message and a button take you straight back to the list.\n\nThe interface supports Arabic, with right-to-left text that reads naturally. Smooth animations, subtle haptic feedback, and soft blur and gradient effects make moving around feel polished and responsive.\n\nACTES can also send notifications and offers quick actions from the home screen icon, so the apps you rely on stay close at hand.\n\nOpen ACTES and keep your apps organized.",
+        "keywords": [
+          "directory",
+          "browse",
+          "catalog",
+          "organizer",
+          "shortcuts",
+          "menu",
+          "hub",
+          "Arabic",
+          "manage"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "ACTES: App Launcher",
+        "shortDescription": "Browse your apps in one clean list and open each one with a single tap.",
+        "fullDescription": "ACTES is a simple app launcher that brings your apps together in one organized list. Open it, scan the entries, and tap the one you want to see.\n\nEvery entry has its own detail screen, so you can focus on a single app without distraction. If a page cannot be found, a clear message appears with a button that returns you to the app list.\n\nThe interface is built with Arabic users in mind. Text reads right to left, and the layout feels natural for Arabic readers.\n\nThe experience is smooth and responsive. Animations are fluid, haptic feedback confirms your taps, and soft gradients and blur effects give the screens a modern look.\n\nStay in the loop with notifications, and jump to key actions quickly with shortcuts from the home screen icon.\n\nWhy choose this launcher:\n- One organized list of apps\n- A dedicated detail screen for each entry\n- Right-to-left Arabic text support\n- Smooth animations and haptic feedback\n- Notifications and home screen quick actions\n\nInstall it to keep your apps tidy and easy to reach."
+      }
+    }
+  }
+}

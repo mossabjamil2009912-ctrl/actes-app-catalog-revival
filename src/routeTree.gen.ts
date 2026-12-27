@@ -10,33 +10,1141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ActesLogoDotpngRouteImport } from './routes/actes-logo[.]png'
+import { Route as ActsRouteImport } from './routes/acts'
+import { Route as CatalogAdminRouteImport } from './routes/catalog-admin'
+import { Route as CatalogAssistantRouteImport } from './routes/catalog-assistant'
+import { Route as CatalogsRouteImport } from './routes/catalogs'
+import { Route as CloudRouteImport } from './routes/cloud'
+import { Route as CustomerRouteImport } from './routes/customer'
+import { Route as DeskRouteImport } from './routes/desk'
+import { Route as EngineersRouteImport } from './routes/engineers'
+import { Route as GateRouteImport } from './routes/gate'
+import { Route as NocRouteImport } from './routes/noc'
+import { Route as OfficeRouteImport } from './routes/office'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SocialRouteImport } from './routes/social'
+import { Route as UserRouteImport } from './routes/user'
+import { Route as ActsIndexRouteImport } from './routes/acts.index'
+import { Route as ActsAddRouteImport } from './routes/acts_.add'
+import { Route as ActsJoinRouteImport } from './routes/acts_.join'
+import { Route as ApiAssistantSpeechRouteImport } from './routes/api/assistant-speech'
+import { Route as ApiAssistantTranscribeRouteImport } from './routes/api/assistant-transcribe'
+import { Route as AppAppIdRouteImport } from './routes/app.$appId'
+import { Route as CatalogIdRouteImport } from './routes/catalog.$id'
+import { Route as CatalogsFileRouteImport } from './routes/catalogs_.$file'
+import { Route as CloudHomeRouteImport } from './routes/cloud_.home'
+import { Route as CloudResetRouteImport } from './routes/cloud_.reset'
+import { Route as DeskCatalogsRouteImport } from './routes/desk_.catalogs'
+import { Route as OfficeCompressRouteImport } from './routes/office_.compress'
+import { Route as OfficeEditRouteImport } from './routes/office_.edit'
+import { Route as OfficeExcelToPdfRouteImport } from './routes/office_.excel-to-pdf'
+import { Route as OfficeMergeRouteImport } from './routes/office_.merge'
+import { Route as OfficeOrganizeRouteImport } from './routes/office_.organize'
+import { Route as OfficePdfToExcelRouteImport } from './routes/office_.pdf-to-excel'
+import { Route as OfficePdfToImagesRouteImport } from './routes/office_.pdf-to-images'
+import { Route as OfficeSplitRouteImport } from './routes/office_.split'
+import { Route as OfficeStampRouteImport } from './routes/office_.stamp'
+import { Route as OfficeTranslateRouteImport } from './routes/office_.translate'
+import { Route as RCodeRouteImport } from './routes/r/$code'
+import { Route as SCodeRouteImport } from './routes/s/$code'
+import { Route as SocialIndexRouteImport } from './routes/social.index'
+import { Route as SocialAccountsRouteImport } from './routes/social.accounts'
+import { Route as SocialAnalyticsRouteImport } from './routes/social.analytics'
+import { Route as SocialHistoryRouteImport } from './routes/social.history'
+import { Route as SocialMediaRouteImport } from './routes/social.media'
+import { Route as SocialScheduledRouteImport } from './routes/social.scheduled'
+import { Route as SocialSettingsRouteImport } from './routes/social.settings'
+import { Route as StationTokenRouteImport } from './routes/station.$token'
+import { Route as ActsRateTokenRouteImport } from './routes/acts.rate.$token'
+import { Route as ApiPublicActsBridgeRouteImport } from './routes/api/public/acts-bridge'
+import { Route as ApiPublicAppVersionRouteImport } from './routes/api/public/app-version'
+import { Route as ApiPublicAssistantSpeechRouteImport } from './routes/api/public/assistant-speech'
+import { Route as ApiPublicAssistantStudyRouteImport } from './routes/api/public/assistant-study'
+import { Route as ApiPublicBotButtonLockRouteImport } from './routes/api/public/bot-button-lock'
+import { Route as ApiPublicBotCatalogRouteImport } from './routes/api/public/bot-catalog'
+import { Route as ApiPublicBotDiagnoseRouteImport } from './routes/api/public/bot-diagnose'
+import { Route as ApiPublicBotDocumentRouteImport } from './routes/api/public/bot-document'
+import { Route as ApiPublicBotMediaRouteImport } from './routes/api/public/bot-media'
+import { Route as ApiPublicBotMessageRouteImport } from './routes/api/public/bot-message'
+import { Route as ApiPublicBotOrderRouteImport } from './routes/api/public/bot-order'
+import { Route as ApiPublicBotOrderStatusRouteImport } from './routes/api/public/bot-order-status'
+import { Route as ApiPublicBotPausedRouteImport } from './routes/api/public/bot-paused'
+import { Route as ApiPublicBotReportRequestRouteImport } from './routes/api/public/bot-report-request'
+import { Route as ApiPublicBotStepRouteImport } from './routes/api/public/bot-step'
+import { Route as ApiPublicBotTicketRouteImport } from './routes/api/public/bot-ticket'
+import { Route as ApiPublicCatalogAssistantRouteImport } from './routes/api/public/catalog-assistant'
+import { Route as ApiPublicCatalogCoverRouteImport } from './routes/api/public/catalog-cover'
+import { Route as ApiPublicCatalogFixQuestionRouteImport } from './routes/api/public/catalog-fix-question'
+import { Route as ApiPublicCatalogPdfRouteImport } from './routes/api/public/catalog-pdf'
+import { Route as ApiPublicCrmMediaRouteImport } from './routes/api/public/crm-media'
+import { Route as ApiPublicCustomerLinkRouteImport } from './routes/api/public/customer-link'
+import { Route as ApiPublicDesktopAppRouteImport } from './routes/api/public/desktop-app'
+import { Route as ApiPublicHeaderImageRouteImport } from './routes/api/public/header-image'
+import { Route as CatalogsThumbsFileRouteImport } from './routes/catalogs_.thumbs.$file'
+import { Route as CloudInviteTokenRouteImport } from './routes/cloud_.invite.$token'
+import { Route as ApiPublicCatalogAskRouteImport } from './routes/api/public/catalog/ask'
+import { Route as ApiPublicCatalogAssistantStreamRouteImport } from './routes/api/public/catalog/assistant-stream'
+import { Route as ApiPublicCatalogLibraryExportRouteImport } from './routes/api/public/catalog/library-export'
+import { Route as ApiPublicCatalogLibrarySpecsExportRouteImport } from './routes/api/public/catalog/library-specs-export'
+import { Route as ApiPublicCatalogSpeakRouteImport } from './routes/api/public/catalog/speak'
+import { Route as ApiPublicCatalogTranscribeRouteImport } from './routes/api/public/catalog/transcribe'
+import { Route as ApiPublicJobsCatalogSyncRouteImport } from './routes/api/public/jobs/catalog-sync'
+import { Route as ApiPublicJobsGithubBackupRouteImport } from './routes/api/public/jobs/github-backup'
+import { Route as ApiPublicJobsStationWeeklyRouteImport } from './routes/api/public/jobs/station-weekly'
+import { Route as ApiPublicJobsStudySmsRouteImport } from './routes/api/public/jobs/study-sms'
+import { Route as ApiPublicJobsTelemetryPollRouteImport } from './routes/api/public/jobs/telemetry-poll'
+import { Route as ApiPublicCatalogFileIdRouteImport } from './routes/api/public/catalog/file/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActesLogoDotpngRoute = ActesLogoDotpngRouteImport.update({
+  id: '/actes-logo.png',
+  path: '/actes-logo.png',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActsRoute = ActsRouteImport.update({
+  id: '/acts',
+  path: '/acts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogAdminRoute = CatalogAdminRouteImport.update({
+  id: '/catalog-admin',
+  path: '/catalog-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogAssistantRoute = CatalogAssistantRouteImport.update({
+  id: '/catalog-assistant',
+  path: '/catalog-assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogsRoute = CatalogsRouteImport.update({
+  id: '/catalogs',
+  path: '/catalogs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CloudRoute = CloudRouteImport.update({
+  id: '/cloud',
+  path: '/cloud',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerRoute = CustomerRouteImport.update({
+  id: '/customer',
+  path: '/customer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeskRoute = DeskRouteImport.update({
+  id: '/desk',
+  path: '/desk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EngineersRoute = EngineersRouteImport.update({
+  id: '/engineers',
+  path: '/engineers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GateRoute = GateRouteImport.update({
+  id: '/gate',
+  path: '/gate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NocRoute = NocRouteImport.update({
+  id: '/noc',
+  path: '/noc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeRoute = OfficeRouteImport.update({
+  id: '/office',
+  path: '/office',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SocialRoute = SocialRouteImport.update({
+  id: '/social',
+  path: '/social',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserRoute = UserRouteImport.update({
+  id: '/user',
+  path: '/user',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActsIndexRoute = ActsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ActsRoute,
+} as any)
+const ActsAddRoute = ActsAddRouteImport.update({
+  id: '/acts_/add',
+  path: '/acts/add',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActsJoinRoute = ActsJoinRouteImport.update({
+  id: '/acts_/join',
+  path: '/acts/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAssistantSpeechRoute = ApiAssistantSpeechRouteImport.update({
+  id: '/api/assistant-speech',
+  path: '/api/assistant-speech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAssistantTranscribeRoute = ApiAssistantTranscribeRouteImport.update({
+  id: '/api/assistant-transcribe',
+  path: '/api/assistant-transcribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAppIdRoute = AppAppIdRouteImport.update({
+  id: '/app/$appId',
+  path: '/app/$appId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogIdRoute = CatalogIdRouteImport.update({
+  id: '/catalog/$id',
+  path: '/catalog/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogsFileRoute = CatalogsFileRouteImport.update({
+  id: '/catalogs_/$file',
+  path: '/catalogs/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CloudHomeRoute = CloudHomeRouteImport.update({
+  id: '/cloud_/home',
+  path: '/cloud/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CloudResetRoute = CloudResetRouteImport.update({
+  id: '/cloud_/reset',
+  path: '/cloud/reset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeskCatalogsRoute = DeskCatalogsRouteImport.update({
+  id: '/desk_/catalogs',
+  path: '/desk/catalogs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeCompressRoute = OfficeCompressRouteImport.update({
+  id: '/office_/compress',
+  path: '/office/compress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeEditRoute = OfficeEditRouteImport.update({
+  id: '/office_/edit',
+  path: '/office/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeExcelToPdfRoute = OfficeExcelToPdfRouteImport.update({
+  id: '/office_/excel-to-pdf',
+  path: '/office/excel-to-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeMergeRoute = OfficeMergeRouteImport.update({
+  id: '/office_/merge',
+  path: '/office/merge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeOrganizeRoute = OfficeOrganizeRouteImport.update({
+  id: '/office_/organize',
+  path: '/office/organize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficePdfToExcelRoute = OfficePdfToExcelRouteImport.update({
+  id: '/office_/pdf-to-excel',
+  path: '/office/pdf-to-excel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficePdfToImagesRoute = OfficePdfToImagesRouteImport.update({
+  id: '/office_/pdf-to-images',
+  path: '/office/pdf-to-images',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeSplitRoute = OfficeSplitRouteImport.update({
+  id: '/office_/split',
+  path: '/office/split',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeStampRoute = OfficeStampRouteImport.update({
+  id: '/office_/stamp',
+  path: '/office/stamp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeTranslateRoute = OfficeTranslateRouteImport.update({
+  id: '/office_/translate',
+  path: '/office/translate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RCodeRoute = RCodeRouteImport.update({
+  id: '/r/$code',
+  path: '/r/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SCodeRoute = SCodeRouteImport.update({
+  id: '/s/$code',
+  path: '/s/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SocialIndexRoute = SocialIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SocialRoute,
+} as any)
+const SocialAccountsRoute = SocialAccountsRouteImport.update({
+  id: '/accounts',
+  path: '/accounts',
+  getParentRoute: () => SocialRoute,
+} as any)
+const SocialAnalyticsRoute = SocialAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => SocialRoute,
+} as any)
+const SocialHistoryRoute = SocialHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => SocialRoute,
+} as any)
+const SocialMediaRoute = SocialMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => SocialRoute,
+} as any)
+const SocialScheduledRoute = SocialScheduledRouteImport.update({
+  id: '/scheduled',
+  path: '/scheduled',
+  getParentRoute: () => SocialRoute,
+} as any)
+const SocialSettingsRoute = SocialSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => SocialRoute,
+} as any)
+const StationTokenRoute = StationTokenRouteImport.update({
+  id: '/station/$token',
+  path: '/station/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActsRateTokenRoute = ActsRateTokenRouteImport.update({
+  id: '/rate/$token',
+  path: '/rate/$token',
+  getParentRoute: () => ActsRoute,
+} as any)
+const ApiPublicActsBridgeRoute = ApiPublicActsBridgeRouteImport.update({
+  id: '/api/public/acts-bridge',
+  path: '/api/public/acts-bridge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAppVersionRoute = ApiPublicAppVersionRouteImport.update({
+  id: '/api/public/app-version',
+  path: '/api/public/app-version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAssistantSpeechRoute =
+  ApiPublicAssistantSpeechRouteImport.update({
+    id: '/api/public/assistant-speech',
+    path: '/api/public/assistant-speech',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicAssistantStudyRoute = ApiPublicAssistantStudyRouteImport.update({
+  id: '/api/public/assistant-study',
+  path: '/api/public/assistant-study',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotButtonLockRoute = ApiPublicBotButtonLockRouteImport.update({
+  id: '/api/public/bot-button-lock',
+  path: '/api/public/bot-button-lock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotCatalogRoute = ApiPublicBotCatalogRouteImport.update({
+  id: '/api/public/bot-catalog',
+  path: '/api/public/bot-catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotDiagnoseRoute = ApiPublicBotDiagnoseRouteImport.update({
+  id: '/api/public/bot-diagnose',
+  path: '/api/public/bot-diagnose',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotDocumentRoute = ApiPublicBotDocumentRouteImport.update({
+  id: '/api/public/bot-document',
+  path: '/api/public/bot-document',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotMediaRoute = ApiPublicBotMediaRouteImport.update({
+  id: '/api/public/bot-media',
+  path: '/api/public/bot-media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotMessageRoute = ApiPublicBotMessageRouteImport.update({
+  id: '/api/public/bot-message',
+  path: '/api/public/bot-message',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotOrderRoute = ApiPublicBotOrderRouteImport.update({
+  id: '/api/public/bot-order',
+  path: '/api/public/bot-order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotOrderStatusRoute = ApiPublicBotOrderStatusRouteImport.update({
+  id: '/api/public/bot-order-status',
+  path: '/api/public/bot-order-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotPausedRoute = ApiPublicBotPausedRouteImport.update({
+  id: '/api/public/bot-paused',
+  path: '/api/public/bot-paused',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotReportRequestRoute =
+  ApiPublicBotReportRequestRouteImport.update({
+    id: '/api/public/bot-report-request',
+    path: '/api/public/bot-report-request',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicBotStepRoute = ApiPublicBotStepRouteImport.update({
+  id: '/api/public/bot-step',
+  path: '/api/public/bot-step',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotTicketRoute = ApiPublicBotTicketRouteImport.update({
+  id: '/api/public/bot-ticket',
+  path: '/api/public/bot-ticket',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCatalogAssistantRoute =
+  ApiPublicCatalogAssistantRouteImport.update({
+    id: '/api/public/catalog-assistant',
+    path: '/api/public/catalog-assistant',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCatalogCoverRoute = ApiPublicCatalogCoverRouteImport.update({
+  id: '/api/public/catalog-cover',
+  path: '/api/public/catalog-cover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCatalogFixQuestionRoute =
+  ApiPublicCatalogFixQuestionRouteImport.update({
+    id: '/api/public/catalog-fix-question',
+    path: '/api/public/catalog-fix-question',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCatalogPdfRoute = ApiPublicCatalogPdfRouteImport.update({
+  id: '/api/public/catalog-pdf',
+  path: '/api/public/catalog-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCrmMediaRoute = ApiPublicCrmMediaRouteImport.update({
+  id: '/api/public/crm-media',
+  path: '/api/public/crm-media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCustomerLinkRoute = ApiPublicCustomerLinkRouteImport.update({
+  id: '/api/public/customer-link',
+  path: '/api/public/customer-link',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDesktopAppRoute = ApiPublicDesktopAppRouteImport.update({
+  id: '/api/public/desktop-app',
+  path: '/api/public/desktop-app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHeaderImageRoute = ApiPublicHeaderImageRouteImport.update({
+  id: '/api/public/header-image',
+  path: '/api/public/header-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogsThumbsFileRoute = CatalogsThumbsFileRouteImport.update({
+  id: '/catalogs_/thumbs/$file',
+  path: '/catalogs/thumbs/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CloudInviteTokenRoute = CloudInviteTokenRouteImport.update({
+  id: '/cloud_/invite/$token',
+  path: '/cloud/invite/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCatalogAskRoute = ApiPublicCatalogAskRouteImport.update({
+  id: '/api/public/catalog/ask',
+  path: '/api/public/catalog/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCatalogAssistantStreamRoute =
+  ApiPublicCatalogAssistantStreamRouteImport.update({
+    id: '/api/public/catalog/assistant-stream',
+    path: '/api/public/catalog/assistant-stream',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCatalogLibraryExportRoute =
+  ApiPublicCatalogLibraryExportRouteImport.update({
+    id: '/api/public/catalog/library-export',
+    path: '/api/public/catalog/library-export',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCatalogLibrarySpecsExportRoute =
+  ApiPublicCatalogLibrarySpecsExportRouteImport.update({
+    id: '/api/public/catalog/library-specs-export',
+    path: '/api/public/catalog/library-specs-export',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCatalogSpeakRoute = ApiPublicCatalogSpeakRouteImport.update({
+  id: '/api/public/catalog/speak',
+  path: '/api/public/catalog/speak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCatalogTranscribeRoute =
+  ApiPublicCatalogTranscribeRouteImport.update({
+    id: '/api/public/catalog/transcribe',
+    path: '/api/public/catalog/transcribe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicJobsCatalogSyncRoute =
+  ApiPublicJobsCatalogSyncRouteImport.update({
+    id: '/api/public/jobs/catalog-sync',
+    path: '/api/public/jobs/catalog-sync',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicJobsGithubBackupRoute =
+  ApiPublicJobsGithubBackupRouteImport.update({
+    id: '/api/public/jobs/github-backup',
+    path: '/api/public/jobs/github-backup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicJobsStationWeeklyRoute =
+  ApiPublicJobsStationWeeklyRouteImport.update({
+    id: '/api/public/jobs/station-weekly',
+    path: '/api/public/jobs/station-weekly',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicJobsStudySmsRoute = ApiPublicJobsStudySmsRouteImport.update({
+  id: '/api/public/jobs/study-sms',
+  path: '/api/public/jobs/study-sms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicJobsTelemetryPollRoute =
+  ApiPublicJobsTelemetryPollRouteImport.update({
+    id: '/api/public/jobs/telemetry-poll',
+    path: '/api/public/jobs/telemetry-poll',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCatalogFileIdRoute = ApiPublicCatalogFileIdRouteImport.update({
+  id: '/api/public/catalog/file/$id',
+  path: '/api/public/catalog/file/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/actes-logo.png': typeof ActesLogoDotpngRoute
+  '/acts': typeof ActsRouteWithChildren
+  '/catalog-admin': typeof CatalogAdminRoute
+  '/catalog-assistant': typeof CatalogAssistantRoute
+  '/catalogs': typeof CatalogsRoute
+  '/cloud': typeof CloudRoute
+  '/customer': typeof CustomerRoute
+  '/desk': typeof DeskRoute
+  '/engineers': typeof EngineersRoute
+  '/gate': typeof GateRoute
+  '/noc': typeof NocRoute
+  '/office': typeof OfficeRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/social': typeof SocialRouteWithChildren
+  '/user': typeof UserRoute
+  '/acts/add': typeof ActsAddRoute
+  '/acts/join': typeof ActsJoinRoute
+  '/api/assistant-speech': typeof ApiAssistantSpeechRoute
+  '/api/assistant-transcribe': typeof ApiAssistantTranscribeRoute
+  '/app/$appId': typeof AppAppIdRoute
+  '/catalog/$id': typeof CatalogIdRoute
+  '/catalogs/$file': typeof CatalogsFileRoute
+  '/cloud/home': typeof CloudHomeRoute
+  '/cloud/reset': typeof CloudResetRoute
+  '/desk/catalogs': typeof DeskCatalogsRoute
+  '/office/compress': typeof OfficeCompressRoute
+  '/office/edit': typeof OfficeEditRoute
+  '/office/excel-to-pdf': typeof OfficeExcelToPdfRoute
+  '/office/merge': typeof OfficeMergeRoute
+  '/office/organize': typeof OfficeOrganizeRoute
+  '/office/pdf-to-excel': typeof OfficePdfToExcelRoute
+  '/office/pdf-to-images': typeof OfficePdfToImagesRoute
+  '/office/split': typeof OfficeSplitRoute
+  '/office/stamp': typeof OfficeStampRoute
+  '/office/translate': typeof OfficeTranslateRoute
+  '/r/$code': typeof RCodeRoute
+  '/s/$code': typeof SCodeRoute
+  '/social/accounts': typeof SocialAccountsRoute
+  '/social/analytics': typeof SocialAnalyticsRoute
+  '/social/history': typeof SocialHistoryRoute
+  '/social/media': typeof SocialMediaRoute
+  '/social/scheduled': typeof SocialScheduledRoute
+  '/social/settings': typeof SocialSettingsRoute
+  '/station/$token': typeof StationTokenRoute
+  '/acts/': typeof ActsIndexRoute
+  '/social/': typeof SocialIndexRoute
+  '/acts/rate/$token': typeof ActsRateTokenRoute
+  '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
+  '/api/public/app-version': typeof ApiPublicAppVersionRoute
+  '/api/public/assistant-speech': typeof ApiPublicAssistantSpeechRoute
+  '/api/public/assistant-study': typeof ApiPublicAssistantStudyRoute
+  '/api/public/bot-button-lock': typeof ApiPublicBotButtonLockRoute
+  '/api/public/bot-catalog': typeof ApiPublicBotCatalogRoute
+  '/api/public/bot-diagnose': typeof ApiPublicBotDiagnoseRoute
+  '/api/public/bot-document': typeof ApiPublicBotDocumentRoute
+  '/api/public/bot-media': typeof ApiPublicBotMediaRoute
+  '/api/public/bot-message': typeof ApiPublicBotMessageRoute
+  '/api/public/bot-order': typeof ApiPublicBotOrderRoute
+  '/api/public/bot-order-status': typeof ApiPublicBotOrderStatusRoute
+  '/api/public/bot-paused': typeof ApiPublicBotPausedRoute
+  '/api/public/bot-report-request': typeof ApiPublicBotReportRequestRoute
+  '/api/public/bot-step': typeof ApiPublicBotStepRoute
+  '/api/public/bot-ticket': typeof ApiPublicBotTicketRoute
+  '/api/public/catalog-assistant': typeof ApiPublicCatalogAssistantRoute
+  '/api/public/catalog-cover': typeof ApiPublicCatalogCoverRoute
+  '/api/public/catalog-fix-question': typeof ApiPublicCatalogFixQuestionRoute
+  '/api/public/catalog-pdf': typeof ApiPublicCatalogPdfRoute
+  '/api/public/crm-media': typeof ApiPublicCrmMediaRoute
+  '/api/public/customer-link': typeof ApiPublicCustomerLinkRoute
+  '/api/public/desktop-app': typeof ApiPublicDesktopAppRoute
+  '/api/public/header-image': typeof ApiPublicHeaderImageRoute
+  '/catalogs/thumbs/$file': typeof CatalogsThumbsFileRoute
+  '/cloud/invite/$token': typeof CloudInviteTokenRoute
+  '/api/public/catalog/ask': typeof ApiPublicCatalogAskRoute
+  '/api/public/catalog/assistant-stream': typeof ApiPublicCatalogAssistantStreamRoute
+  '/api/public/catalog/library-export': typeof ApiPublicCatalogLibraryExportRoute
+  '/api/public/catalog/library-specs-export': typeof ApiPublicCatalogLibrarySpecsExportRoute
+  '/api/public/catalog/speak': typeof ApiPublicCatalogSpeakRoute
+  '/api/public/catalog/transcribe': typeof ApiPublicCatalogTranscribeRoute
+  '/api/public/jobs/catalog-sync': typeof ApiPublicJobsCatalogSyncRoute
+  '/api/public/jobs/github-backup': typeof ApiPublicJobsGithubBackupRoute
+  '/api/public/jobs/station-weekly': typeof ApiPublicJobsStationWeeklyRoute
+  '/api/public/jobs/study-sms': typeof ApiPublicJobsStudySmsRoute
+  '/api/public/jobs/telemetry-poll': typeof ApiPublicJobsTelemetryPollRoute
+  '/api/public/catalog/file/$id': typeof ApiPublicCatalogFileIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/actes-logo.png': typeof ActesLogoDotpngRoute
+  '/catalog-admin': typeof CatalogAdminRoute
+  '/catalog-assistant': typeof CatalogAssistantRoute
+  '/catalogs': typeof CatalogsRoute
+  '/cloud': typeof CloudRoute
+  '/customer': typeof CustomerRoute
+  '/desk': typeof DeskRoute
+  '/engineers': typeof EngineersRoute
+  '/gate': typeof GateRoute
+  '/noc': typeof NocRoute
+  '/office': typeof OfficeRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/user': typeof UserRoute
+  '/acts/add': typeof ActsAddRoute
+  '/acts/join': typeof ActsJoinRoute
+  '/api/assistant-speech': typeof ApiAssistantSpeechRoute
+  '/api/assistant-transcribe': typeof ApiAssistantTranscribeRoute
+  '/app/$appId': typeof AppAppIdRoute
+  '/catalog/$id': typeof CatalogIdRoute
+  '/catalogs/$file': typeof CatalogsFileRoute
+  '/cloud/home': typeof CloudHomeRoute
+  '/cloud/reset': typeof CloudResetRoute
+  '/desk/catalogs': typeof DeskCatalogsRoute
+  '/office/compress': typeof OfficeCompressRoute
+  '/office/edit': typeof OfficeEditRoute
+  '/office/excel-to-pdf': typeof OfficeExcelToPdfRoute
+  '/office/merge': typeof OfficeMergeRoute
+  '/office/organize': typeof OfficeOrganizeRoute
+  '/office/pdf-to-excel': typeof OfficePdfToExcelRoute
+  '/office/pdf-to-images': typeof OfficePdfToImagesRoute
+  '/office/split': typeof OfficeSplitRoute
+  '/office/stamp': typeof OfficeStampRoute
+  '/office/translate': typeof OfficeTranslateRoute
+  '/r/$code': typeof RCodeRoute
+  '/s/$code': typeof SCodeRoute
+  '/social/accounts': typeof SocialAccountsRoute
+  '/social/analytics': typeof SocialAnalyticsRoute
+  '/social/history': typeof SocialHistoryRoute
+  '/social/media': typeof SocialMediaRoute
+  '/social/scheduled': typeof SocialScheduledRoute
+  '/social/settings': typeof SocialSettingsRoute
+  '/station/$token': typeof StationTokenRoute
+  '/acts': typeof ActsIndexRoute
+  '/social': typeof SocialIndexRoute
+  '/acts/rate/$token': typeof ActsRateTokenRoute
+  '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
+  '/api/public/app-version': typeof ApiPublicAppVersionRoute
+  '/api/public/assistant-speech': typeof ApiPublicAssistantSpeechRoute
+  '/api/public/assistant-study': typeof ApiPublicAssistantStudyRoute
+  '/api/public/bot-button-lock': typeof ApiPublicBotButtonLockRoute
+  '/api/public/bot-catalog': typeof ApiPublicBotCatalogRoute
+  '/api/public/bot-diagnose': typeof ApiPublicBotDiagnoseRoute
+  '/api/public/bot-document': typeof ApiPublicBotDocumentRoute
+  '/api/public/bot-media': typeof ApiPublicBotMediaRoute
+  '/api/public/bot-message': typeof ApiPublicBotMessageRoute
+  '/api/public/bot-order': typeof ApiPublicBotOrderRoute
+  '/api/public/bot-order-status': typeof ApiPublicBotOrderStatusRoute
+  '/api/public/bot-paused': typeof ApiPublicBotPausedRoute
+  '/api/public/bot-report-request': typeof ApiPublicBotReportRequestRoute
+  '/api/public/bot-step': typeof ApiPublicBotStepRoute
+  '/api/public/bot-ticket': typeof ApiPublicBotTicketRoute
+  '/api/public/catalog-assistant': typeof ApiPublicCatalogAssistantRoute
+  '/api/public/catalog-cover': typeof ApiPublicCatalogCoverRoute
+  '/api/public/catalog-fix-question': typeof ApiPublicCatalogFixQuestionRoute
+  '/api/public/catalog-pdf': typeof ApiPublicCatalogPdfRoute
+  '/api/public/crm-media': typeof ApiPublicCrmMediaRoute
+  '/api/public/customer-link': typeof ApiPublicCustomerLinkRoute
+  '/api/public/desktop-app': typeof ApiPublicDesktopAppRoute
+  '/api/public/header-image': typeof ApiPublicHeaderImageRoute
+  '/catalogs/thumbs/$file': typeof CatalogsThumbsFileRoute
+  '/cloud/invite/$token': typeof CloudInviteTokenRoute
+  '/api/public/catalog/ask': typeof ApiPublicCatalogAskRoute
+  '/api/public/catalog/assistant-stream': typeof ApiPublicCatalogAssistantStreamRoute
+  '/api/public/catalog/library-export': typeof ApiPublicCatalogLibraryExportRoute
+  '/api/public/catalog/library-specs-export': typeof ApiPublicCatalogLibrarySpecsExportRoute
+  '/api/public/catalog/speak': typeof ApiPublicCatalogSpeakRoute
+  '/api/public/catalog/transcribe': typeof ApiPublicCatalogTranscribeRoute
+  '/api/public/jobs/catalog-sync': typeof ApiPublicJobsCatalogSyncRoute
+  '/api/public/jobs/github-backup': typeof ApiPublicJobsGithubBackupRoute
+  '/api/public/jobs/station-weekly': typeof ApiPublicJobsStationWeeklyRoute
+  '/api/public/jobs/study-sms': typeof ApiPublicJobsStudySmsRoute
+  '/api/public/jobs/telemetry-poll': typeof ApiPublicJobsTelemetryPollRoute
+  '/api/public/catalog/file/$id': typeof ApiPublicCatalogFileIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/actes-logo.png': typeof ActesLogoDotpngRoute
+  '/acts': typeof ActsRouteWithChildren
+  '/catalog-admin': typeof CatalogAdminRoute
+  '/catalog-assistant': typeof CatalogAssistantRoute
+  '/catalogs': typeof CatalogsRoute
+  '/cloud': typeof CloudRoute
+  '/customer': typeof CustomerRoute
+  '/desk': typeof DeskRoute
+  '/engineers': typeof EngineersRoute
+  '/gate': typeof GateRoute
+  '/noc': typeof NocRoute
+  '/office': typeof OfficeRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/social': typeof SocialRouteWithChildren
+  '/user': typeof UserRoute
+  '/acts_/add': typeof ActsAddRoute
+  '/acts_/join': typeof ActsJoinRoute
+  '/api/assistant-speech': typeof ApiAssistantSpeechRoute
+  '/api/assistant-transcribe': typeof ApiAssistantTranscribeRoute
+  '/app/$appId': typeof AppAppIdRoute
+  '/catalog/$id': typeof CatalogIdRoute
+  '/catalogs_/$file': typeof CatalogsFileRoute
+  '/cloud_/home': typeof CloudHomeRoute
+  '/cloud_/reset': typeof CloudResetRoute
+  '/desk_/catalogs': typeof DeskCatalogsRoute
+  '/office_/compress': typeof OfficeCompressRoute
+  '/office_/edit': typeof OfficeEditRoute
+  '/office_/excel-to-pdf': typeof OfficeExcelToPdfRoute
+  '/office_/merge': typeof OfficeMergeRoute
+  '/office_/organize': typeof OfficeOrganizeRoute
+  '/office_/pdf-to-excel': typeof OfficePdfToExcelRoute
+  '/office_/pdf-to-images': typeof OfficePdfToImagesRoute
+  '/office_/split': typeof OfficeSplitRoute
+  '/office_/stamp': typeof OfficeStampRoute
+  '/office_/translate': typeof OfficeTranslateRoute
+  '/r/$code': typeof RCodeRoute
+  '/s/$code': typeof SCodeRoute
+  '/social/accounts': typeof SocialAccountsRoute
+  '/social/analytics': typeof SocialAnalyticsRoute
+  '/social/history': typeof SocialHistoryRoute
+  '/social/media': typeof SocialMediaRoute
+  '/social/scheduled': typeof SocialScheduledRoute
+  '/social/settings': typeof SocialSettingsRoute
+  '/station/$token': typeof StationTokenRoute
+  '/acts/': typeof ActsIndexRoute
+  '/social/': typeof SocialIndexRoute
+  '/acts/rate/$token': typeof ActsRateTokenRoute
+  '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
+  '/api/public/app-version': typeof ApiPublicAppVersionRoute
+  '/api/public/assistant-speech': typeof ApiPublicAssistantSpeechRoute
+  '/api/public/assistant-study': typeof ApiPublicAssistantStudyRoute
+  '/api/public/bot-button-lock': typeof ApiPublicBotButtonLockRoute
+  '/api/public/bot-catalog': typeof ApiPublicBotCatalogRoute
+  '/api/public/bot-diagnose': typeof ApiPublicBotDiagnoseRoute
+  '/api/public/bot-document': typeof ApiPublicBotDocumentRoute
+  '/api/public/bot-media': typeof ApiPublicBotMediaRoute
+  '/api/public/bot-message': typeof ApiPublicBotMessageRoute
+  '/api/public/bot-order': typeof ApiPublicBotOrderRoute
+  '/api/public/bot-order-status': typeof ApiPublicBotOrderStatusRoute
+  '/api/public/bot-paused': typeof ApiPublicBotPausedRoute
+  '/api/public/bot-report-request': typeof ApiPublicBotReportRequestRoute
+  '/api/public/bot-step': typeof ApiPublicBotStepRoute
+  '/api/public/bot-ticket': typeof ApiPublicBotTicketRoute
+  '/api/public/catalog-assistant': typeof ApiPublicCatalogAssistantRoute
+  '/api/public/catalog-cover': typeof ApiPublicCatalogCoverRoute
+  '/api/public/catalog-fix-question': typeof ApiPublicCatalogFixQuestionRoute
+  '/api/public/catalog-pdf': typeof ApiPublicCatalogPdfRoute
+  '/api/public/crm-media': typeof ApiPublicCrmMediaRoute
+  '/api/public/customer-link': typeof ApiPublicCustomerLinkRoute
+  '/api/public/desktop-app': typeof ApiPublicDesktopAppRoute
+  '/api/public/header-image': typeof ApiPublicHeaderImageRoute
+  '/catalogs_/thumbs/$file': typeof CatalogsThumbsFileRoute
+  '/cloud_/invite/$token': typeof CloudInviteTokenRoute
+  '/api/public/catalog/ask': typeof ApiPublicCatalogAskRoute
+  '/api/public/catalog/assistant-stream': typeof ApiPublicCatalogAssistantStreamRoute
+  '/api/public/catalog/library-export': typeof ApiPublicCatalogLibraryExportRoute
+  '/api/public/catalog/library-specs-export': typeof ApiPublicCatalogLibrarySpecsExportRoute
+  '/api/public/catalog/speak': typeof ApiPublicCatalogSpeakRoute
+  '/api/public/catalog/transcribe': typeof ApiPublicCatalogTranscribeRoute
+  '/api/public/jobs/catalog-sync': typeof ApiPublicJobsCatalogSyncRoute
+  '/api/public/jobs/github-backup': typeof ApiPublicJobsGithubBackupRoute
+  '/api/public/jobs/station-weekly': typeof ApiPublicJobsStationWeeklyRoute
+  '/api/public/jobs/study-sms': typeof ApiPublicJobsStudySmsRoute
+  '/api/public/jobs/telemetry-poll': typeof ApiPublicJobsTelemetryPollRoute
+  '/api/public/catalog/file/$id': typeof ApiPublicCatalogFileIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/actes-logo.png'
+    | '/acts'
+    | '/catalog-admin'
+    | '/catalog-assistant'
+    | '/catalogs'
+    | '/cloud'
+    | '/customer'
+    | '/desk'
+    | '/engineers'
+    | '/gate'
+    | '/noc'
+    | '/office'
+    | '/reset-password'
+    | '/social'
+    | '/user'
+    | '/acts/add'
+    | '/acts/join'
+    | '/api/assistant-speech'
+    | '/api/assistant-transcribe'
+    | '/app/$appId'
+    | '/catalog/$id'
+    | '/catalogs/$file'
+    | '/cloud/home'
+    | '/cloud/reset'
+    | '/desk/catalogs'
+    | '/office/compress'
+    | '/office/edit'
+    | '/office/excel-to-pdf'
+    | '/office/merge'
+    | '/office/organize'
+    | '/office/pdf-to-excel'
+    | '/office/pdf-to-images'
+    | '/office/split'
+    | '/office/stamp'
+    | '/office/translate'
+    | '/r/$code'
+    | '/s/$code'
+    | '/social/accounts'
+    | '/social/analytics'
+    | '/social/history'
+    | '/social/media'
+    | '/social/scheduled'
+    | '/social/settings'
+    | '/station/$token'
+    | '/acts/'
+    | '/social/'
+    | '/acts/rate/$token'
+    | '/api/public/acts-bridge'
+    | '/api/public/app-version'
+    | '/api/public/assistant-speech'
+    | '/api/public/assistant-study'
+    | '/api/public/bot-button-lock'
+    | '/api/public/bot-catalog'
+    | '/api/public/bot-diagnose'
+    | '/api/public/bot-document'
+    | '/api/public/bot-media'
+    | '/api/public/bot-message'
+    | '/api/public/bot-order'
+    | '/api/public/bot-order-status'
+    | '/api/public/bot-paused'
+    | '/api/public/bot-report-request'
+    | '/api/public/bot-step'
+    | '/api/public/bot-ticket'
+    | '/api/public/catalog-assistant'
+    | '/api/public/catalog-cover'
+    | '/api/public/catalog-fix-question'
+    | '/api/public/catalog-pdf'
+    | '/api/public/crm-media'
+    | '/api/public/customer-link'
+    | '/api/public/desktop-app'
+    | '/api/public/header-image'
+    | '/catalogs/thumbs/$file'
+    | '/cloud/invite/$token'
+    | '/api/public/catalog/ask'
+    | '/api/public/catalog/assistant-stream'
+    | '/api/public/catalog/library-export'
+    | '/api/public/catalog/library-specs-export'
+    | '/api/public/catalog/speak'
+    | '/api/public/catalog/transcribe'
+    | '/api/public/jobs/catalog-sync'
+    | '/api/public/jobs/github-backup'
+    | '/api/public/jobs/station-weekly'
+    | '/api/public/jobs/study-sms'
+    | '/api/public/jobs/telemetry-poll'
+    | '/api/public/catalog/file/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/actes-logo.png'
+    | '/catalog-admin'
+    | '/catalog-assistant'
+    | '/catalogs'
+    | '/cloud'
+    | '/customer'
+    | '/desk'
+    | '/engineers'
+    | '/gate'
+    | '/noc'
+    | '/office'
+    | '/reset-password'
+    | '/user'
+    | '/acts/add'
+    | '/acts/join'
+    | '/api/assistant-speech'
+    | '/api/assistant-transcribe'
+    | '/app/$appId'
+    | '/catalog/$id'
+    | '/catalogs/$file'
+    | '/cloud/home'
+    | '/cloud/reset'
+    | '/desk/catalogs'
+    | '/office/compress'
+    | '/office/edit'
+    | '/office/excel-to-pdf'
+    | '/office/merge'
+    | '/office/organize'
+    | '/office/pdf-to-excel'
+    | '/office/pdf-to-images'
+    | '/office/split'
+    | '/office/stamp'
+    | '/office/translate'
+    | '/r/$code'
+    | '/s/$code'
+    | '/social/accounts'
+    | '/social/analytics'
+    | '/social/history'
+    | '/social/media'
+    | '/social/scheduled'
+    | '/social/settings'
+    | '/station/$token'
+    | '/acts'
+    | '/social'
+    | '/acts/rate/$token'
+    | '/api/public/acts-bridge'
+    | '/api/public/app-version'
+    | '/api/public/assistant-speech'
+    | '/api/public/assistant-study'
+    | '/api/public/bot-button-lock'
+    | '/api/public/bot-catalog'
+    | '/api/public/bot-diagnose'
+    | '/api/public/bot-document'
+    | '/api/public/bot-media'
+    | '/api/public/bot-message'
+    | '/api/public/bot-order'
+    | '/api/public/bot-order-status'
+    | '/api/public/bot-paused'
+    | '/api/public/bot-report-request'
+    | '/api/public/bot-step'
+    | '/api/public/bot-ticket'
+    | '/api/public/catalog-assistant'
+    | '/api/public/catalog-cover'
+    | '/api/public/catalog-fix-question'
+    | '/api/public/catalog-pdf'
+    | '/api/public/crm-media'
+    | '/api/public/customer-link'
+    | '/api/public/desktop-app'
+    | '/api/public/header-image'
+    | '/catalogs/thumbs/$file'
+    | '/cloud/invite/$token'
+    | '/api/public/catalog/ask'
+    | '/api/public/catalog/assistant-stream'
+    | '/api/public/catalog/library-export'
+    | '/api/public/catalog/library-specs-export'
+    | '/api/public/catalog/speak'
+    | '/api/public/catalog/transcribe'
+    | '/api/public/jobs/catalog-sync'
+    | '/api/public/jobs/github-backup'
+    | '/api/public/jobs/station-weekly'
+    | '/api/public/jobs/study-sms'
+    | '/api/public/jobs/telemetry-poll'
+    | '/api/public/catalog/file/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/actes-logo.png'
+    | '/acts'
+    | '/catalog-admin'
+    | '/catalog-assistant'
+    | '/catalogs'
+    | '/cloud'
+    | '/customer'
+    | '/desk'
+    | '/engineers'
+    | '/gate'
+    | '/noc'
+    | '/office'
+    | '/reset-password'
+    | '/social'
+    | '/user'
+    | '/acts_/add'
+    | '/acts_/join'
+    | '/api/assistant-speech'
+    | '/api/assistant-transcribe'
+    | '/app/$appId'
+    | '/catalog/$id'
+    | '/catalogs_/$file'
+    | '/cloud_/home'
+    | '/cloud_/reset'
+    | '/desk_/catalogs'
+    | '/office_/compress'
+    | '/office_/edit'
+    | '/office_/excel-to-pdf'
+    | '/office_/merge'
+    | '/office_/organize'
+    | '/office_/pdf-to-excel'
+    | '/office_/pdf-to-images'
+    | '/office_/split'
+    | '/office_/stamp'
+    | '/office_/translate'
+    | '/r/$code'
+    | '/s/$code'
+    | '/social/accounts'
+    | '/social/analytics'
+    | '/social/history'
+    | '/social/media'
+    | '/social/scheduled'
+    | '/social/settings'
+    | '/station/$token'
+    | '/acts/'
+    | '/social/'
+    | '/acts/rate/$token'
+    | '/api/public/acts-bridge'
+    | '/api/public/app-version'
+    | '/api/public/assistant-speech'
+    | '/api/public/assistant-study'
+    | '/api/public/bot-button-lock'
+    | '/api/public/bot-catalog'
+    | '/api/public/bot-diagnose'
+    | '/api/public/bot-document'
+    | '/api/public/bot-media'
+    | '/api/public/bot-message'
+    | '/api/public/bot-order'
+    | '/api/public/bot-order-status'
+    | '/api/public/bot-paused'
+    | '/api/public/bot-report-request'
+    | '/api/public/bot-step'
+    | '/api/public/bot-ticket'
+    | '/api/public/catalog-assistant'
+    | '/api/public/catalog-cover'
+    | '/api/public/catalog-fix-question'
+    | '/api/public/catalog-pdf'
+    | '/api/public/crm-media'
+    | '/api/public/customer-link'
+    | '/api/public/desktop-app'
+    | '/api/public/header-image'
+    | '/catalogs_/thumbs/$file'
+    | '/cloud_/invite/$token'
+    | '/api/public/catalog/ask'
+    | '/api/public/catalog/assistant-stream'
+    | '/api/public/catalog/library-export'
+    | '/api/public/catalog/library-specs-export'
+    | '/api/public/catalog/speak'
+    | '/api/public/catalog/transcribe'
+    | '/api/public/jobs/catalog-sync'
+    | '/api/public/jobs/github-backup'
+    | '/api/public/jobs/station-weekly'
+    | '/api/public/jobs/study-sms'
+    | '/api/public/jobs/telemetry-poll'
+    | '/api/public/catalog/file/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ActesLogoDotpngRoute: typeof ActesLogoDotpngRoute
+  ActsRoute: typeof ActsRouteWithChildren
+  CatalogAdminRoute: typeof CatalogAdminRoute
+  CatalogAssistantRoute: typeof CatalogAssistantRoute
+  CatalogsRoute: typeof CatalogsRoute
+  CloudRoute: typeof CloudRoute
+  CustomerRoute: typeof CustomerRoute
+  DeskRoute: typeof DeskRoute
+  EngineersRoute: typeof EngineersRoute
+  GateRoute: typeof GateRoute
+  NocRoute: typeof NocRoute
+  OfficeRoute: typeof OfficeRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SocialRoute: typeof SocialRouteWithChildren
+  UserRoute: typeof UserRoute
+  ActsAddRoute: typeof ActsAddRoute
+  ActsJoinRoute: typeof ActsJoinRoute
+  ApiAssistantSpeechRoute: typeof ApiAssistantSpeechRoute
+  ApiAssistantTranscribeRoute: typeof ApiAssistantTranscribeRoute
+  AppAppIdRoute: typeof AppAppIdRoute
+  CatalogIdRoute: typeof CatalogIdRoute
+  CatalogsFileRoute: typeof CatalogsFileRoute
+  CloudHomeRoute: typeof CloudHomeRoute
+  CloudResetRoute: typeof CloudResetRoute
+  DeskCatalogsRoute: typeof DeskCatalogsRoute
+  OfficeCompressRoute: typeof OfficeCompressRoute
+  OfficeEditRoute: typeof OfficeEditRoute
+  OfficeExcelToPdfRoute: typeof OfficeExcelToPdfRoute
+  OfficeMergeRoute: typeof OfficeMergeRoute
+  OfficeOrganizeRoute: typeof OfficeOrganizeRoute
+  OfficePdfToExcelRoute: typeof OfficePdfToExcelRoute
+  OfficePdfToImagesRoute: typeof OfficePdfToImagesRoute
+  OfficeSplitRoute: typeof OfficeSplitRoute
+  OfficeStampRoute: typeof OfficeStampRoute
+  OfficeTranslateRoute: typeof OfficeTranslateRoute
+  RCodeRoute: typeof RCodeRoute
+  SCodeRoute: typeof SCodeRoute
+  StationTokenRoute: typeof StationTokenRoute
+  ApiPublicActsBridgeRoute: typeof ApiPublicActsBridgeRoute
+  ApiPublicAppVersionRoute: typeof ApiPublicAppVersionRoute
+  ApiPublicAssistantSpeechRoute: typeof ApiPublicAssistantSpeechRoute
+  ApiPublicAssistantStudyRoute: typeof ApiPublicAssistantStudyRoute
+  ApiPublicBotButtonLockRoute: typeof ApiPublicBotButtonLockRoute
+  ApiPublicBotCatalogRoute: typeof ApiPublicBotCatalogRoute
+  ApiPublicBotDiagnoseRoute: typeof ApiPublicBotDiagnoseRoute
+  ApiPublicBotDocumentRoute: typeof ApiPublicBotDocumentRoute
+  ApiPublicBotMediaRoute: typeof ApiPublicBotMediaRoute
+  ApiPublicBotMessageRoute: typeof ApiPublicBotMessageRoute
+  ApiPublicBotOrderRoute: typeof ApiPublicBotOrderRoute
+  ApiPublicBotOrderStatusRoute: typeof ApiPublicBotOrderStatusRoute
+  ApiPublicBotPausedRoute: typeof ApiPublicBotPausedRoute
+  ApiPublicBotReportRequestRoute: typeof ApiPublicBotReportRequestRoute
+  ApiPublicBotStepRoute: typeof ApiPublicBotStepRoute
+  ApiPublicBotTicketRoute: typeof ApiPublicBotTicketRoute
+  ApiPublicCatalogAssistantRoute: typeof ApiPublicCatalogAssistantRoute
+  ApiPublicCatalogCoverRoute: typeof ApiPublicCatalogCoverRoute
+  ApiPublicCatalogFixQuestionRoute: typeof ApiPublicCatalogFixQuestionRoute
+  ApiPublicCatalogPdfRoute: typeof ApiPublicCatalogPdfRoute
+  ApiPublicCrmMediaRoute: typeof ApiPublicCrmMediaRoute
+  ApiPublicCustomerLinkRoute: typeof ApiPublicCustomerLinkRoute
+  ApiPublicDesktopAppRoute: typeof ApiPublicDesktopAppRoute
+  ApiPublicHeaderImageRoute: typeof ApiPublicHeaderImageRoute
+  CatalogsThumbsFileRoute: typeof CatalogsThumbsFileRoute
+  CloudInviteTokenRoute: typeof CloudInviteTokenRoute
+  ApiPublicCatalogAskRoute: typeof ApiPublicCatalogAskRoute
+  ApiPublicCatalogAssistantStreamRoute: typeof ApiPublicCatalogAssistantStreamRoute
+  ApiPublicCatalogLibraryExportRoute: typeof ApiPublicCatalogLibraryExportRoute
+  ApiPublicCatalogLibrarySpecsExportRoute: typeof ApiPublicCatalogLibrarySpecsExportRoute
+  ApiPublicCatalogSpeakRoute: typeof ApiPublicCatalogSpeakRoute
+  ApiPublicCatalogTranscribeRoute: typeof ApiPublicCatalogTranscribeRoute
+  ApiPublicJobsCatalogSyncRoute: typeof ApiPublicJobsCatalogSyncRoute
+  ApiPublicJobsGithubBackupRoute: typeof ApiPublicJobsGithubBackupRoute
+  ApiPublicJobsStationWeeklyRoute: typeof ApiPublicJobsStationWeeklyRoute
+  ApiPublicJobsStudySmsRoute: typeof ApiPublicJobsStudySmsRoute
+  ApiPublicJobsTelemetryPollRoute: typeof ApiPublicJobsTelemetryPollRoute
+  ApiPublicCatalogFileIdRoute: typeof ApiPublicCatalogFileIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +1156,718 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/actes-logo.png': {
+      id: '/actes-logo.png'
+      path: '/actes-logo.png'
+      fullPath: '/actes-logo.png'
+      preLoaderRoute: typeof ActesLogoDotpngRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acts': {
+      id: '/acts'
+      path: '/acts'
+      fullPath: '/acts'
+      preLoaderRoute: typeof ActsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalog-admin': {
+      id: '/catalog-admin'
+      path: '/catalog-admin'
+      fullPath: '/catalog-admin'
+      preLoaderRoute: typeof CatalogAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalog-assistant': {
+      id: '/catalog-assistant'
+      path: '/catalog-assistant'
+      fullPath: '/catalog-assistant'
+      preLoaderRoute: typeof CatalogAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalogs': {
+      id: '/catalogs'
+      path: '/catalogs'
+      fullPath: '/catalogs'
+      preLoaderRoute: typeof CatalogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cloud': {
+      id: '/cloud'
+      path: '/cloud'
+      fullPath: '/cloud'
+      preLoaderRoute: typeof CloudRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer': {
+      id: '/customer'
+      path: '/customer'
+      fullPath: '/customer'
+      preLoaderRoute: typeof CustomerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desk': {
+      id: '/desk'
+      path: '/desk'
+      fullPath: '/desk'
+      preLoaderRoute: typeof DeskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/engineers': {
+      id: '/engineers'
+      path: '/engineers'
+      fullPath: '/engineers'
+      preLoaderRoute: typeof EngineersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gate': {
+      id: '/gate'
+      path: '/gate'
+      fullPath: '/gate'
+      preLoaderRoute: typeof GateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/noc': {
+      id: '/noc'
+      path: '/noc'
+      fullPath: '/noc'
+      preLoaderRoute: typeof NocRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office': {
+      id: '/office'
+      path: '/office'
+      fullPath: '/office'
+      preLoaderRoute: typeof OfficeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/social': {
+      id: '/social'
+      path: '/social'
+      fullPath: '/social'
+      preLoaderRoute: typeof SocialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/user': {
+      id: '/user'
+      path: '/user'
+      fullPath: '/user'
+      preLoaderRoute: typeof UserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acts/': {
+      id: '/acts/'
+      path: '/'
+      fullPath: '/acts/'
+      preLoaderRoute: typeof ActsIndexRouteImport
+      parentRoute: typeof ActsRoute
+    }
+    '/acts_/add': {
+      id: '/acts_/add'
+      path: '/acts/add'
+      fullPath: '/acts/add'
+      preLoaderRoute: typeof ActsAddRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acts_/join': {
+      id: '/acts_/join'
+      path: '/acts/join'
+      fullPath: '/acts/join'
+      preLoaderRoute: typeof ActsJoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/assistant-speech': {
+      id: '/api/assistant-speech'
+      path: '/api/assistant-speech'
+      fullPath: '/api/assistant-speech'
+      preLoaderRoute: typeof ApiAssistantSpeechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/assistant-transcribe': {
+      id: '/api/assistant-transcribe'
+      path: '/api/assistant-transcribe'
+      fullPath: '/api/assistant-transcribe'
+      preLoaderRoute: typeof ApiAssistantTranscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/$appId': {
+      id: '/app/$appId'
+      path: '/app/$appId'
+      fullPath: '/app/$appId'
+      preLoaderRoute: typeof AppAppIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalog/$id': {
+      id: '/catalog/$id'
+      path: '/catalog/$id'
+      fullPath: '/catalog/$id'
+      preLoaderRoute: typeof CatalogIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalogs_/$file': {
+      id: '/catalogs_/$file'
+      path: '/catalogs/$file'
+      fullPath: '/catalogs/$file'
+      preLoaderRoute: typeof CatalogsFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cloud_/home': {
+      id: '/cloud_/home'
+      path: '/cloud/home'
+      fullPath: '/cloud/home'
+      preLoaderRoute: typeof CloudHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cloud_/reset': {
+      id: '/cloud_/reset'
+      path: '/cloud/reset'
+      fullPath: '/cloud/reset'
+      preLoaderRoute: typeof CloudResetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desk_/catalogs': {
+      id: '/desk_/catalogs'
+      path: '/desk/catalogs'
+      fullPath: '/desk/catalogs'
+      preLoaderRoute: typeof DeskCatalogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office_/compress': {
+      id: '/office_/compress'
+      path: '/office/compress'
+      fullPath: '/office/compress'
+      preLoaderRoute: typeof OfficeCompressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office_/edit': {
+      id: '/office_/edit'
+      path: '/office/edit'
+      fullPath: '/office/edit'
+      preLoaderRoute: typeof OfficeEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office_/excel-to-pdf': {
+      id: '/office_/excel-to-pdf'
+      path: '/office/excel-to-pdf'
+      fullPath: '/office/excel-to-pdf'
+      preLoaderRoute: typeof OfficeExcelToPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office_/merge': {
+      id: '/office_/merge'
+      path: '/office/merge'
+      fullPath: '/office/merge'
+      preLoaderRoute: typeof OfficeMergeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office_/organize': {
+      id: '/office_/organize'
+      path: '/office/organize'
+      fullPath: '/office/organize'
+      preLoaderRoute: typeof OfficeOrganizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office_/pdf-to-excel': {
+      id: '/office_/pdf-to-excel'
+      path: '/office/pdf-to-excel'
+      fullPath: '/office/pdf-to-excel'
+      preLoaderRoute: typeof OfficePdfToExcelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office_/pdf-to-images': {
+      id: '/office_/pdf-to-images'
+      path: '/office/pdf-to-images'
+      fullPath: '/office/pdf-to-images'
+      preLoaderRoute: typeof OfficePdfToImagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office_/split': {
+      id: '/office_/split'
+      path: '/office/split'
+      fullPath: '/office/split'
+      preLoaderRoute: typeof OfficeSplitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office_/stamp': {
+      id: '/office_/stamp'
+      path: '/office/stamp'
+      fullPath: '/office/stamp'
+      preLoaderRoute: typeof OfficeStampRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office_/translate': {
+      id: '/office_/translate'
+      path: '/office/translate'
+      fullPath: '/office/translate'
+      preLoaderRoute: typeof OfficeTranslateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/r/$code': {
+      id: '/r/$code'
+      path: '/r/$code'
+      fullPath: '/r/$code'
+      preLoaderRoute: typeof RCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/s/$code': {
+      id: '/s/$code'
+      path: '/s/$code'
+      fullPath: '/s/$code'
+      preLoaderRoute: typeof SCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/social/': {
+      id: '/social/'
+      path: '/'
+      fullPath: '/social/'
+      preLoaderRoute: typeof SocialIndexRouteImport
+      parentRoute: typeof SocialRoute
+    }
+    '/social/accounts': {
+      id: '/social/accounts'
+      path: '/accounts'
+      fullPath: '/social/accounts'
+      preLoaderRoute: typeof SocialAccountsRouteImport
+      parentRoute: typeof SocialRoute
+    }
+    '/social/analytics': {
+      id: '/social/analytics'
+      path: '/analytics'
+      fullPath: '/social/analytics'
+      preLoaderRoute: typeof SocialAnalyticsRouteImport
+      parentRoute: typeof SocialRoute
+    }
+    '/social/history': {
+      id: '/social/history'
+      path: '/history'
+      fullPath: '/social/history'
+      preLoaderRoute: typeof SocialHistoryRouteImport
+      parentRoute: typeof SocialRoute
+    }
+    '/social/media': {
+      id: '/social/media'
+      path: '/media'
+      fullPath: '/social/media'
+      preLoaderRoute: typeof SocialMediaRouteImport
+      parentRoute: typeof SocialRoute
+    }
+    '/social/scheduled': {
+      id: '/social/scheduled'
+      path: '/scheduled'
+      fullPath: '/social/scheduled'
+      preLoaderRoute: typeof SocialScheduledRouteImport
+      parentRoute: typeof SocialRoute
+    }
+    '/social/settings': {
+      id: '/social/settings'
+      path: '/settings'
+      fullPath: '/social/settings'
+      preLoaderRoute: typeof SocialSettingsRouteImport
+      parentRoute: typeof SocialRoute
+    }
+    '/station/$token': {
+      id: '/station/$token'
+      path: '/station/$token'
+      fullPath: '/station/$token'
+      preLoaderRoute: typeof StationTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acts/rate/$token': {
+      id: '/acts/rate/$token'
+      path: '/rate/$token'
+      fullPath: '/acts/rate/$token'
+      preLoaderRoute: typeof ActsRateTokenRouteImport
+      parentRoute: typeof ActsRoute
+    }
+    '/api/public/acts-bridge': {
+      id: '/api/public/acts-bridge'
+      path: '/api/public/acts-bridge'
+      fullPath: '/api/public/acts-bridge'
+      preLoaderRoute: typeof ApiPublicActsBridgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/app-version': {
+      id: '/api/public/app-version'
+      path: '/api/public/app-version'
+      fullPath: '/api/public/app-version'
+      preLoaderRoute: typeof ApiPublicAppVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/assistant-speech': {
+      id: '/api/public/assistant-speech'
+      path: '/api/public/assistant-speech'
+      fullPath: '/api/public/assistant-speech'
+      preLoaderRoute: typeof ApiPublicAssistantSpeechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/assistant-study': {
+      id: '/api/public/assistant-study'
+      path: '/api/public/assistant-study'
+      fullPath: '/api/public/assistant-study'
+      preLoaderRoute: typeof ApiPublicAssistantStudyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-button-lock': {
+      id: '/api/public/bot-button-lock'
+      path: '/api/public/bot-button-lock'
+      fullPath: '/api/public/bot-button-lock'
+      preLoaderRoute: typeof ApiPublicBotButtonLockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-catalog': {
+      id: '/api/public/bot-catalog'
+      path: '/api/public/bot-catalog'
+      fullPath: '/api/public/bot-catalog'
+      preLoaderRoute: typeof ApiPublicBotCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-diagnose': {
+      id: '/api/public/bot-diagnose'
+      path: '/api/public/bot-diagnose'
+      fullPath: '/api/public/bot-diagnose'
+      preLoaderRoute: typeof ApiPublicBotDiagnoseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-document': {
+      id: '/api/public/bot-document'
+      path: '/api/public/bot-document'
+      fullPath: '/api/public/bot-document'
+      preLoaderRoute: typeof ApiPublicBotDocumentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-media': {
+      id: '/api/public/bot-media'
+      path: '/api/public/bot-media'
+      fullPath: '/api/public/bot-media'
+      preLoaderRoute: typeof ApiPublicBotMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-message': {
+      id: '/api/public/bot-message'
+      path: '/api/public/bot-message'
+      fullPath: '/api/public/bot-message'
+      preLoaderRoute: typeof ApiPublicBotMessageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-order': {
+      id: '/api/public/bot-order'
+      path: '/api/public/bot-order'
+      fullPath: '/api/public/bot-order'
+      preLoaderRoute: typeof ApiPublicBotOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-order-status': {
+      id: '/api/public/bot-order-status'
+      path: '/api/public/bot-order-status'
+      fullPath: '/api/public/bot-order-status'
+      preLoaderRoute: typeof ApiPublicBotOrderStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-paused': {
+      id: '/api/public/bot-paused'
+      path: '/api/public/bot-paused'
+      fullPath: '/api/public/bot-paused'
+      preLoaderRoute: typeof ApiPublicBotPausedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-report-request': {
+      id: '/api/public/bot-report-request'
+      path: '/api/public/bot-report-request'
+      fullPath: '/api/public/bot-report-request'
+      preLoaderRoute: typeof ApiPublicBotReportRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-step': {
+      id: '/api/public/bot-step'
+      path: '/api/public/bot-step'
+      fullPath: '/api/public/bot-step'
+      preLoaderRoute: typeof ApiPublicBotStepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-ticket': {
+      id: '/api/public/bot-ticket'
+      path: '/api/public/bot-ticket'
+      fullPath: '/api/public/bot-ticket'
+      preLoaderRoute: typeof ApiPublicBotTicketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog-assistant': {
+      id: '/api/public/catalog-assistant'
+      path: '/api/public/catalog-assistant'
+      fullPath: '/api/public/catalog-assistant'
+      preLoaderRoute: typeof ApiPublicCatalogAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog-cover': {
+      id: '/api/public/catalog-cover'
+      path: '/api/public/catalog-cover'
+      fullPath: '/api/public/catalog-cover'
+      preLoaderRoute: typeof ApiPublicCatalogCoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog-fix-question': {
+      id: '/api/public/catalog-fix-question'
+      path: '/api/public/catalog-fix-question'
+      fullPath: '/api/public/catalog-fix-question'
+      preLoaderRoute: typeof ApiPublicCatalogFixQuestionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog-pdf': {
+      id: '/api/public/catalog-pdf'
+      path: '/api/public/catalog-pdf'
+      fullPath: '/api/public/catalog-pdf'
+      preLoaderRoute: typeof ApiPublicCatalogPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/crm-media': {
+      id: '/api/public/crm-media'
+      path: '/api/public/crm-media'
+      fullPath: '/api/public/crm-media'
+      preLoaderRoute: typeof ApiPublicCrmMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/customer-link': {
+      id: '/api/public/customer-link'
+      path: '/api/public/customer-link'
+      fullPath: '/api/public/customer-link'
+      preLoaderRoute: typeof ApiPublicCustomerLinkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/desktop-app': {
+      id: '/api/public/desktop-app'
+      path: '/api/public/desktop-app'
+      fullPath: '/api/public/desktop-app'
+      preLoaderRoute: typeof ApiPublicDesktopAppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/header-image': {
+      id: '/api/public/header-image'
+      path: '/api/public/header-image'
+      fullPath: '/api/public/header-image'
+      preLoaderRoute: typeof ApiPublicHeaderImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalogs_/thumbs/$file': {
+      id: '/catalogs_/thumbs/$file'
+      path: '/catalogs/thumbs/$file'
+      fullPath: '/catalogs/thumbs/$file'
+      preLoaderRoute: typeof CatalogsThumbsFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cloud_/invite/$token': {
+      id: '/cloud_/invite/$token'
+      path: '/cloud/invite/$token'
+      fullPath: '/cloud/invite/$token'
+      preLoaderRoute: typeof CloudInviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog/ask': {
+      id: '/api/public/catalog/ask'
+      path: '/api/public/catalog/ask'
+      fullPath: '/api/public/catalog/ask'
+      preLoaderRoute: typeof ApiPublicCatalogAskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog/assistant-stream': {
+      id: '/api/public/catalog/assistant-stream'
+      path: '/api/public/catalog/assistant-stream'
+      fullPath: '/api/public/catalog/assistant-stream'
+      preLoaderRoute: typeof ApiPublicCatalogAssistantStreamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog/library-export': {
+      id: '/api/public/catalog/library-export'
+      path: '/api/public/catalog/library-export'
+      fullPath: '/api/public/catalog/library-export'
+      preLoaderRoute: typeof ApiPublicCatalogLibraryExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog/library-specs-export': {
+      id: '/api/public/catalog/library-specs-export'
+      path: '/api/public/catalog/library-specs-export'
+      fullPath: '/api/public/catalog/library-specs-export'
+      preLoaderRoute: typeof ApiPublicCatalogLibrarySpecsExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog/speak': {
+      id: '/api/public/catalog/speak'
+      path: '/api/public/catalog/speak'
+      fullPath: '/api/public/catalog/speak'
+      preLoaderRoute: typeof ApiPublicCatalogSpeakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog/transcribe': {
+      id: '/api/public/catalog/transcribe'
+      path: '/api/public/catalog/transcribe'
+      fullPath: '/api/public/catalog/transcribe'
+      preLoaderRoute: typeof ApiPublicCatalogTranscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/catalog-sync': {
+      id: '/api/public/jobs/catalog-sync'
+      path: '/api/public/jobs/catalog-sync'
+      fullPath: '/api/public/jobs/catalog-sync'
+      preLoaderRoute: typeof ApiPublicJobsCatalogSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/github-backup': {
+      id: '/api/public/jobs/github-backup'
+      path: '/api/public/jobs/github-backup'
+      fullPath: '/api/public/jobs/github-backup'
+      preLoaderRoute: typeof ApiPublicJobsGithubBackupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/station-weekly': {
+      id: '/api/public/jobs/station-weekly'
+      path: '/api/public/jobs/station-weekly'
+      fullPath: '/api/public/jobs/station-weekly'
+      preLoaderRoute: typeof ApiPublicJobsStationWeeklyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/study-sms': {
+      id: '/api/public/jobs/study-sms'
+      path: '/api/public/jobs/study-sms'
+      fullPath: '/api/public/jobs/study-sms'
+      preLoaderRoute: typeof ApiPublicJobsStudySmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/telemetry-poll': {
+      id: '/api/public/jobs/telemetry-poll'
+      path: '/api/public/jobs/telemetry-poll'
+      fullPath: '/api/public/jobs/telemetry-poll'
+      preLoaderRoute: typeof ApiPublicJobsTelemetryPollRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog/file/$id': {
+      id: '/api/public/catalog/file/$id'
+      path: '/api/public/catalog/file/$id'
+      fullPath: '/api/public/catalog/file/$id'
+      preLoaderRoute: typeof ApiPublicCatalogFileIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface ActsRouteChildren {
+  ActsIndexRoute: typeof ActsIndexRoute
+  ActsRateTokenRoute: typeof ActsRateTokenRoute
+}
+
+const ActsRouteChildren: ActsRouteChildren = {
+  ActsIndexRoute: ActsIndexRoute,
+  ActsRateTokenRoute: ActsRateTokenRoute,
+}
+
+const ActsRouteWithChildren = ActsRoute._addFileChildren(ActsRouteChildren)
+
+interface SocialRouteChildren {
+  SocialAccountsRoute: typeof SocialAccountsRoute
+  SocialAnalyticsRoute: typeof SocialAnalyticsRoute
+  SocialHistoryRoute: typeof SocialHistoryRoute
+  SocialMediaRoute: typeof SocialMediaRoute
+  SocialScheduledRoute: typeof SocialScheduledRoute
+  SocialSettingsRoute: typeof SocialSettingsRoute
+  SocialIndexRoute: typeof SocialIndexRoute
+}
+
+const SocialRouteChildren: SocialRouteChildren = {
+  SocialAccountsRoute: SocialAccountsRoute,
+  SocialAnalyticsRoute: SocialAnalyticsRoute,
+  SocialHistoryRoute: SocialHistoryRoute,
+  SocialMediaRoute: SocialMediaRoute,
+  SocialScheduledRoute: SocialScheduledRoute,
+  SocialSettingsRoute: SocialSettingsRoute,
+  SocialIndexRoute: SocialIndexRoute,
+}
+
+const SocialRouteWithChildren =
+  SocialRoute._addFileChildren(SocialRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ActesLogoDotpngRoute: ActesLogoDotpngRoute,
+  ActsRoute: ActsRouteWithChildren,
+  CatalogAdminRoute: CatalogAdminRoute,
+  CatalogAssistantRoute: CatalogAssistantRoute,
+  CatalogsRoute: CatalogsRoute,
+  CloudRoute: CloudRoute,
+  CustomerRoute: CustomerRoute,
+  DeskRoute: DeskRoute,
+  EngineersRoute: EngineersRoute,
+  GateRoute: GateRoute,
+  NocRoute: NocRoute,
+  OfficeRoute: OfficeRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SocialRoute: SocialRouteWithChildren,
+  UserRoute: UserRoute,
+  ActsAddRoute: ActsAddRoute,
+  ActsJoinRoute: ActsJoinRoute,
+  ApiAssistantSpeechRoute: ApiAssistantSpeechRoute,
+  ApiAssistantTranscribeRoute: ApiAssistantTranscribeRoute,
+  AppAppIdRoute: AppAppIdRoute,
+  CatalogIdRoute: CatalogIdRoute,
+  CatalogsFileRoute: CatalogsFileRoute,
+  CloudHomeRoute: CloudHomeRoute,
+  CloudResetRoute: CloudResetRoute,
+  DeskCatalogsRoute: DeskCatalogsRoute,
+  OfficeCompressRoute: OfficeCompressRoute,
+  OfficeEditRoute: OfficeEditRoute,
+  OfficeExcelToPdfRoute: OfficeExcelToPdfRoute,
+  OfficeMergeRoute: OfficeMergeRoute,
+  OfficeOrganizeRoute: OfficeOrganizeRoute,
+  OfficePdfToExcelRoute: OfficePdfToExcelRoute,
+  OfficePdfToImagesRoute: OfficePdfToImagesRoute,
+  OfficeSplitRoute: OfficeSplitRoute,
+  OfficeStampRoute: OfficeStampRoute,
+  OfficeTranslateRoute: OfficeTranslateRoute,
+  RCodeRoute: RCodeRoute,
+  SCodeRoute: SCodeRoute,
+  StationTokenRoute: StationTokenRoute,
+  ApiPublicActsBridgeRoute: ApiPublicActsBridgeRoute,
+  ApiPublicAppVersionRoute: ApiPublicAppVersionRoute,
+  ApiPublicAssistantSpeechRoute: ApiPublicAssistantSpeechRoute,
+  ApiPublicAssistantStudyRoute: ApiPublicAssistantStudyRoute,
+  ApiPublicBotButtonLockRoute: ApiPublicBotButtonLockRoute,
+  ApiPublicBotCatalogRoute: ApiPublicBotCatalogRoute,
+  ApiPublicBotDiagnoseRoute: ApiPublicBotDiagnoseRoute,
+  ApiPublicBotDocumentRoute: ApiPublicBotDocumentRoute,
+  ApiPublicBotMediaRoute: ApiPublicBotMediaRoute,
+  ApiPublicBotMessageRoute: ApiPublicBotMessageRoute,
+  ApiPublicBotOrderRoute: ApiPublicBotOrderRoute,
+  ApiPublicBotOrderStatusRoute: ApiPublicBotOrderStatusRoute,
+  ApiPublicBotPausedRoute: ApiPublicBotPausedRoute,
+  ApiPublicBotReportRequestRoute: ApiPublicBotReportRequestRoute,
+  ApiPublicBotStepRoute: ApiPublicBotStepRoute,
+  ApiPublicBotTicketRoute: ApiPublicBotTicketRoute,
+  ApiPublicCatalogAssistantRoute: ApiPublicCatalogAssistantRoute,
+  ApiPublicCatalogCoverRoute: ApiPublicCatalogCoverRoute,
+  ApiPublicCatalogFixQuestionRoute: ApiPublicCatalogFixQuestionRoute,
+  ApiPublicCatalogPdfRoute: ApiPublicCatalogPdfRoute,
+  ApiPublicCrmMediaRoute: ApiPublicCrmMediaRoute,
+  ApiPublicCustomerLinkRoute: ApiPublicCustomerLinkRoute,
+  ApiPublicDesktopAppRoute: ApiPublicDesktopAppRoute,
+  ApiPublicHeaderImageRoute: ApiPublicHeaderImageRoute,
+  CatalogsThumbsFileRoute: CatalogsThumbsFileRoute,
+  CloudInviteTokenRoute: CloudInviteTokenRoute,
+  ApiPublicCatalogAskRoute: ApiPublicCatalogAskRoute,
+  ApiPublicCatalogAssistantStreamRoute: ApiPublicCatalogAssistantStreamRoute,
+  ApiPublicCatalogLibraryExportRoute: ApiPublicCatalogLibraryExportRoute,
+  ApiPublicCatalogLibrarySpecsExportRoute:
+    ApiPublicCatalogLibrarySpecsExportRoute,
+  ApiPublicCatalogSpeakRoute: ApiPublicCatalogSpeakRoute,
+  ApiPublicCatalogTranscribeRoute: ApiPublicCatalogTranscribeRoute,
+  ApiPublicJobsCatalogSyncRoute: ApiPublicJobsCatalogSyncRoute,
+  ApiPublicJobsGithubBackupRoute: ApiPublicJobsGithubBackupRoute,
+  ApiPublicJobsStationWeeklyRoute: ApiPublicJobsStationWeeklyRoute,
+  ApiPublicJobsStudySmsRoute: ApiPublicJobsStudySmsRoute,
+  ApiPublicJobsTelemetryPollRoute: ApiPublicJobsTelemetryPollRoute,
+  ApiPublicCatalogFileIdRoute: ApiPublicCatalogFileIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

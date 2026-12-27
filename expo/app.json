@@ -1,17 +1,25 @@
 {
   "expo": {
-    "name": "Untitled",
+    "name": "ACTES",
     "slug": "p72c2b6c50e584cef99ec3ad80f2cd57d",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p72c2b6c50e584cef99ec3ad80f2cd57d",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.p72c2b6c50e584cef99ec3ad80f2cd57d"
+      "bundleIdentifier": "app.actesappcompass.wbk6hs",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "يستخدم أكتس الميكروفون لإدخال الأسئلة بالصوت في المساعد.",
+        "NSCameraUsageDescription": "يستخدم أكتس الكاميرا لإرفاق الصور داخل التطبيقات."
+      }
     },
     "web": {
       "bundler": "metro",
@@ -27,7 +35,17 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.p72c2b6c50e584cef99ec3ad80f2cd57d"
+      "package": "app.actesappcompass.wbk6hs",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#17171B"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.CAMERA"
+      ],
+      "versionCode": 2
     }
   }
 }
