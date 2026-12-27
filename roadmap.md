@@ -14,3 +14,5 @@ Finished work before the move to this project is recorded in `imports/roadmap-pr
 - [ ] `BOT_INGEST_SECRET` saved here differs from the value the live bot sends (`x-bot-secret`); the owner must re-enter it, then publish again, or every bot call is refused after the domain moves.
 - [ ] Phone app opens actes.app, so it shows the old site until the domain moves.
 - [ ] 7 tests on the saved bot copy (battery-model-rules, night-voltage, customer-document-workflow header) already failed in the source project; they need the tests re-based on the live bot.
+- [x] Sunsynk replaces Pylontech in station monitoring; 6 Sunsynk Connect stations added and read live.
+- [x] n8n reconnected after the workspace move.

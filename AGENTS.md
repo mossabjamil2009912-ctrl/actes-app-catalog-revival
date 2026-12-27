@@ -79,6 +79,8 @@ use the editor.
 
 - LiPower stations (`brand = "lipower"`) read the Solar of Things portal through `src/lib/desk/telemetry/lipower.server.ts`, read-only, with one sign-in attempt per session and only unit-tagged values accepted; why: the portal has no official API, so nothing is guessed, retried or written back to an inverter.
 
+- Sunsynk stations (`brand = "sunsynk"`) read the Sunsynk Connect portal through `src/lib/desk/telemetry/sunsynk.server.ts`, read-only, with one sign-in per session; account-list brands (LiPower, Sunsynk) share `accountStationView`; why: the portal is not an official partner API, so a missing direction or battery stays unknown and nothing is written back to an inverter.
+
 - Station polling (`pollAll`) reads the least recently polled stations first (`monitored_systems.polled_at`) inside a short time budget, six at a time, and the managed schedule calls it every minute; why: the scheduler stops waiting after five seconds, so one long round over every station never finishes and starves the stations at the end.
 
 - The imported structure files live in `imports/schema` until Lovable Cloud applies them; why: `drizzle/` belongs to the platform and a copied journal would mark them as already applied.
