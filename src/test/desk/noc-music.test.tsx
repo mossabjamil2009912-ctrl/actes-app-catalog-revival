@@ -7,9 +7,37 @@ import epic from "@/assets/desk/noc-epic-energy.mp3.local.json";
 import synth from "@/assets/desk/noc-synthwave.mp3.local.json";
 import tech from "@/assets/desk/noc-tech-pulse.mp3.local.json";
 
+// One shared value store, standing in for the wallboard's presentation provider.
+const shared = vi.hoisted(() => ({
+  values: { musicPreset: "tech", musicVolume: 0.35 } as Record<string, unknown>,
+  listeners: new Set<() => void>(),
+}));
+vi.mock("@/components/desk/monitoring/NocPresentationSync", async () => {
+  const { useSyncExternalStore } = await import("react");
+  return {
+    useNocPresentationValue: (key: string) => {
+      const value = useSyncExternalStore(
+        (notify: () => void) => {
+          shared.listeners.add(notify);
+          return () => shared.listeners.delete(notify);
+        },
+        () => shared.values[key],
+      );
+      return [
+        value,
+        (next: unknown) => {
+          shared.values[key] = next;
+          shared.listeners.forEach((notify) => notify());
+        },
+      ];
+    },
+  };
+});
+
 let play: ReturnType<typeof vi.spyOn>;
 let pause: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
+  shared.values = { musicPreset: "tech", musicVolume: 0.35 };
   play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
   pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
 });
