@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { NocMusicPlayer } from "@/components/desk/monitoring/NocMusicPlayer";
 import { NocMusicSettings } from "@/components/desk/monitoring/NocMusicSettings";
 import epic from "@/assets/desk/noc-epic-energy.mp3.local.json";
 import synth from "@/assets/desk/noc-synthwave.mp3.local.json";
@@ -13,12 +15,20 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
+function Screen() {
+  const [on, setOn] = useState(true);
+  return (
+    <>
+      <NocMusicPlayer on={on} onToggle={() => setOn(!on)} onError={() => {}} />
+      <NocMusicSettings />
+    </>
+  );
+}
+
 describe("wallboard music", () => {
-  it("starts only on request and switches between all three music models", async () => {
-    render(<NocMusicSettings open />);
+  it("plays by default, mutes from the top button and switches between all three music models", async () => {
+    await act(async () => { render(<Screen />); });
     const player = screen.getByTestId("noc-music-player");
-    expect(play).not.toHaveBeenCalled();
-    await act(async () => fireEvent.click(screen.getByRole("button", { name: "تشغيل النغمة" })));
     expect(play).toHaveBeenCalled();
     for (const [label, file] of [["سينمائي ملحمي", epic.url], ["حماسي سريع", synth.url], ["إلكتروني تقني", tech.url]]) {
       await act(async () => fireEvent.click(screen.getByRole("button", { name: label! })));
@@ -27,24 +37,33 @@ describe("wallboard music", () => {
     }
     fireEvent.change(screen.getByRole("slider", { name: "مستوى صوت النغمة" }), { target: { value: "65" } });
     expect((player as HTMLAudioElement).volume).toBe(0.65);
-    fireEvent.click(screen.getByRole("button", { name: "كتم النغمة" }));
-    expect(pause).toHaveBeenCalled();
-    expect(screen.getByRole("button", { name: "تشغيل النغمة" })).toBeInTheDocument();
-  });
-  it("keeps playback running when settings close and pauses on leaving", async () => {
-    const view = render(<NocMusicSettings open />);
-    await act(async () => fireEvent.click(screen.getByRole("button", { name: "تشغيل النغمة" })));
+    play.mockClear();
     pause.mockClear();
-    view.rerender(<NocMusicSettings open={false} />);
-    expect(pause).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "كتم الموسيقى" }));
+    expect(pause).toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "تشغيل الموسيقى" })));
+    expect(play).toHaveBeenCalled();
+  });
+  it("pauses on leaving the screen", async () => {
+    let view!: ReturnType<typeof render>;
+    await act(async () => { view = render(<Screen />); });
+    pause.mockClear();
     view.unmount();
     expect(pause).toHaveBeenCalled();
   });
-  it("reports blocked playback instead of claiming music is playing", async () => {
+  it("starts on the first tap when the browser blocks automatic sound, and not after muting", async () => {
     play.mockRejectedValue(new Error("blocked"));
-    render(<NocMusicSettings open />);
-    await act(async () => fireEvent.click(screen.getByRole("button", { name: "تشغيل النغمة" })));
-    expect(screen.getByRole("alert")).toHaveTextContent("تعذر تشغيل النغمة");
-    expect(screen.getByRole("button", { name: "تشغيل النغمة" })).toBeInTheDocument();
+    await act(async () => { render(<Screen />); });
+    expect(play).toHaveBeenCalledTimes(1);
+    play.mockResolvedValue();
+    await act(async () => { fireEvent.pointerDown(window); });
+    expect(play).toHaveBeenCalledTimes(2);
+    await act(async () => { fireEvent.pointerDown(window); });
+    expect(play).toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByRole("button", { name: "كتم الموسيقى" }));
+    play.mockClear();
+    await act(async () => { fireEvent.pointerDown(window); });
+    expect(play).not.toHaveBeenCalled();
   });
 });

@@ -30,6 +30,7 @@ import { NocEditable } from "@/components/desk/monitoring/NocEditable";
 import { StationNameEditor } from "@/components/desk/monitoring/StationNameEditor";
 import { NocVisibilitySettings } from "@/components/desk/monitoring/NocVisibilitySettings";
 import { NocMusicSettings } from "@/components/desk/monitoring/NocMusicSettings";
+import { NocMusicPlayer } from "@/components/desk/monitoring/NocMusicPlayer";
 import { NocTickerTypography } from "@/components/desk/monitoring/NocTickerTypography";
 import { NocTransitionSettings } from "@/components/desk/monitoring/NocTransitionSettings";
 import { NocMapTransitionSettings } from "@/components/desk/monitoring/NocMapTransitionSettings";
@@ -74,6 +75,7 @@ function NocWallboardContent({
     [settings, setSettings] = useState(false),
     [viewport, setViewport] = useState({ fit: 1, width: 1180, height: 820 }),
     [sound, setSound] = useState(false),
+    [music, setMusic] = useState(true),
     [full, setFull] = useState(false);
   const [cardCount, setCardCount] = useNocPresentationValue("cardCount");
   const [cardBorderColor, setCardBorderColor] = useNocPresentationValue("cardBorderColor");
@@ -261,6 +263,7 @@ function NocWallboardContent({
             >
               {sound ? <Volume2 size={15} /> : <BellOff size={15} />}
             </button>
+            <NocMusicPlayer on={music} onToggle={() => setMusic(!music)} onError={setMessage} />
             <button
               aria-label="إعدادات شاشة المحطات"
               aria-pressed={settings}
@@ -300,7 +303,7 @@ function NocWallboardContent({
           {enabled && <>
           <NocTransitionSettings />
           <NocMapTransitionSettings />
-          <NocMusicSettings open={settings} />
+          <NocMusicSettings />
           <section aria-label="إعدادات نص الشريط">
             <h2>عنوان الشريط ونصه</h2>
             <label>
