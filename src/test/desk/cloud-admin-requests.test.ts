@@ -86,7 +86,14 @@ describe("ACTES Cloud station requests and account links (staff)", () => {
     ).rejects.toThrow("كلمة المرور غير صحيحة");
     expect(m.reads).toBe(0);
   });
-  it("links the account email so the station appears when that account signs in", async () => {
+  it("links a station only to an email that already has an account", async () => {
+    await expect(
+      adminCloudLink({
+        data: { pw: "staff", systemId: STATION, email: "customer@example.com", role: "viewer" },
+      }),
+    ).rejects.toThrow("لا يوجد حساب بهذا البريد");
+    expect(m.writes).toEqual([]);
+    m.tables["cloud_users"]?.push({ id: "user-2", email: "customer@example.com", password_hash: "set" });
     await adminCloudLink({
       data: { pw: "staff", systemId: STATION, email: " Customer@Example.com", role: "viewer" },
     });

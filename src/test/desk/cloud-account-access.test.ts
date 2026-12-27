@@ -121,6 +121,15 @@ describe("ACTES Cloud station access", () => {
     m.tables["cloud_station_access"] = [
       { system_id: STATION, email: "owner@example.com", role: "owner" },
     ];
+    // Emails are not confirmed, so a share is refused until that address has an account.
+    await expect(
+      cloudShareAdd({ data: { systemId: STATION, email: "friend@example.com" } }),
+    ).rejects.toThrow("لا يوجد حساب بهذا البريد");
+    expect(m.writes).toEqual([]);
+    m.tables["cloud_users"] = [
+      account(),
+      { id: "friend", email: "friend@example.com", password_hash: "set", session_version: 1 },
+    ];
     await cloudShareAdd({ data: { systemId: STATION, email: " Friend@Example.com " } });
     expect(m.writes).toEqual([
       {

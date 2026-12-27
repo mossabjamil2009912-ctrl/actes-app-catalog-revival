@@ -18,4 +18,5 @@ Finished work before the move to this project is recorded in `imports/roadmap-pr
 - [x] n8n reconnected after the workspace move.
 - [x] حذف سهم الخروج المتجه للأعلى (`app-exit`) نهائياً من شاشات إدارة العملاء والمبيعات؛ يبقى سهم الرجوع الواحد فقط.
 - [x] شعار ACTES Cloud: اختار المالك النموذج 2 (Cloud حمراء مائلة تحت CTES)؛ طُبّق على أيقونة القائمة وأيقونات التثبيت وشعار شاشات Cloud.
-- [ ] دخول ACTES Cloud بالبريد وكلمة المرور داخل التطبيق (بدون Google وبدون Lovable Auth)، وحفظ الحسابات في قاعدة البيانات.
+- [x] دخول ACTES Cloud بالبريد وكلمة المرور داخل التطبيق (بدون Google وبدون Lovable Auth)، وحفظ الحسابات في قاعدة البيانات.
+- [ ] ACTES Cloud: لا توجد بعد طريقة لاستعادة كلمة مرور منسية أو تغييرها (بانتظار قرار المالك: إعادة تعيين من فريق أكتس أو رمز SMS).
