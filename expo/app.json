@@ -45,7 +45,7 @@
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.CAMERA"
       ],
-      "versionCode": 2
+      "versionCode": 3
     }
   }
 }
