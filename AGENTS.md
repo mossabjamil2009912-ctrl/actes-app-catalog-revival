@@ -88,4 +88,4 @@ use the editor.
 
 - Huawei stations (`brand = "huawei"`) are read by `pollHuawei` from one FusionSolar sign-in for all stations at most every five minutes, with a six-hour pause after a verification challenge; a station is dated with the read minute only when the portal reports it connected; why: it is an ordinary portal account with no measurement time, so per-station or per-minute sign-ins risk a lock and a disconnected station must stay unread.
 
-- The app list's order is one saved value for every device (`desk_app_settings` key `launcher_order`), read through `src/lib/launcher-order.server.ts`; browsers save it only with the entry cookie, and the phone app saves through `/api/public/launcher-order` with the order-only pass `/gate` posts before `GATE_OPEN_MESSAGE`; why: the phone's own requests carry no entry cookie, and the pass must allow nothing but reordering.
+- The app list's order is one value for every device (`desk_app_settings` key `launcher_order`); browsers save it with the entry cookie, the phone app with the order-only pass `/gate` posts before `GATE_OPEN_MESSAGE`; why: the phone's requests carry no entry cookie.
