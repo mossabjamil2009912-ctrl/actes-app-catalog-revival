@@ -17,4 +17,4 @@ Finished work before the move to this project is recorded in `imports/roadmap-pr
 - [x] Sunsynk replaces Pylontech in station monitoring; 6 Sunsynk Connect stations added and read live.
 - [x] n8n reconnected after the workspace move.
 - [x] حذف سهم الخروج المتجه للأعلى (`app-exit`) نهائياً من شاشات إدارة العملاء والمبيعات؛ يبقى سهم الرجوع الواحد فقط.
-- [ ] شعار ACTES Cloud: عُرضت 4 نماذج لتكبير كلمة Cloud وموضعها (`actes-cloud-logo-options.png` في الملفات)؛ ينتظر اختيار المالك ثم يُطبَّق على أيقونة القائمة وشاشات Cloud.
+- [x] شعار ACTES Cloud: اختار المالك النموذج 2 (Cloud حمراء مائلة تحت CTES)؛ طُبّق على أيقونة القائمة وأيقونات التثبيت وشعار شاشات Cloud.
