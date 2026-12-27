@@ -82,4 +82,4 @@ use the editor.
 - Station polling (`pollAll`) reads the least recently polled stations first (`monitored_systems.polled_at`) inside a short time budget, six at a time, and the managed schedule calls it every minute; why: the scheduler stops waiting after five seconds, so one long round over every station never finishes and starves the stations at the end.
 
 - The imported structure files live in `imports/schema` until Lovable Cloud applies them; why: `drizzle/` belongs to the platform and a copied journal would mark them as already applied.
-- `withoutDatabase()` in `src/lib/preview-mode.ts` is the only switch for running with no database: it opens the launcher, serves the exported catalog list and skips session middleware, but never grants staff or administrator access; why: connecting Lovable Cloud must restore every lock without a code change.
+- `withoutDatabase()` in `src/lib/preview-mode.ts` is the only switch for running with no database: it opens the launcher and skips session middleware, but never grants staff or administrator access; why: connecting Lovable Cloud must restore every lock without a code change.

@@ -3,11 +3,12 @@
 Finished work before the move to this project is recorded in `imports/roadmap-previous.md`.
 
 - [x] Web apps, phone app, Windows wrapper, catalog export and 740 stored files moved into this project.
-- [ ] Turn on Lovable Cloud, then apply the nine structure files in `imports/schema` in order and create the five private storage areas (waits on the owner's go-ahead).
-- [ ] Import the catalog export in `imports/catalog/database`, then delete the bundled list (`src/lib/catalog/bundled-library.*`).
-- [ ] Import customers, conversations, quotes, stations, engineers and social posts (waits on the owner's table exports).
-- [ ] ACTES Cloud accounts: import identities; first visit confirms email and sets a new password (waits on the user export).
-- [ ] Enter the keys listed in `setup/requirements.json` through the secure form, then check each service.
+- [x] Lovable Cloud on; the nine structure files applied in order; five private storage areas created.
+- [x] Owner's export loaded: all 61 tables (12,083 rows plus 926 catalog pages); row counts match the files. Bundled catalog list removed.
+- [x] Entry code, administrator password, service keys, n8n connection and the four session keys are saved.
+- [ ] Private files are not moved yet: 2 catalogs point at private PDF files and customer documents/attachments live in the old project's storage (waits on the owner sending the files).
+- [ ] ACTES Cloud accounts: the export had no accounts, so customers register again (first visit confirms email).
+- [ ] Check each outside service (SMS, Google, Solis, Deye, Huawei, LiPower) with a live call.
 - [ ] Cutover: domain actes.app, n8n bot addresses, station polling schedule. Do not start polling here while the old project still polls.
 - [ ] Phone app opens actes.app, so it shows the old site until the domain moves.
 - [ ] 7 tests on the saved bot copy (battery-model-rules, night-voltage, customer-document-workflow header) already failed in the source project; they need the tests re-based on the live bot.

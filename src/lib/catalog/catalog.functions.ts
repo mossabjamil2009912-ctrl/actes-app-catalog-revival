@@ -16,9 +16,6 @@ export type CatalogItem = {
 };
 
 export const listCatalogs = createServerFn({ method: "GET" }).handler(async () => {
-  const { bundledLibrary } = await import("./bundled-library.server");
-  const bundled = bundledLibrary();
-  if (bundled) return bundled.list();
   const { publicLibraryClient } = await import("./library-specs.server");
   const sb = publicLibraryClient();
   const [{ data: cats }, { data: rows }] = await Promise.all([
@@ -57,9 +54,6 @@ export const searchCatalogs = createServerFn({ method: "POST" })
   .inputValidator((d: { q: string }) => ({ q: String(d.q ?? "").slice(0, 200) }))
   .handler(async ({ data }) => {
     if (!data.q.trim()) return [] as string[];
-    const { bundledLibrary } = await import("./bundled-library.server");
-    const bundled = bundledLibrary();
-    if (bundled) return bundled.search(data.q);
     const { publicLibraryClient } = await import("./library-specs.server");
   const sb = publicLibraryClient();
     const { data: rows } = await sb.rpc("search_catalogs", { q: data.q });
@@ -69,9 +63,6 @@ export const searchCatalogs = createServerFn({ method: "POST" })
 export const getCatalog = createServerFn({ method: "GET" })
   .inputValidator((d: { id: string }) => ({ id: String(d.id) }))
   .handler(async ({ data }) => {
-    const { bundledLibrary } = await import("./bundled-library.server");
-    const bundled = bundledLibrary();
-    if (bundled) return bundled.get(data.id);
     const { publicLibraryClient } = await import("./library-specs.server");
   const sb = publicLibraryClient();
     const { data: row } = await sb.from("catalogs").select("*, categories(name)").eq("id", data.id).maybeSingle();
