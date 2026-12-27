@@ -2197,3 +2197,7 @@ html.social-theme {
   .publisher-login [role="alert"] { color: var(--primary); }
 
 }
+
+/* The fixed back arrow sits in the top bar's right corner: keep the bar's controls clear of it and draw it in the theme's ink. */
+html.social-theme .topbar { padding-right: 56px; }
+html.social-theme .app-exit { mix-blend-mode: normal; color: var(--ink); }
