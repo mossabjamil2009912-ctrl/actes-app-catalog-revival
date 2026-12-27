@@ -57,6 +57,7 @@ import { Route as SocialScheduledRouteImport } from './routes/social.scheduled'
 import { Route as SocialSettingsRouteImport } from './routes/social.settings'
 import { Route as StationTokenRouteImport } from './routes/station.$token'
 import { Route as ActsRateTokenRouteImport } from './routes/acts.rate.$token'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiPublicActsBridgeRouteImport } from './routes/api/public/acts-bridge'
 import { Route as ApiPublicAppVersionRouteImport } from './routes/api/public/app-version'
 import { Route as ApiPublicAssistantSpeechRouteImport } from './routes/api/public/assistant-speech'
@@ -336,6 +337,11 @@ const ActsRateTokenRoute = ActsRateTokenRouteImport.update({
   path: '/rate/$token',
   getParentRoute: () => ActsRoute,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicActsBridgeRoute = ApiPublicActsBridgeRouteImport.update({
   id: '/api/public/acts-bridge',
   path: '/api/public/acts-bridge',
@@ -588,6 +594,7 @@ export interface FileRoutesByFullPath {
   '/acts/': typeof ActsIndexRoute
   '/social/': typeof SocialIndexRoute
   '/acts/rate/$token': typeof ActsRateTokenRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
   '/api/public/app-version': typeof ApiPublicAppVersionRoute
   '/api/public/assistant-speech': typeof ApiPublicAssistantSpeechRoute
@@ -674,6 +681,7 @@ export interface FileRoutesByTo {
   '/acts': typeof ActsIndexRoute
   '/social': typeof SocialIndexRoute
   '/acts/rate/$token': typeof ActsRateTokenRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
   '/api/public/app-version': typeof ApiPublicAppVersionRoute
   '/api/public/assistant-speech': typeof ApiPublicAssistantSpeechRoute
@@ -763,6 +771,7 @@ export interface FileRoutesById {
   '/acts/': typeof ActsIndexRoute
   '/social/': typeof SocialIndexRoute
   '/acts/rate/$token': typeof ActsRateTokenRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
   '/api/public/app-version': typeof ApiPublicAppVersionRoute
   '/api/public/assistant-speech': typeof ApiPublicAssistantSpeechRoute
@@ -853,6 +862,7 @@ export interface FileRouteTypes {
     | '/acts/'
     | '/social/'
     | '/acts/rate/$token'
+    | '/api/auth/$'
     | '/api/public/acts-bridge'
     | '/api/public/app-version'
     | '/api/public/assistant-speech'
@@ -939,6 +949,7 @@ export interface FileRouteTypes {
     | '/acts'
     | '/social'
     | '/acts/rate/$token'
+    | '/api/auth/$'
     | '/api/public/acts-bridge'
     | '/api/public/app-version'
     | '/api/public/assistant-speech'
@@ -1027,6 +1038,7 @@ export interface FileRouteTypes {
     | '/acts/'
     | '/social/'
     | '/acts/rate/$token'
+    | '/api/auth/$'
     | '/api/public/acts-bridge'
     | '/api/public/app-version'
     | '/api/public/assistant-speech'
@@ -1107,6 +1119,7 @@ export interface RootRouteChildren {
   RCodeRoute: typeof RCodeRoute
   SCodeRoute: typeof SCodeRoute
   StationTokenRoute: typeof StationTokenRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiPublicActsBridgeRoute: typeof ApiPublicActsBridgeRoute
   ApiPublicAppVersionRoute: typeof ApiPublicAppVersionRoute
   ApiPublicAssistantSpeechRoute: typeof ApiPublicAssistantSpeechRoute
@@ -1485,6 +1498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActsRateTokenRouteImport
       parentRoute: typeof ActsRoute
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/acts-bridge': {
       id: '/api/public/acts-bridge'
       path: '/api/public/acts-bridge'
@@ -1829,6 +1849,7 @@ const rootRouteChildren: RootRouteChildren = {
   RCodeRoute: RCodeRoute,
   SCodeRoute: SCodeRoute,
   StationTokenRoute: StationTokenRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiPublicActsBridgeRoute: ApiPublicActsBridgeRoute,
   ApiPublicAppVersionRoute: ApiPublicAppVersionRoute,
   ApiPublicAssistantSpeechRoute: ApiPublicAssistantSpeechRoute,

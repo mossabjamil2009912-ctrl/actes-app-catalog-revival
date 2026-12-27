@@ -293,6 +293,11 @@ Object.assign(cloudEnglish, {
   "كلمة المرور ضعيفة أو معروفة؛ اختر كلمة أقوى": "This password is weak or known. Choose a stronger one",
   "تعذر إرسال رسالة التأكيد الآن؛ حاول بعد قليل": "Unable to send the confirmation email now. Try again shortly",
   "تعذر إنشاء الحساب الآن؛ حاول لاحقاً": "Unable to create the account now. Try again later",
+  "ادخل ببريدك وكلمة المرور، أو برمز يصل إلى بريدك، أو بحساب Google. استعادة كلمة المرور من صفحة الدخول نفسها.":
+    "Log in with your email and password, a code sent to your email, or Google. Reset your password from the login page itself.",
+  "هذا الحساب غير مسموح له بالدخول": "This account is not allowed to log in",
+  "لم يكتمل تسجيل الدخول؛ حاول مجدداً": "Login did not complete. Try again",
+  "هذا الحساب بلا بريد إلكتروني؛ سجّل الدخول ببريدك": "This account has no email. Log in with your email",
   "تعذر حفظ كلمة المرور؛ اطلب رابطاً جديداً": "Unable to save the password. Request a new link",
   "كلمة المرور 8 أحرف على الأقل": "Password must be at least 8 characters",
   "كلمة مرور جديدة": "New password",

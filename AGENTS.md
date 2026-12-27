@@ -75,7 +75,7 @@ use the editor.
 
 - The phone app lives in expo/ and opens each launcher app from `SITE_ORIGIN` in expo/lib/app-list.ts inside a full-screen page view; that list mirrors src/lib/launcher-apps.ts and src/test/phone-app-list.test.ts fails on drift; why: the owner wants the same ACTES system on the phone, with one place to change the site address.
 
-- ACTES Cloud email accounts prove password and email confirmation through Lovable Cloud sign-in on the server only (`src/lib/desk/cloud-email.*`), then use the existing `actes-cloud-access` cookie session; a station opens for its verified phone or for a `cloud_station_access` row matching the account's confirmed email, and customer add-station requests only take effect on staff approval; why: no sign-in tokens live in the browser, and an unverified email or phone must never open a station.
+- ACTES Cloud email accounts sign in through Lovable Auth hosted pages (password, email code, Google); `cloudAccountEnter` then reads that session on the server and opens the existing `actes-cloud-access` cookie session keyed on the account id; keep email verification required in the sign-in settings; a station opens for its verified phone or for a `cloud_station_access` row matching the account's email, and customer add-station requests only take effect on staff approval; why: the old direct email sign-up was switched off on this backend, and an unproven email or phone must never open a station.
 
 - LiPower stations (`brand = "lipower"`) read the Solar of Things portal through `src/lib/desk/telemetry/lipower.server.ts`, read-only, with one sign-in attempt per session and only unit-tagged values accepted; why: the portal has no official API, so nothing is guessed, retried or written back to an inverter.
 

@@ -23,7 +23,9 @@ import appIcon192 from "../assets/actes-app-icon-192.png.asset.json";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { registerAppServiceWorker } from "../lib/pwa";
 import { markPhoneApp } from "../lib/phone-app";
-import { cloudEmailLinkPath } from "@/lib/desk/actes-cloud";
+import { AuthSessionProvider } from "@lovable.dev/lovable-auth-js";
+import { loadSession } from "@/integrations/auth/session";
+import { lovable } from "@/integrations/lovable-client";
 
 function NotFoundComponent() {
   return (
@@ -86,6 +88,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Pages can carry the signed-in account, so no shared cache may keep them.
+  headers: () => ({ "Cache-Control": "private, no-store" }),
+  beforeLoad: async () => ({ session: await loadSession() }),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -144,7 +149,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
+  const { queryClient, session } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const catalogPage = pathname === "/catalogs" || pathname.startsWith("/catalog/") || pathname === "/catalog-admin" || pathname === "/catalog-assistant";
 
@@ -152,15 +157,15 @@ function RootComponent() {
     // Single registrar; refuses to run in dev, in iframes and on preview hosts.
     void registerAppServiceWorker();
     markPhoneApp();
-    const cloudLink = cloudEmailLinkPath(window.location.pathname, window.location.hash);
-    if (cloudLink) window.location.replace(`${cloudLink}${window.location.hash}`);
   }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       {withoutDatabase() && !pathname.startsWith("/app/") && <DatabaseNotice />}
-      {isDeskPath(pathname) ? <DeskShell><Outlet /></DeskShell> : catalogPage ? <CatalogShell assistant={pathname !== "/catalog-assistant" && pathname !== "/catalog-admin"}><Outlet /></CatalogShell> : <Outlet />}
+      <AuthSessionProvider client={lovable.auth} session={session}>
+        {isDeskPath(pathname) ? <DeskShell><Outlet /></DeskShell> : catalogPage ? <CatalogShell assistant={pathname !== "/catalog-assistant" && pathname !== "/catalog-admin"}><Outlet /></CatalogShell> : <Outlet />}
+      </AuthSessionProvider>
       <Toaster position="top-center" />
     </QueryClientProvider>
   );

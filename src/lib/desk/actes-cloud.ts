@@ -16,11 +16,3 @@ export function isCloudPath(path: string): boolean {
 export function isCloudQuery(key: readonly unknown[]): boolean {
   return key.some((part) => typeof part === "string" && part.startsWith("cloud:"));
 }
-/** An emailed ACTES Cloud link that landed on the launcher is sent on to its Cloud page, values intact. */
-export function cloudEmailLinkPath(pathname: string, hash: string): string | null {
-  if (pathname !== "/") return null;
-  const values = new URLSearchParams(hash.replace(/^#/, ""));
-  if (!values.get("access_token")) return null;
-  const type = values.get("type");
-  return type === "recovery" ? "/cloud/reset" : type === "signup" ? "/cloud" : null;
-}
