@@ -227,3 +227,8 @@
 html[data-actes-phone] .desk-app-back { visibility: hidden; pointer-events: none; }
 /* One arrow per screen: the exit arrow shows only where the screen has no back arrow of its own. */
 html:has(.desk-app-back:not(.app-exit)) .app-exit { display: none; }
+
+/* A place in the app list: held down, the app lifts above its neighbours and no link menu opens under the finger. */
+.launcher-slot { position: relative; -webkit-touch-callout: none; }
+.launcher-slot[data-moving="true"] { z-index: 20; cursor: grabbing; }
+.launcher-slot[data-moving="true"] .launcher-app { box-shadow: var(--icon-shadow-raised); }

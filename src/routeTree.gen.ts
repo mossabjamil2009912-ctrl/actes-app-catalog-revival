@@ -82,6 +82,7 @@ import { Route as ApiPublicCrmMediaRouteImport } from './routes/api/public/crm-m
 import { Route as ApiPublicCustomerLinkRouteImport } from './routes/api/public/customer-link'
 import { Route as ApiPublicDesktopAppRouteImport } from './routes/api/public/desktop-app'
 import { Route as ApiPublicHeaderImageRouteImport } from './routes/api/public/header-image'
+import { Route as ApiPublicLauncherOrderRouteImport } from './routes/api/public/launcher-order'
 import { Route as CatalogsThumbsFileRouteImport } from './routes/catalogs_.thumbs.$file'
 import { Route as CloudInviteTokenRouteImport } from './routes/cloud_.invite.$token'
 import { Route as ApiPublicCatalogAskRouteImport } from './routes/api/public/catalog/ask'
@@ -466,6 +467,11 @@ const ApiPublicHeaderImageRoute = ApiPublicHeaderImageRouteImport.update({
   path: '/api/public/header-image',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLauncherOrderRoute = ApiPublicLauncherOrderRouteImport.update({
+  id: '/api/public/launcher-order',
+  path: '/api/public/launcher-order',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CatalogsThumbsFileRoute = CatalogsThumbsFileRouteImport.update({
   id: '/catalogs_/thumbs/$file',
   path: '/catalogs/thumbs/$file',
@@ -619,6 +625,7 @@ export interface FileRoutesByFullPath {
   '/api/public/customer-link': typeof ApiPublicCustomerLinkRoute
   '/api/public/desktop-app': typeof ApiPublicDesktopAppRoute
   '/api/public/header-image': typeof ApiPublicHeaderImageRoute
+  '/api/public/launcher-order': typeof ApiPublicLauncherOrderRoute
   '/catalogs/thumbs/$file': typeof CatalogsThumbsFileRoute
   '/cloud/invite/$token': typeof CloudInviteTokenRoute
   '/api/public/catalog/ask': typeof ApiPublicCatalogAskRoute
@@ -706,6 +713,7 @@ export interface FileRoutesByTo {
   '/api/public/customer-link': typeof ApiPublicCustomerLinkRoute
   '/api/public/desktop-app': typeof ApiPublicDesktopAppRoute
   '/api/public/header-image': typeof ApiPublicHeaderImageRoute
+  '/api/public/launcher-order': typeof ApiPublicLauncherOrderRoute
   '/catalogs/thumbs/$file': typeof CatalogsThumbsFileRoute
   '/cloud/invite/$token': typeof CloudInviteTokenRoute
   '/api/public/catalog/ask': typeof ApiPublicCatalogAskRoute
@@ -796,6 +804,7 @@ export interface FileRoutesById {
   '/api/public/customer-link': typeof ApiPublicCustomerLinkRoute
   '/api/public/desktop-app': typeof ApiPublicDesktopAppRoute
   '/api/public/header-image': typeof ApiPublicHeaderImageRoute
+  '/api/public/launcher-order': typeof ApiPublicLauncherOrderRoute
   '/catalogs_/thumbs/$file': typeof CatalogsThumbsFileRoute
   '/cloud_/invite/$token': typeof CloudInviteTokenRoute
   '/api/public/catalog/ask': typeof ApiPublicCatalogAskRoute
@@ -887,6 +896,7 @@ export interface FileRouteTypes {
     | '/api/public/customer-link'
     | '/api/public/desktop-app'
     | '/api/public/header-image'
+    | '/api/public/launcher-order'
     | '/catalogs/thumbs/$file'
     | '/cloud/invite/$token'
     | '/api/public/catalog/ask'
@@ -974,6 +984,7 @@ export interface FileRouteTypes {
     | '/api/public/customer-link'
     | '/api/public/desktop-app'
     | '/api/public/header-image'
+    | '/api/public/launcher-order'
     | '/catalogs/thumbs/$file'
     | '/cloud/invite/$token'
     | '/api/public/catalog/ask'
@@ -1063,6 +1074,7 @@ export interface FileRouteTypes {
     | '/api/public/customer-link'
     | '/api/public/desktop-app'
     | '/api/public/header-image'
+    | '/api/public/launcher-order'
     | '/catalogs_/thumbs/$file'
     | '/cloud_/invite/$token'
     | '/api/public/catalog/ask'
@@ -1144,6 +1156,7 @@ export interface RootRouteChildren {
   ApiPublicCustomerLinkRoute: typeof ApiPublicCustomerLinkRoute
   ApiPublicDesktopAppRoute: typeof ApiPublicDesktopAppRoute
   ApiPublicHeaderImageRoute: typeof ApiPublicHeaderImageRoute
+  ApiPublicLauncherOrderRoute: typeof ApiPublicLauncherOrderRoute
   CatalogsThumbsFileRoute: typeof CatalogsThumbsFileRoute
   CloudInviteTokenRoute: typeof CloudInviteTokenRoute
   ApiPublicCatalogAskRoute: typeof ApiPublicCatalogAskRoute
@@ -1673,6 +1686,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHeaderImageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/launcher-order': {
+      id: '/api/public/launcher-order'
+      path: '/api/public/launcher-order'
+      fullPath: '/api/public/launcher-order'
+      preLoaderRoute: typeof ApiPublicLauncherOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/catalogs_/thumbs/$file': {
       id: '/catalogs_/thumbs/$file'
       path: '/catalogs/thumbs/$file'
@@ -1874,6 +1894,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCustomerLinkRoute: ApiPublicCustomerLinkRoute,
   ApiPublicDesktopAppRoute: ApiPublicDesktopAppRoute,
   ApiPublicHeaderImageRoute: ApiPublicHeaderImageRoute,
+  ApiPublicLauncherOrderRoute: ApiPublicLauncherOrderRoute,
   CatalogsThumbsFileRoute: CatalogsThumbsFileRoute,
   CloudInviteTokenRoute: CloudInviteTokenRoute,
   ApiPublicCatalogAskRoute: ApiPublicCatalogAskRoute,

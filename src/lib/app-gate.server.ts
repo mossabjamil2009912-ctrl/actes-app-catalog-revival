@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { deleteCookie, getCookie, getRequestHeader, setResponseHeader, useSession } from "@tanstack/react-start/server";
 import { GATE_PW } from "./app-gate";
 
@@ -26,6 +26,30 @@ export async function appUnlocked(): Promise<boolean> {
   const code = entryCode();
   if (!code || !getCookie(COOKIE)) return false;
   return same((await gateSession()).data.version ?? "", version(code));
+}
+
+const PASS_DAYS = 30;
+function passSignature(code: string, expires: number): string | null {
+  const secret = process.env["QUOTE_SESSION_SECRET"];
+  if (!secret || secret.length < 32) return null;
+  return createHmac("sha256", secret).update(`launcher-order:${version(code)}:${expires}`).digest("hex");
+}
+
+/** A pass for the phone app that allows one thing only: saving the order of the app list. Changing the entry code cancels it. */
+export function mintOrderPass(now = Date.now()): string | null {
+  const code = entryCode();
+  if (!code) return null;
+  const expires = now + PASS_DAYS * 24 * 60 * 60 * 1000;
+  const signature = passSignature(code, expires);
+  return signature ? `${expires}.${signature}` : null;
+}
+
+export function orderPassValid(pass: string, now = Date.now()): boolean {
+  const [expiresText = "", signature = ""] = pass.split(".");
+  const expires = Number(expiresText);
+  const code = entryCode();
+  if (!code || !signature || !Number.isSafeInteger(expires) || expires < now) return false;
+  return same(signature, passSignature(code, expires) ?? undefined);
 }
 
 /** Staff capability: the administrator password, or the entry cookie when the browser sends the gate marker. */
