@@ -173,7 +173,7 @@ export async function ownedQuote(pw: string, quoteId: string) {
   if (access.mode === "user" && access.session?.data.teamId) {
     const { supabaseAdmin: db } = await import("./db.server");
     const { data, error } = await db.from("quotes").select("id").eq("id", quoteId)
-      .not("created_by_team_id", "is", null).or("created_via.is.null,created_via.neq.customer").maybeSingle();
+      .eq("created_by_team_id", access.session.data.teamId).or("created_via.is.null,created_via.neq.customer").maybeSingle();
     if (error || !data) throw new Error("غير مصرح بهذا العرض");
   } else if (access.mode === "user" && !(access.session?.data.quoteIds ?? []).includes(quoteId)) throw new Error("غير مصرح بهذا العرض");
   return access;

@@ -293,7 +293,7 @@ export async function assistantKnowledge(
     if (!access.admin)
       q = access.phone
         ? q.eq("phone", access.phone)
-        : q.not("created_by_team_id", "is", null).or("created_via.is.null,created_via.neq.customer");
+        : q.eq("created_by_team_id", access.teamId ?? "").or("created_via.is.null,created_via.neq.customer");
     const { data, error } = await q;
     parts.push(
       error

@@ -1529,14 +1529,14 @@ export function QuoteBuilder({
     >
       <section className={`flex min-h-0 min-w-0 flex-col gap-3 ${userMode ? "pt-4" : ""}`}>
         {publicMode && <p className="text-center text-xs text-muted-foreground">إنشاء عرض جديد بدون تسجيل دخول. العروض السابقة وبيانات العملاء والإعدادات محمية؛ لا يُحفظ هذا العرض تلقائيًا.</p>}
-        {userMode && !customerMode && !publicMode && <Button variant="outline" onClick={() => setShowHist(true)}><History />العروض السابقة</Button>}
+        {userMode && !customerMode && !publicMode && <Button variant="ghost" size="sm" className="h-7 self-end gap-1 px-2 text-xs text-muted-foreground" onClick={() => setShowHist(true)}><History className="size-3.5" />العروض السابقة</Button>}
         {userMode && !customerMode && !publicMode && showHist && <div role="dialog" aria-modal="true" aria-label="العروض السابقة" className="fixed inset-0 z-[60] flex items-center justify-center bg-foreground/40 p-4">
           <div className="max-h-[85vh] w-full max-w-lg space-y-3 overflow-y-auto rounded-xl border border-border bg-card p-4 text-card-foreground">
-            <div className="flex items-center justify-between gap-2"><h2 className="font-bold">العروض السابقة</h2><Button variant="ghost" size="icon" aria-label="إغلاق عروض الفريق" onClick={() => setShowHist(false)}><X /></Button></div>
-            <p className="text-xs text-muted-foreground">أحدث 100 عرض للفريق. بيانات العملاء الخاصة ومحادثاتهم ليست ضمن هذا الأرشيف.</p>
-            {quotesPending && <p role="status" className="text-sm">جارٍ تحميل عروض الفريق...</p>}
-            {quotesError && <p role="alert" className="text-sm text-destructive">تعذر تحميل عروض الفريق؛ تحقق من الدخول وأعد المحاولة.</p>}
-            {!quotesPending && !quotesError && quotes.length === 0 && <p className="text-sm">لا توجد عروض للفريق بعد.</p>}
+            <div className="flex items-center justify-between gap-2"><h2 className="font-bold">العروض السابقة</h2><Button variant="ghost" size="icon" aria-label="إغلاق العروض السابقة" onClick={() => setShowHist(false)}><X /></Button></div>
+            <p className="text-xs text-muted-foreground">{pw === "" ? "أحدث 100 عرض مسجّلة باسمك فقط. عروض بقية الفريق تظهر في إرشيف عروض الإدارة." : "أحدث 100 عرض للفريق. بيانات العملاء الخاصة ومحادثاتهم ليست ضمن هذا الأرشيف."}</p>
+            {quotesPending && <p role="status" className="text-sm">جارٍ تحميل العروض...</p>}
+            {quotesError && <p role="alert" className="text-sm text-destructive">تعذر تحميل العروض؛ تحقق من الدخول وأعد المحاولة.</p>}
+            {!quotesPending && !quotesError && quotes.length === 0 && <p className="text-sm">لا توجد عروض بعد.</p>}
             {quotes.map(qt => <details key={qt.id} className="rounded-lg border border-border p-3">
               <summary className="cursor-pointer text-sm font-semibold"><span dir="ltr">{qt.quote_no}</span> — {qt.customer_name || "بدون اسم عميل"} — {Number(qt.total).toLocaleString("en-US")} USD</summary>
               <div className="mt-3 space-y-2 text-sm">

@@ -848,7 +848,11 @@ export const listQuotes = createServerFn({ method: "POST" })
       .select("*")
       .order("created_at", { ascending: false })
       .limit(100);
-    if ((access.mode === "admin" && data.teamArchive) || access.session?.data.teamId)
+    const memberId = access.session?.data.teamId;
+    // A team member sees only their own quotes; the whole team's quotes stay in the administrator's archive.
+    if (memberId)
+      query = query.eq("created_by_team_id", memberId).or("created_via.is.null,created_via.neq.customer");
+    else if (access.mode === "admin" && data.teamArchive)
       query = query.not("created_by_team_id", "is", null).or("created_via.is.null,created_via.neq.customer");
     else if (access.mode === "user") query = query.in("id", ids);
     const { data: rows, error } = await query;

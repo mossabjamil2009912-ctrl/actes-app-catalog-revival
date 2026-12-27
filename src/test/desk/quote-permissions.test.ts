@@ -42,6 +42,7 @@ vi.mock("@/lib/desk/db.server", () => ({
         limit: () => query,
         not: (column: string, operator: string, value: unknown) => { state.filter.push(`${column}:${operator}:${value}`); return query; },
         or: (value: string) => { state.filter.push(value); return query; },
+        eq: (column: string, value: unknown) => { state.filter.push(`${column}:eq:${value}`); return query; },
         in: (_column: string, ids: string[]) => {
           state.filter = ids;
           return query;
@@ -108,14 +109,14 @@ describe("Quote user server permissions", () => {
     await expect(listBotTexts({ data: { pw: "" } })).rejects.toThrow();
     expect(state.dbCalls).toBe(0);
   });
-  it("returns team quotes even when this session has created none", async () => {
+  it("returns only the signed-in team member's own quotes", async () => {
     expect(await listQuotes({ data: { pw: "" } })).toEqual(state.rows);
-    expect(state.filter).toEqual(["created_by_team_id:is:null", "created_via.is.null,created_via.neq.customer"]);
+    expect(state.filter).toEqual(["created_by_team_id:eq:verified-team-member", "created_via.is.null,created_via.neq.customer"]);
   });
-  it("shares team quotes instead of filtering to this session's IDs", async () => {
+  it("does not widen a member to the whole team with the archive flag", async () => {
     state.quoteIds = ["own-quote"];
-    await listQuotes({ data: { pw: "" } });
-    expect(state.filter).toEqual(["created_by_team_id:is:null", "created_via.is.null,created_via.neq.customer"]);
+    await listQuotes({ data: { pw: "", teamArchive: true } });
+    expect(state.filter).toEqual(["created_by_team_id:eq:verified-team-member", "created_via.is.null,created_via.neq.customer"]);
   });
   it("keeps customer sessions limited to their own quote IDs", async () => {
     state.customer = true;

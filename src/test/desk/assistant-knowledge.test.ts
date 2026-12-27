@@ -160,7 +160,7 @@ describe("assistant access and fresh pricing", () => {
     const a = await assistantAccess(new Request("http://localhost/api"));
     await assistantKnowledge(a, "المحطات وعروض الأسعار");
     expect(state.tables).not.toContain("monitored_systems");
-    expect(state.filters).toContainEqual(["quotes", "not:created_by_team_id", null]);
+    expect(state.filters).toContainEqual(["quotes", "created_by_team_id", "team-1"]);
     expect(state.filters).toContainEqual(["quotes", "or", "created_via.is.null,created_via.neq.customer"]);
   });
   it("rejects inactive team access", async () => {

@@ -26,11 +26,11 @@ describe("shared team document access", () => {
     expect(state.filters).toContainEqual(["eq", "id", "another-customer-quote"]);
     expect(state.filters).toContainEqual(["or", "created_via.is.null,created_via.neq.customer"]);
   });
-  it("opens another team label's quote only through the team/non-customer scope", async () => {
-    await expect(ownedQuote("", "other-team-quote")).resolves.toMatchObject({ mode: "user" });
+  it("looks a quote up only among this member's own non-customer quotes", async () => {
+    await expect(ownedQuote("", "member-quote")).resolves.toMatchObject({ mode: "user" });
     expect(state.filters).toEqual([
-      ["eq","id","other-team-quote"],
-      ["not","created_by_team_id","is",null],
+      ["eq","id","member-quote"],
+      ["eq","created_by_team_id","label"],
       ["or","created_via.is.null,created_via.neq.customer"],
     ]);
   });
