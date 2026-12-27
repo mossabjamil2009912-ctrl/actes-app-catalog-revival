@@ -182,6 +182,18 @@ export function AccessLogin({
   return (
     <main dir="rtl" className="flex min-h-screen items-center justify-center bg-background p-6">
       <FrontendRedirect />
+      {!directTitle && section !== "user" && (
+        <Button
+          asChild
+          variant="ghost"
+          size="icon"
+          className="desk-app-back fixed top-[max(0.5rem,env(safe-area-inset-top))] right-[max(0.5rem,env(safe-area-inset-right))] z-[80]"
+        >
+          <Link to="/" replace aria-label="الرجوع إلى تطبيقات أكتس">
+            <ArrowRight />
+          </Link>
+        </Button>
+      )}
       <div className="w-full max-w-sm space-y-6">
         <div className="flex flex-col items-center gap-3">
           <span className="logo-fx">
