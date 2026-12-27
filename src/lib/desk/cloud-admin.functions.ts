@@ -37,7 +37,7 @@ export const adminCloudAccessList = createServerFn({ method: "POST" })
     return rows ?? [];
   });
 
-/** The station appears in that account as soon as its owner signs in with this confirmed email. */
+/** The station appears in the existing account that has this email. */
 export const adminCloudLink = createServerFn({ method: "POST" })
   .inputValidator((d) =>
     z
@@ -51,6 +51,15 @@ export const adminCloudLink = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const db = await admin(data.pw);
+    // Emails are not confirmed, so a link never waits for whoever registers the address later.
+    const { data: target, error: targetError } = await db
+      .from("cloud_users")
+      .select("password_hash")
+      .eq("email", data.email)
+      .maybeSingle();
+    if (targetError) throw new Error("تعذر ربط الحساب");
+    if (!target?.password_hash)
+      throw new Error("لا يوجد حساب بهذا البريد؛ اطلب من العميل إنشاء حساب في ACTES Cloud أولاً");
     const { error } = await db.from("cloud_station_access").upsert(
       { system_id: data.systemId, email: data.email, role: data.role, granted_by: "admin" },
       { onConflict: "system_id,email" },

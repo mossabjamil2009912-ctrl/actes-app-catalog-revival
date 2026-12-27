@@ -943,6 +943,7 @@ export type Database = {
           display_name: string
           email: string
           id: string
+          password_hash: string | null
           phone: string | null
           session_version: number
           username: string
@@ -953,7 +954,8 @@ export type Database = {
           created_at?: string
           display_name: string
           email: string
-          id: string
+          id?: string
+          password_hash?: string | null
           phone?: string | null
           session_version?: number
           username: string
@@ -964,6 +966,7 @@ export type Database = {
           display_name?: string
           email?: string
           id?: string
+          password_hash?: string | null
           phone?: string | null
           session_version?: number
           username?: string

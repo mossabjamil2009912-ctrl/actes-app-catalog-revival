@@ -1,18 +1,15 @@
 import { cloudEmail } from "@/lib/desk/actes-cloud";
 
-export type CloudSignedInUser = { id: string; email?: string | undefined; name?: string | undefined };
+export const CLOUD_PASSWORD_MIN = 8;
+export const CLOUD_PASSWORD_MAX = 128;
 
-const clean = (value: string | undefined, max: number) => (value ?? "").trim().slice(0, max);
-
-/** The Cloud profile a signed-in account starts with; null when the sign-in carries no usable email. */
-export function cloudProfileFor(user: CloudSignedInUser) {
-  const email = user.email ? cloudEmail(user.email) : null;
-  if (!user.id || !email) return null;
-  const fallback = email.split("@")[0] || "ACTES";
-  const name = clean(user.name, 80);
-  const shown = name.length >= 2 ? name : fallback;
+/** The Cloud profile a new email account starts with; null when the email is not usable. */
+export function cloudProfileFor(input: { email: string; name?: string | undefined }) {
+  const email = cloudEmail(input.email);
+  if (!email) return null;
+  const name = (input.name ?? "").trim().slice(0, 80);
+  const shown = name.length >= 2 ? name : email.split("@")[0] || "ACTES";
   return {
-    id: user.id,
     email,
     username: shown.slice(0, 50),
     display_name: shown,

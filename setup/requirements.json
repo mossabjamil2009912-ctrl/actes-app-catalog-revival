@@ -77,7 +77,8 @@
     "0006_desk_shared_team_attempts",
     "0007_cloud_email_accounts_station_access",
     "0008_telemetry_poll_rotation",
-    "0009_cloud_station_request_brands"
+    "0009_cloud_station_request_brands",
+    "0010_cloud_email_passwords"
   ],
   "database_tables": [
     "actes_record_import_staging",

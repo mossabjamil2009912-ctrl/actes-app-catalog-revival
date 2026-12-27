@@ -1,6 +1,12 @@
 export type CloudLanguage = "en" | "ar";
 export const DEFAULT_CLOUD_LANGUAGE: CloudLanguage = "en";
 export const cloudEnglish: Record<string, string> = {
+  "الاسم": "Name",
+  "لديك حساب؟": "Have an account?",
+  "هذا البريد مسجل من قبل؛ سجّل الدخول": "This email is already registered. Log in",
+  "محاولات كثيرة لإنشاء الحسابات؛ حاول لاحقاً": "Too many new accounts. Try again later",
+  "لا يوجد حساب بهذا البريد؛ اطلب من صاحبه إنشاء حساب في ACTES Cloud أولاً":
+    "No account has this email. Ask its owner to sign up in ACTES Cloud first",
   "حساب العميل": "Customer account",
   "عميل أكتس": "ACTES customer",
   "إنشاء حساب": "Sign up",

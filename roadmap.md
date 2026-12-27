@@ -7,7 +7,7 @@ Finished work before the move to this project is recorded in `imports/roadmap-pr
 - [x] Owner's export loaded: all 61 tables (12,083 rows plus 926 catalog pages); row counts match the files. Bundled catalog list removed.
 - [x] Entry code, administrator password, service keys, n8n connection and the four session keys are saved.
 - [ ] Private files are not moved yet: 2 catalogs point at private PDF files and customer documents/attachments live in the old project's storage (waits on the owner sending the files).
-- [ ] ACTES Cloud accounts: the export had no accounts, so customers register again (first visit confirms email).
+- [ ] ACTES Cloud accounts: the export had no accounts, so customers register again with email and password inside the app.
 - [ ] Check each outside service (SMS, Google, Solis, Deye, Huawei, LiPower) with a live call.
 - [x] Published; station polling runs every minute here (`desk-telemetry-poll`); the live bot's 32 file links now open from this project's published address.
 - [ ] Domain actes.app is still connected to the old project in another workspace; the bot's `actes.app/api/public/bot-*` calls reach this project only after the owner moves it.
@@ -18,3 +18,4 @@ Finished work before the move to this project is recorded in `imports/roadmap-pr
 - [x] n8n reconnected after the workspace move.
 - [x] حذف سهم الخروج المتجه للأعلى (`app-exit`) نهائياً من شاشات إدارة العملاء والمبيعات؛ يبقى سهم الرجوع الواحد فقط.
 - [x] شعار ACTES Cloud: اختار المالك النموذج 2 (Cloud حمراء مائلة تحت CTES)؛ طُبّق على أيقونة القائمة وأيقونات التثبيت وشعار شاشات Cloud.
+- [ ] دخول ACTES Cloud بالبريد وكلمة المرور داخل التطبيق (بدون Google وبدون Lovable Auth)، وحفظ الحسابات في قاعدة البيانات.

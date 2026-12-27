@@ -47,6 +47,15 @@ export const cloudShareAdd = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { db, email, phone } = await ownedSystem(data.systemId);
     if (data.email === email) throw new Error("هذه المحطة موجودة في حسابك بالفعل");
+    // Emails are not confirmed, so a share never waits for whoever registers the address later.
+    const { data: target, error: targetError } = await db
+      .from("cloud_users")
+      .select("password_hash")
+      .eq("email", data.email)
+      .maybeSingle();
+    if (targetError) throw new Error("تعذر حفظ المشاركة");
+    if (!target?.password_hash)
+      throw new Error("لا يوجد حساب بهذا البريد؛ اطلب من صاحبه إنشاء حساب في ACTES Cloud أولاً");
     const { count, error: countError } = await db
       .from("cloud_station_access")
       .select("id", { count: "exact", head: true })

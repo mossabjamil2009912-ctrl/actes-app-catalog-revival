@@ -1,37 +1,32 @@
+import { createHash } from "node:crypto";
+import { getRequestHeader } from "@tanstack/react-start/server";
 import { supabaseAdmin as db } from "@/lib/desk/db.server";
-import { cloudProfileFor, type CloudSignedInUser } from "@/lib/desk/cloud-email";
 
-/**
- * Creates the Cloud profile on the first sign-in and returns its session version.
- * The email is trusted because every sign-in method proves it; password sign-up does so
- * only while email verification stays required in the sign-in settings.
- */
-export async function ensureCloudUser(user: CloudSignedInUser): Promise<number> {
-  const profile = cloudProfileFor(user);
-  if (!profile) throw new Error("هذا الحساب بلا بريد إلكتروني؛ سجّل الدخول ببريدك");
-  const { data: existing, error } = await db
-    .from("cloud_users")
-    .select("email,session_version")
-    .eq("id", profile.id)
-    .maybeSingle();
-  if (error) throw new Error("تعذر تحميل الحساب");
-  if (existing) {
-    if (existing.email !== profile.email) {
-      const { error: moved } = await db
-        .from("cloud_users")
-        .update({ email: profile.email })
-        .eq("id", profile.id);
-      if (moved) throw new Error("تعذر تحميل الحساب");
-    }
-    return existing.session_version;
-  }
-  // An address re-registered under a new identity replaces the stale profile, never merges with it.
-  await db.from("cloud_users").delete().eq("email", profile.email);
-  const { data: created, error: createError } = await db
-    .from("cloud_users")
-    .insert(profile)
-    .select("session_version")
-    .single();
-  if (createError || !created) throw new Error("تعذر إنشاء الحساب الآن؛ حاول لاحقاً");
-  return created.session_version;
+const hash = (value: string) => createHash("sha256").update(value).digest("hex");
+const address = () => getRequestHeader("cf-connecting-ip") ?? "none";
+
+async function take(key: string, limit: number, seconds: number) {
+  const { data, error } = await db.rpc("take_desk_team_attempt", {
+    _key: key,
+    _limit: limit,
+    _seconds: seconds,
+  });
+  return !error && data === true;
+}
+
+/** Every password check takes an attempt first: 5 per 15 minutes from one address, 50 per hour for the account. */
+export async function takeCloudLoginAttempt(email: string) {
+  const keys = [hash(`person:cloud:${email}:${address()}`), hash(`person:cloud:${email}`)] as const;
+  const allowed = (await take(keys[0], 5, 900)) && (await take(keys[1], 50, 3600));
+  return { allowed, keys };
+}
+
+/** Only wrong passwords may use up a limit. */
+export async function clearCloudLoginAttempts(keys: readonly string[]) {
+  await db.from("desk_device_login_limits").delete().in("key", [...keys]);
+}
+
+/** New accounts from one address are limited, so the open sign-up cannot be flooded. */
+export async function takeCloudSignupAttempt() {
+  return take(hash(`cloud-signup:${address()}`), 5, 3600);
 }

@@ -35,7 +35,7 @@
 1. استيراد الكود وتثبيت الحزم (`bun install`).
 2. تفعيل Lovable Cloud في الوجهة.
 3. تطبيق ملفات الهيكلة بالترتيب من `imports/schema`:
-   `0000_import_catalog_schema` ← `0001_catalog_public_search_reads` ← `0002_import_customer_desk_schema` ← `0003_customer_desk_upsert_keys` ← `0004_import_social_media_schema` ← `0005_desk_team_device_approval` ← `0006_desk_shared_team_attempts` ← `0007_cloud_email_accounts_station_access` ← `0008_telemetry_poll_rotation` ← `0009_cloud_station_request_brands`.
+   `0000_import_catalog_schema` ← `0001_catalog_public_search_reads` ← `0002_import_customer_desk_schema` ← `0003_customer_desk_upsert_keys` ← `0004_import_social_media_schema` ← `0005_desk_team_device_approval` ← `0006_desk_shared_team_attempts` ← `0007_cloud_email_accounts_station_access` ← `0008_telemetry_poll_rotation` ← `0009_cloud_station_request_brands` ← `0010_cloud_email_passwords`.
 4. إنشاء الخزائن الخاصة الخمس: `catalogs`، `crm-attachments`، `customer-documents`، `study-files`، `actes-media` (كلها خاصة، لا عامة).
 5. إضافة المفاتيح (القسم 4).
 6. استيراد البيانات: ملفات الكتالوجات في `imports/catalog/database`، وتصدير إدارة العملاء (ملف `Database.zip` يُحفظ خارج الكود لأنه بيانات عملاء).

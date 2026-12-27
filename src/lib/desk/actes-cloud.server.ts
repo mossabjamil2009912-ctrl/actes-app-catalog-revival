@@ -13,20 +13,20 @@ export async function cloudSession() {
     challengeId?: string;
     portalToken?: string;
     portalSystemId?: string;
-    /** Email account: the id and version come only from a completed, confirmed sign-in. */
+    /** Email account: the id and version come only from a password that matched its stored hash. */
     userId?: string;
     userVersion?: number;
   }>({
-    name: "actes-cloud-access",
+    name: "actes-cloud-session",
     password,
     maxAge: 7 * 86400,
-    cookie: { httpOnly: true, secure: true, sameSite: "none", path: "/" },
+    cookie: { httpOnly: true, secure: true, sameSite: "none", partitioned: true, path: "/" },
   });
 }
 export function verificationHash(id: string, code: string, secret: string) {
   return createHmac("sha256", secret).update(`cloud:${id}:${code}`).digest("hex");
 }
-/** Who is signed in: a verified phone, a confirmed email account, or both. */
+/** Who is signed in: a verified phone, an email account, or both. */
 export async function cloudIdentity() {
   const session = await cloudSession();
   const d = session.data;

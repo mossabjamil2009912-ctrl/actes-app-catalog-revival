@@ -1,8 +1,6 @@
 import { useCloudLanguage, CloudLanguageChoice } from "@/components/desk/CloudLanguage";
 import { CLOUD_NAV, cloudNavActive, cloudNeedsStation, cloudPart } from "@/lib/desk/cloud-nav";
 import { useState } from "react";
-import { SignOutButton } from "@lovable.dev/lovable-auth-js";
-import { lovable } from "@/integrations/lovable-client";
 import { ClientOnly, getRouteApi, Link } from "@tanstack/react-router";
 import {
   useMutation,
@@ -361,26 +359,9 @@ export function ActesCloudDashboard() {
             >
               <Headphones className="size-5" /> {tr("الدعم الفني")}
             </Link>
-            {data.account ? (
-              // An email account also leaves its sign-in, or the welcome page would open it again.
-              <SignOutButton
-                client={lovable.auth}
-                callbackURL="/cloud"
-                onRedirect={async () => {
-                  await logout();
-                  qc.clear();
-                }}
-                onSignedOut={() => end.mutate()}
-              >
-                <Button variant="outline">
-                  <LogOut className="size-4" /> {tr("تسجيل الخروج")}
-                </Button>
-              </SignOutButton>
-            ) : (
-              <Button variant="outline" onClick={() => end.mutate()} disabled={end.isPending}>
-                <LogOut className="size-4" /> {tr("تسجيل الخروج")}
-              </Button>
-            )}
+            <Button variant="outline" onClick={() => end.mutate()} disabled={end.isPending}>
+              <LogOut className="size-4" /> {tr("تسجيل الخروج")}
+            </Button>
             {end.isError && <p role="alert">{tr("تعذر تسجيل الخروج؛ حاول مجدداً.")}</p>}
           </section>
         )}
