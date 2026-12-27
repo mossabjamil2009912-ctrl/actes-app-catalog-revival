@@ -18,7 +18,7 @@ async function admin(pw: string) {
   if (!(await (await import("@/lib/app-gate.server")).staffAccess(pw)))
     throw new Error("كلمة المرور غير صحيحة");
 }
-const BrandZ = z.enum(["deye", "solis", "huawei", "lipower"]);
+const BrandZ = z.enum(["deye", "solis", "huawei", "lipower", "sunsynk"]);
 const Link = z.object({
   pw: Pw,
   brand: BrandZ,
@@ -209,7 +209,7 @@ export const adminRemoveSystem = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-async function syncBrand(brand: "solis" | "deye" | "lipower") {
+async function syncBrand(brand: "solis" | "deye" | "lipower" | "sunsynk") {
   const { syncAccountStations } = await import("@/lib/desk/telemetry/station-sync.server");
   try {
     return { ok: true as const, ...(await syncAccountStations(brand)) };
@@ -220,6 +220,8 @@ async function syncBrand(brand: "solis" | "deye" | "lipower") {
       error:
         brand === "solis"
           ? "تعذر الاتصال بحساب Solis"
+          : brand === "sunsynk"
+            ? "تعذر الاتصال بحساب Sunsynk Connect"
           : brand === "lipower"
             ? "تعذر الاتصال بحساب Solar of Things"
             : "تعذر الاتصال بحساب Deye",
@@ -249,6 +251,14 @@ export const adminSyncLipower = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     await admin(data.pw);
     return syncBrand("lipower");
+  });
+
+/** Pull every station from the ACTES Sunsynk Connect account. */
+export const adminSyncSunsynk = createServerFn({ method: "POST" })
+  .inputValidator((d) => z.object({ pw: Pw }).parse(d))
+  .handler(async ({ data }) => {
+    await admin(data.pw);
+    return syncBrand("sunsynk");
   });
 
 /** Explicit staff-only ordinary-account trial. No background retries. */
@@ -312,6 +322,10 @@ export const stationView = createServerFn({ method: "POST" })
       if (sys.brand === "huawei") {
         const { huaweiStoredView } = await import("@/lib/desk/telemetry/huawei-view.server");
         return huaweiStoredView(data.systemId, data.part);
+      }
+      if (sys.brand === "sunsynk") {
+        const { sunsynkView } = await import("@/lib/desk/telemetry/sunsynk-view.server");
+        return sunsynkView(data.systemId, sys.station_id, data.part, data.range, data.date);
       }
       if (sys.brand === "lipower") {
         const { lipowerView } = await import("@/lib/desk/telemetry/lipower-view.server");

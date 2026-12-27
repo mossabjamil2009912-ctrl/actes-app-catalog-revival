@@ -88,7 +88,7 @@ export const cloudRequestStation = createServerFn({ method: "POST" })
   .inputValidator((d) =>
     z
       .object({
-        brand: z.enum(["solis", "deye", "huawei", "lipower"]),
+        brand: z.enum(["solis", "deye", "huawei", "lipower", "sunsynk"]),
         stationId: z.string().trim().min(1, "اكتب رقم المحطة").max(60),
         serial: z.string().trim().max(60).default(""),
         name: z.string().trim().max(120).default(""),

@@ -1,4 +1,4 @@
-// Adds every account station (Solis / Deye / LiPower) not yet in monitored_systems; existing rows keep their customer.
+// Adds every account station (Solis / Deye / LiPower / Sunsynk) not yet in monitored_systems; existing rows keep their customer.
 import type { Brand } from "@/lib/desk/telemetry/types";
 
 type Station = { id: string; name: string; capacityKwp: number | null };
@@ -8,6 +8,8 @@ export async function syncAccountStations(brand: Brand): Promise<{ total: number
   const stations: Station[] =
     brand === "solis"
       ? await (await import("@/lib/desk/telemetry/solis.server")).solisStations()
+      : brand === "sunsynk"
+        ? await (await import("@/lib/desk/telemetry/sunsynk.server")).sunsynkStations()
       : brand === "lipower"
         ? await (await import("@/lib/desk/telemetry/lipower.server")).lipowerStations()
         : await (await import("@/lib/desk/telemetry/deye.server")).deyeStations();

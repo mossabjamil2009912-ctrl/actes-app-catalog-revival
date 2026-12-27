@@ -64,6 +64,13 @@
       "when": 1798389671289,
       "tag": "0008_telemetry_poll_rotation",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798391926486,
+      "tag": "0009_cloud_station_request_brands",
+      "breakpoints": true
     }
   ]
 }

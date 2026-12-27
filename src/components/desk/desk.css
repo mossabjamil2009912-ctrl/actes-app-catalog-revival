@@ -816,15 +816,15 @@ html.desk-theme.dark {
   --station-brand-soft: color-mix(in srgb, var(--destructive) 10%, var(--card));
   --station-brand-line: var(--border);
 }
-/* Original wordmark colors: LiPower datasheet, Sungrow, Sinexcel and Pylontech. */
+/* Original wordmark colors: LiPower datasheet, Sungrow, Sinexcel and Sunsynk. */
 .station-lipower { --station-brand: #ed0877; }
 .station-sungrow { --station-brand: #ff7900; }
 .station-sinexcel { --station-brand: #2a4b7c; }
-.station-pylontech { --station-brand: #171c61; }
+.station-sunsynk { --station-brand: #0d4da1; }
 .station-lipower,
 .station-sungrow,
 .station-sinexcel,
-.station-pylontech {
+.station-sunsynk {
   --station-brand-soft: color-mix(in srgb, var(--station-brand) 10%, var(--card));
   --station-brand-line: color-mix(in srgb, var(--station-brand) 65%, var(--card));
 }
@@ -890,7 +890,6 @@ html.desk-theme.dark {
   font-size: 0.75rem;
 }
 .station-monitoring-brands .station-sinexcel { --station-brand: #27b64b; }
-.station-monitoring-brands .station-pylontech { --station-brand: #00a6a8; }
 .station-monitoring-brands .station-agency-filter-logo {
   display: block;
   width: 100%;

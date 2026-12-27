@@ -23,6 +23,8 @@ export async function readSystem(
     const m = await import("@/lib/desk/telemetry/solis.server");
     return serial ? m.solisReading(serial) : m.solisStationReading(stationId);
   }
+  if (brand === "sunsynk")
+    return (await import("@/lib/desk/telemetry/sunsynk.server")).sunsynkStationReading(stationId);
   if (brand === "lipower")
     return (await import("@/lib/desk/telemetry/lipower.server")).lipowerStationReading(stationId);
   return (await import("@/lib/desk/telemetry/deye.server")).deyeReading(stationId);
@@ -30,7 +32,7 @@ export async function readSystem(
 
 const yemenDay = (iso: string) => new Date(Date.parse(iso) + 3 * 3.6e6).toISOString().slice(0, 10);
 
-const SYNC_BRANDS = ["solis", "deye", "lipower"] as const;
+const SYNC_BRANDS = ["solis", "deye", "lipower", "sunsynk"] as const;
 const SYNC_EVERY_MS = 30 * 60_000;
 
 /**
@@ -94,14 +96,23 @@ async function pollReserved(deadline: number, limit: number) {
     .limit(limit);
   const rows = systems ?? [];
   // One account list serves every LiPower station of the run; it also signs in once, not per station.
-  let lipowerDown: string | null = null;
+  // An account that cannot be reached is asked once per run, not once per station.
+  const down = new Map<string, string>();
   if (rows.some((s) => s.brand === "lipower") && Date.now() < deadline)
     try {
       const { lipowerAccountDevices } = await import("@/lib/desk/telemetry/lipower.server");
       await before(lipowerAccountDevices(), deadline + 600);
     } catch (e) {
-      lipowerDown = e instanceof Error ? e.message : "تعذر اتصال Solar of Things";
-      console.error("lipower devices", lipowerDown);
+      down.set("lipower", e instanceof Error ? e.message : "تعذر اتصال Solar of Things");
+      console.error("lipower devices", down.get("lipower"));
+    }
+  if (rows.some((s) => s.brand === "sunsynk") && Date.now() < deadline)
+    try {
+      const { sunsynkAccountInverters } = await import("@/lib/desk/telemetry/sunsynk.server");
+      await before(sunsynkAccountInverters(), deadline + 600);
+    } catch (e) {
+      down.set("sunsynk", e instanceof Error ? e.message : "تعذر اتصال Sunsynk Connect");
+      console.error("sunsynk inverters", down.get("sunsynk"));
     }
   let ok = 0,
     failed = 0;
@@ -109,7 +120,7 @@ async function pollReserved(deadline: number, limit: number) {
     rows,
     async (s) => {
       try {
-        if (await pollOne(s, deadline + 600, lipowerDown)) ok++;
+        if (await pollOne(s, deadline + 600, down.get(s.brand) ?? null)) ok++;
         else failed++;
       } catch (e) {
         failed++;
@@ -137,7 +148,7 @@ type SystemRow = Sys & {
 };
 
 /** Reads one station and stores the result; true when a dated reading arrived. */
-async function pollOne(s: SystemRow, readBy: number, lipowerDown: string | null): Promise<boolean> {
+async function pollOne(s: SystemRow, readBy: number, accountDown: string | null): Promise<boolean> {
   const { supabaseAdmin: db } = await import("@/lib/desk/db.server");
   const now = new Date().toISOString();
   // Marked before reading, so a station that stalls a run still gives the others their turn.
@@ -147,7 +158,7 @@ async function pollOne(s: SystemRow, readBy: number, lipowerDown: string | null)
   let loadKw: number | null = null;
   let read = false;
   try {
-    if (s.brand === "lipower" && lipowerDown) throw new Error(lipowerDown);
+    if (accountDown) throw new Error(accountDown);
     const r = await before(readSystem(s.brand as Brand, s.station_id, s.serial), readBy);
     if (
       !hasTelemetryMeasurement(r.pvKw, r.loadKw, r.gridKw, r.soc, r.batteryV, r.dayPvKwh) ||

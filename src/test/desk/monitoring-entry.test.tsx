@@ -18,6 +18,7 @@ vi.mock("@/lib/desk/monitoring.functions", () => ({
   adminSyncSolis: api.sync,
   adminSyncDeye: api.sync,
   adminSyncLipower: api.sync,
+  adminSyncSunsynk: api.sync,
   adminSyncHuawei: api.sync,
   adminLinkCustomer: api.mutation,
   adminRemoveSystem: api.mutation,
@@ -374,7 +375,7 @@ it.each([
   ["lipower", "LiPower"],
   ["sungrow", "Sungrow"],
   ["sinexcel", "Sinexcel"],
-  ["pylontech", "Pylontech"],
+  ["sunsynk", "Sunsynk"],
 ])("filters %s by its own stored brand without including Solis", async (brand, title) => {
   const ts = new Date().toISOString();
   api.public.mockResolvedValue({
@@ -402,7 +403,7 @@ it("shows zero for unconnected brands without inventing station counts", async (
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(<QueryClientProvider client={client}><MonitoringAdmin pw="" readOnly /></QueryClientProvider>);
   await waitFor(() => expect(api.public).toHaveBeenCalled());
-  for (const name of ["LiPower", "Sungrow", "Sinexcel", "Pylontech"]) {
+  for (const name of ["LiPower", "Sungrow", "Sinexcel", "Sunsynk"]) {
     expect(screen.getByRole("button", { name })).toHaveTextContent("0");
   }
   client.clear();

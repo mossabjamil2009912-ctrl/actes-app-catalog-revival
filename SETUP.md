@@ -35,7 +35,7 @@
 1. استيراد الكود وتثبيت الحزم (`bun install`).
 2. تفعيل Lovable Cloud في الوجهة.
 3. تطبيق ملفات الهيكلة بالترتيب من `imports/schema`:
-   `0000_import_catalog_schema` ← `0001_catalog_public_search_reads` ← `0002_import_customer_desk_schema` ← `0003_customer_desk_upsert_keys` ← `0004_import_social_media_schema` ← `0005_desk_team_device_approval` ← `0006_desk_shared_team_attempts` ← `0007_cloud_email_accounts_station_access` ← `0008_telemetry_poll_rotation`.
+   `0000_import_catalog_schema` ← `0001_catalog_public_search_reads` ← `0002_import_customer_desk_schema` ← `0003_customer_desk_upsert_keys` ← `0004_import_social_media_schema` ← `0005_desk_team_device_approval` ← `0006_desk_shared_team_attempts` ← `0007_cloud_email_accounts_station_access` ← `0008_telemetry_poll_rotation` ← `0009_cloud_station_request_brands`.
 4. إنشاء الخزائن الخاصة الخمس: `catalogs`، `crm-attachments`، `customer-documents`، `study-files`، `actes-media` (كلها خاصة، لا عامة).
 5. إضافة المفاتيح (القسم 4).
 6. استيراد البيانات: ملفات الكتالوجات في `imports/catalog/database`، وتصدير إدارة العملاء (ملف `Database.zip` يُحفظ خارج الكود لأنه بيانات عملاء).
@@ -64,6 +64,7 @@
 | `DEYE_APP_ID_2`، `DEYE_APP_SECRET_2`، `DEYE_EMAIL_2`، `DEYE_PASSWORD_2` | محطات Deye — الحساب الثاني |
 | `HUAWEI_USERNAME`، `HUAWEI_PASSWORD` | محطات Huawei |
 | `LIPOWER_ACCOUNT`، `LIPOWER_PASSWORD` | محطات LiPower — حساب Solar of Things |
+| `SUNSYNK_USERNAME`، `SUNSYNK_PASSWORD` | محطات Sunsynk — حساب Sunsynk Connect |
 
 **تُولَّد عشوائيًا مرة واحدة في الوجهة:** `QUOTE_SESSION_SECRET`، `NOC_EDIT_SESSION_SECRET`، `ACTES_CLOUD_SESSION_SECRET`، `ACTES_PUBLISHER_SESSION_SECRET`.
 
@@ -87,4 +88,4 @@
 
 مسار الإدارة `/user` وزر «مسار الإدارة» يطلبان الرقم المسجّل النشط في فريق الإدارة وكلمة مرور الفريق الموحدة `DESK_TEAM_PASSWORD`، دون اعتماد جهاز. بعد الدخول تظهر عروض الفريق المشتركة والتقارير والحفظ والطباعة في مسار الإدارة فقط. كلمة الفريق يجب أن تكون 12 حرفًا على الأقل ومختلفة عن `DASHBOARD_PASSWORD`؛ تبقى بيانات العملاء والمحادثات والمحطات والإعدادات الخاصة محمية بكلمة المسؤول. جداول الأجهزة القديمة لا تمنح الدخول. جلسة الحساب العام القديمة لا تمنح الوصول إلى الأرشيف أو الحفظ.
 
-خادم n8n (`n8n.srv1994780.hstgr.cloud`)، واتساب للأعمال، مزوّد SMS، Solis وDeye وHuawei وSolar of Things (LiPower) للمحطات، Google للمساعد، وبريد الطباعة `print@actes.app` لدى Hostinger. هذه خدمات وليست ملفات، فلا يمكن تضمينها في الكود.
+خادم n8n (`n8n.srv1994780.hstgr.cloud`)، واتساب للأعمال، مزوّد SMS، Solis وDeye وHuawei وSolar of Things (LiPower) وSunsynk Connect للمحطات، Google للمساعد، وبريد الطباعة `print@actes.app` لدى Hostinger. هذه خدمات وليست ملفات، فلا يمكن تضمينها في الكود.

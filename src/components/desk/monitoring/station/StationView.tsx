@@ -78,7 +78,7 @@ export function StationView({
   activeTab,
   serviceAction,
 }: {
-  brand?: "solis" | "deye" | "huawei" | "lipower";
+  brand?: "solis" | "deye" | "huawei" | "lipower" | "sunsynk";
   systemId: string;
   pw?: string;
   name: string;
@@ -97,6 +97,8 @@ export function StationView({
       ? tr("Huawei FusionSolar (تحديث يدوي تجريبي)")
       : brand === "lipower"
         ? "Solar of Things"
+        : brand === "sunsynk"
+          ? "Sunsynk Connect"
         : brand === "deye"
           ? "Deye Cloud"
         : "SolisCloud";

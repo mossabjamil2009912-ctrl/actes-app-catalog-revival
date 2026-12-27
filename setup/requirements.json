@@ -24,7 +24,9 @@
       "HUAWEI_USERNAME": "محطات Huawei",
       "HUAWEI_PASSWORD": "محطات Huawei",
       "LIPOWER_ACCOUNT": "محطات LiPower — اسم حساب Solar of Things",
-      "LIPOWER_PASSWORD": "محطات LiPower — كلمة مرور حساب Solar of Things"
+      "LIPOWER_PASSWORD": "محطات LiPower — كلمة مرور حساب Solar of Things",
+      "SUNSYNK_USERNAME": "محطات Sunsynk — بريد حساب Sunsynk Connect",
+      "SUNSYNK_PASSWORD": "محطات Sunsynk — كلمة مرور حساب Sunsynk Connect"
     },
     "generated_once": {
       "QUOTE_SESSION_SECRET": "توقيع جلسات العملاء وعروض الأسعار",
@@ -73,7 +75,8 @@
     "0005_desk_team_device_approval",
     "0006_desk_shared_team_attempts",
     "0007_cloud_email_accounts_station_access",
-    "0008_telemetry_poll_rotation"
+    "0008_telemetry_poll_rotation",
+    "0009_cloud_station_request_brands"
   ],
   "database_tables": [
     "actes_record_import_staging",

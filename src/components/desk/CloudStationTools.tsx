@@ -27,6 +27,7 @@ const BRANDS = [
   { id: "deye", label: "Deye" },
   { id: "huawei", label: "Huawei" },
   { id: "lipower", label: "LiPower" },
+  { id: "sunsynk", label: "Sunsynk" },
 ] as const;
 type Brand = (typeof BRANDS)[number]["id"];
 const field = "rounded-xl border border-border bg-card p-3 text-foreground";

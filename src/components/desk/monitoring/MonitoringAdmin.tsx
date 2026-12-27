@@ -9,6 +9,7 @@ import {
   adminSyncDeye,
   adminSyncLipower,
   adminSyncSolis,
+  adminSyncSunsynk,
   adminSaveSystem,
   adminSystems,
   adminTestSystem,
@@ -29,13 +30,11 @@ import actesDefault from "@/assets/desk/actes-station-default.png.local.json";
 import lipowerLogo from "@/assets/desk/lipower-monitoring-logo.png.local.json";
 import sungrowLogo from "@/assets/desk/sungrow-monitoring-logo.svg.local.json";
 import sinexcelLogo from "@/assets/desk/sinexcel-monitoring-logo.png.local.json";
-import pylontechLogo from "@/assets/desk/pylontech-monitoring-logo.png.local.json";
 
 const agencyFilterLogos = {
   lipower: lipowerLogo.url,
   sungrow: sungrowLogo.url,
   sinexcel: sinexcelLogo.url,
-  pylontech: pylontechLogo.url,
 };
 
 /** Use the owner's uploaded ACTES wordmark for every station. */
@@ -58,7 +57,7 @@ const MONITORING_BRANDS = [
   { id: "lipower", label: "LiPower" },
   { id: "sungrow", label: "Sungrow" },
   { id: "sinexcel", label: "Sinexcel" },
-  { id: "pylontech", label: "Pylontech" },
+  { id: "sunsynk", label: "Sunsynk" },
 ] as const;
 type MonitoringBrand = (typeof MONITORING_BRANDS)[number]["id"];
 
@@ -70,7 +69,8 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
     save = useServerFn(adminSaveSystem),
     sync = useServerFn(adminSyncSolis),
     syncDeye = useServerFn(adminSyncDeye),
-    syncLipower = useServerFn(adminSyncLipower);
+    syncLipower = useServerFn(adminSyncLipower),
+    syncSunsynk = useServerFn(adminSyncSunsynk);
   const [syncMsg, setSyncMsg] = useState("");
   const refreshReadings = useServerFn(refreshStationReadings);
   const [refreshMsg, setRefreshMsg] = useState("");
@@ -150,13 +150,14 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
     queryKey: ["solis-autosync"],
     enabled: !readOnly,
     queryFn: async () => {
-      const [r, rd, rl] = await Promise.all([
+      const [r, rd, rl, rs] = await Promise.all([
         sync({ data: { pw } }),
         syncDeye({ data: { pw } }),
         syncLipower({ data: { pw } }),
+        syncSunsynk({ data: { pw } }),
       ]);
       setSyncMsg(r.ok ? "" : r.error);
-      if ((r.ok && r.added) || (rd.ok && rd.added) || (rl.ok && rl.added))
+      if ((r.ok && r.added) || (rd.ok && rd.added) || (rl.ok && rl.added) || (rs.ok && rs.added))
         void qc.invalidateQueries({ queryKey: ["admin-systems"] });
       return r.ok;
     },
@@ -207,7 +208,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
       {!readOnly && <CloudStationRequests pw={pw} onDecided={() => void q.refetch()} />}
       <div className="station-monitoring-toolbar grid gap-3">
       <div className="station-monitoring-update grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
-        <p className="min-w-0 text-sm text-muted-foreground">جلب تلقائي كل 5 دقائق لـ Solis وDeye وLiPower، حتى عند إغلاق الشاشة.</p>
+        <p className="min-w-0 text-sm text-muted-foreground">جلب تلقائي كل 5 دقائق لـ Solis وDeye وLiPower وSunsynk، حتى عند إغلاق الشاشة.</p>
         <Button
           type="button"
           variant="outline"
